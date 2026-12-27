@@ -127,6 +127,10 @@ def pokecenter(outside, out_warp, npcs=()):
                       ('MAP_SCRIPT_ON_RESUME', 'CableClub_OnResume')]
     f1.scripts = ('%s_OnTransition::\n\tsetrespawn %s\n\tend\n\n%s_EventScript_Nurse::\n\tlock\n\tfaceplayer\n'
                   '\tcall EventScript_PkmnCenterNurse_Frlg\n\trelease\n\tend\n\n' % (name1, heal, name1))
+    # the Shiny Painter and the Evolution Expert, as in common.pokecenter
+    f1.objects.append(g.obj('OBJ_EVENT_GFX_ARTIST', 14, 3, 'QoL_EventScript_ShinyPainter'))
+    f1.objects.append(g.obj('OBJ_EVENT_GFX_SCIENTIST', 0, 4, 'QoL_EventScript_EvolutionExpert',
+                            move='MOVEMENT_TYPE_FACE_RIGHT'))
     for i, (gfx, x, y, text) in enumerate(npcs):
         npc(f1, gfx, x, y, '%s_EventScript_Npc%d' % (name1, i), text, 'MOVEMENT_TYPE_FACE_DOWN')
     f2 = indoor(name2, id2, SEC_HARBOR, 'LAYOUT_POKEMON_CENTER_2F_FRLG', 'MUS_RG_POKE_CENTER')

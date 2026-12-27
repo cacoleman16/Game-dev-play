@@ -1094,6 +1094,20 @@ void DespawnAllOverworldWildEncounters(enum TypeOWE oweType, u32 flags)
     }
 }
 
+// [QoL] A DexNav search needs the grass to itself: visible wild Pokémon would
+// bump into you and end it, and they share sprite palettes with the search
+// window. Shiny ones (no-despawn) stay. The rest come back after the search.
+void QoL_ClearVisibleWildForDexNav(void)
+{
+    for (u32 i = 0; i < OBJECT_EVENTS_COUNT; i++)
+    {
+        struct ObjectEvent *owe = &gObjectEvents[i];
+
+        if (IsOverworldWildEncounter(owe, OWE_GENERATED) && !HasOWENoDespawnFlag(owe))
+            RemoveObjectEvent(owe);
+    }
+}
+
 u32 TryAndDespawnOldestGeneratedOWE_ToFreeObject(void)
 {
     if (!WE_OW_ENCOUNTERS)

@@ -649,3 +649,5 @@ gSpecials::
 @ [QoL] The Shiny Painter (data/scripts/qol_shiny.inc)
 	def_special QoL_PainterCheck
 	def_special QoL_PainterSet
+@ [QoL] The Evolution Expert (data/scripts/qol_evolution.inc)
+	def_special QoL_EvolutionInfo

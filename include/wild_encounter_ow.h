@@ -84,6 +84,7 @@ void OnOverworldWildEncounterDespawn(struct ObjectEvent *owe);
 bool32 IsOWEDespawnExempt(struct ObjectEvent *owe);
 bool32 DespawnOWEDueToNPCCollision(struct ObjectEvent *obstacle, struct ObjectEvent *activeObject);
 void DespawnAllOverworldWildEncounters(enum TypeOWE oweType, u32 flags);
+void QoL_ClearVisibleWildForDexNav(void); // [QoL]
 u32 TryAndDespawnOldestGeneratedOWE_ToFreeObject();
 void DespawnOWEOnBattleStart(void);
 void TryDespawnOWEsCrossingMapConnection(void);

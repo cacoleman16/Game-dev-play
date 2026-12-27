@@ -101,8 +101,9 @@ def build():
          'POKéMON in SEIKA are strong.\n'
          'The sea air makes them tough!'),
     ])
-    # the Shiny Painter (data/scripts/qol_shiny.inc), also in Viridian City
-    pc.objects.append(g.obj('OBJ_EVENT_GFX_ARTIST', 14, 3, 'QoL_EventScript_ShinyPainter'))
+    # the Evolution Expert (data/scripts/qol_evolution.inc)
+    pc.objects.append(g.obj('OBJ_EVENT_GFX_SCIENTIST', 0, 4, 'QoL_EventScript_EvolutionExpert',
+                            move='MOVEMENT_TYPE_FACE_RIGHT'))
     mart('Lanternport', SEC, t, w_mart, MART_ITEMS, npcs=[
         ('OBJ_EVENT_GFX_GENTLEMAN_FRLG', 6, 4,
          'A FIRE STONE for the festival\n'

@@ -1,5 +1,4 @@
-@ [QoL] The Shiny Painter: in the Viridian City and Lanternport Pokémon
-@ Centers. She paints a party Pokémon shiny (the first one is free, so your
+@ [QoL] The Shiny Painter: in every Pokémon Center. She paints a party Pokémon shiny (the first one is free, so your
 @ starter can shine from the start), washes the shine off again for free,
 @ and sells the SHINY CHARM. See HACK_NOTES.md, "Shiny hunting".
 

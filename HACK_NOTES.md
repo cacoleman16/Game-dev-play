@@ -53,6 +53,7 @@ every CI run attaches the ROM: Actions → "Build ROM" → the run → Artifacts
 | Less waiting | ✅ new | The location pop-up only shows when you enter a new area (`OW_HIDE_REPEAT_MAP_POPUP`); Pokémon Centers skip the Union Room check |
 | Fly between regions | ✅ new | On the **Fly** map, **L/R** switch between Kanto, the Sevii Islands and Hoenn (each once you've been there), so you can fly straight from Kanto to a Hoenn town and back |
 | HMs without HM slaves | ✅ new | Own the HM + have the badge, and any party member that *can learn* it can use it (party menu, Surf prompt, scripts). HM moves can also be forgotten. |
+| Evolution guide | ✅ new | The **Evolution Expert** in the hub Pokémon Centers tells you how any party Pokémon evolves and sells the Linking Cord. See *Evolutions* below |
 | Solo evolutions | ✅ | Kadabra/Machoke/Graveler/Haunter (and later-gen plain trades) also evolve at **level 40**; Linking Cord works; King's Rock, Metal Coat, Up-Grade etc. are **used from the bag** |
 | Nature Mints | ✅ | sold at Celadon Dept. Store **5F** (vitamin clerk) |
 | EV/IV judge | ✅ | Summary screen, skills page: **A** cycles Stats → IVs (exact numbers) → EVs |
@@ -200,12 +201,15 @@ you make room.
   - DexNav search levels;
   - Lures;
   - **fishing chains**: hooking the same Pokémon again and again.
-- **The Shiny Painter** is in the Pokémon Centers in **Viridian City** and
-  **Lanternport**. She paints any party Pokémon shiny for ¥10,000.
+- **The Shiny Painter** is in **every Pokémon Center** (Kanto, the Sevii
+  Islands, Hoenn, the Battle Frontier, Seika and Riftwake). She paints any party Pokémon shiny for ¥10,000.
   - **The first one is free**, so your starter can shine right away.
   - She washes the shine off again for free.
   - She sells the **Shiny Charm** for ¥30,000 (you can also get it from the
     Wishing Star).
+- **DexNav with VISIBLE WILD:** pressing R clears the roaming Pokémon until
+  the search ends, so they can't bump into you or hide the rustling patch.
+  Shiny ones stay (`QoL_ClearVisibleWildForDexNav`).
 - **Seeing them in the wild:**
   - With VISIBLE WILD on (and always on Starfall Isle), a shiny wild
     Pokémon walks around in its shiny colours. It sparkles and plays the
@@ -218,6 +222,21 @@ you make room.
   - the SHINY ODDS menu entry;
   - a shiny wild Pidgey in its shiny colours, both walking in the grass and
     in battle.
+
+## Evolutions
+
+- **Trading is never needed.** Kadabra, Machoke, Graveler, Haunter and the
+  later plain trade evolutions evolve at Lv 40, or at once with a **Linking
+  Cord**. Pokémon that are traded holding an item just need that item used
+  on them from the bag.
+- **The Evolution Expert** stands in the Pokémon Centers of Viridian City,
+  Celadon City, Oldale Town, Lilycove City, Lanternport and Riftwake Harbor.
+  - Show him a party Pokémon and he explains every way it can evolve. He
+    reads the game's own evolution tables (`src/qol_evolution.c`), so he
+    always matches what the game checks.
+  - He sells the Linking Cord and the other items that replace trading.
+- Kubfu and Yamask (Galar) need special places that aren't in the game yet;
+  he says so.
 
 ## STARFALL (the hack's own story)
 
