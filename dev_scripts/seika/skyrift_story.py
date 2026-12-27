@@ -446,7 +446,7 @@ def companion_talk(m):
         # after the story: lines about wherever you are now
         s += ('%(n)s_%(k)sAfter::\n\tspecial QoL_CompanionPlace\n'
               '\tswitch VAR_RESULT\n\tcase 0, %(n)s_%(k)sAtKanto\n\tcase 1, %(n)s_%(k)sAtHoenn\n'
-              '\tcase 2, %(n)s_%(k)sAtSeika\n\tgoto %(n)s_%(k)sAtIsles\n\n' % dict(n=n, k=key))
+              '\tcase 2, %(n)s_%(k)sAtSeika\n\tcase 4, %(n)s_%(k)sAny\n\tgoto %(n)s_%(k)sAtIsles\n\n' % dict(n=n, k=key))
         for place in PLACES:
             s += ('%(n)s_%(k)sAt%(pl)s::\n\trandom 3\n\tgoto_if_eq VAR_RESULT, 2, %(n)s_%(k)sAny\n'
                   '\tgoto_if_eq VAR_RESULT, 1, %(n)s_%(k)sAt%(pl)sB\n'

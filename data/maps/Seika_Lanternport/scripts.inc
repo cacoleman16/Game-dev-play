@@ -713,6 +713,7 @@ QoL_Skyrift_Chat_ALTAIRAfter::
 	case 0, QoL_Skyrift_Chat_ALTAIRAtKanto
 	case 1, QoL_Skyrift_Chat_ALTAIRAtHoenn
 	case 2, QoL_Skyrift_Chat_ALTAIRAtSeika
+	case 4, QoL_Skyrift_Chat_ALTAIRAny
 	goto QoL_Skyrift_Chat_ALTAIRAtIsles
 
 QoL_Skyrift_Chat_ALTAIRAtKanto::
@@ -827,6 +828,7 @@ QoL_Skyrift_Chat_DENEBAfter::
 	case 0, QoL_Skyrift_Chat_DENEBAtKanto
 	case 1, QoL_Skyrift_Chat_DENEBAtHoenn
 	case 2, QoL_Skyrift_Chat_DENEBAtSeika
+	case 4, QoL_Skyrift_Chat_DENEBAny
 	goto QoL_Skyrift_Chat_DENEBAtIsles
 
 QoL_Skyrift_Chat_DENEBAtKanto::
@@ -941,6 +943,7 @@ QoL_Skyrift_Chat_MIRAAfter::
 	case 0, QoL_Skyrift_Chat_MIRAAtKanto
 	case 1, QoL_Skyrift_Chat_MIRAAtHoenn
 	case 2, QoL_Skyrift_Chat_MIRAAtSeika
+	case 4, QoL_Skyrift_Chat_MIRAAny
 	goto QoL_Skyrift_Chat_MIRAAtIsles
 
 QoL_Skyrift_Chat_MIRAAtKanto::

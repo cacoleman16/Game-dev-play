@@ -123,6 +123,7 @@ static void CB_ExitFlyMap(void);
 static void CB_SwitchFlyMapRegion(void);
 static bool32 QoL_TrySwitchFlyMapRegion(s32 step);
 static bool32 QoL_CanSwitchFlyMapRegion(void);
+static u32 QoL_GetSeikaMapsecType(mapsec_u16_t mapSecId);
 
 // [QoL] The map section whose region the region map shows.
 static u32 QoL_ViewMapSec(void)
@@ -1551,7 +1552,7 @@ static u8 GetMapsecType(mapsec_u16_t mapSecId)
     case MAPSEC_ROUTE_10_POKECENTER:
         return FlagGet(FLAG_WORLD_MAP_ROUTE10_POKEMON_CENTER_1F) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     default:
-        return MAPSECTYPE_ROUTE;
+        return QoL_GetSeikaMapsecType(mapSecId);
     }
 }
 
@@ -2553,6 +2554,17 @@ static void CB_ExitFlyMap(void)
         }
         break;
     }
+}
+
+// [QoL] Seika's, the Skyrift Isles' and Veilhaven's towns can be flown to once visited.
+static u32 QoL_GetSeikaMapsecType(mapsec_u16_t mapSecId)
+{
+    for (u32 i = 0; i < ARRAY_COUNT(sFlyLocations); i++)
+    {
+        if (sFlyLocations[i].regionMapType == REGION_MAP_SEIKA && sFlyLocations[i].mapsec == mapSecId)
+            return FlagGet(sFlyLocations[i].flag) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+    }
+    return MAPSECTYPE_ROUTE;
 }
 
 // [QoL] Merged regions: switching the Fly map between regions.

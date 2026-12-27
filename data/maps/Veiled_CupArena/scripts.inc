@@ -332,40 +332,40 @@ Veiled_CupArena_Text_Host::
 	.string "かわります！　きょうは‥$"
 
 Veiled_CupArena_Text_Rule0::
-	.string "OPEN CUP\n"
+	.string "OPEN CUP!\p"
 	.string "Anything goes!$"
-	.string "{JPN}{JPN}オープンカップ\n"
+	.string "{JPN}{JPN}オープンカップ\p"
 	.string "なんでも　あり！$"
 
 Veiled_CupArena_Text_Rule1::
-	.string "LITTLE CUP\n"
-	.string "Only POKéMON that have not evolved,\l"
+	.string "LITTLE CUP!\p"
+	.string "Only POKéMON that have not evolved,\n"
 	.string "but still can.$"
-	.string "{JPN}{JPN}リトルカップ\n"
-	.string "まだ　しんかして　いないが　しんかできる\l"
+	.string "{JPN}{JPN}リトルカップ\p"
+	.string "まだ　しんかして　いないが　しんかできる\n"
 	.string "ポケモンだけ。$"
 
 Veiled_CupArena_Text_Rule2::
-	.string "ONE-TYPE CUP\n"
-	.string "Your whole team must share a type\l"
+	.string "ONE-TYPE CUP!\p"
+	.string "Your whole team must share a type\n"
 	.string "with its first POKéMON.$"
-	.string "{JPN}{JPN}タイプカップ\n"
-	.string "てもち　ぜんぶが　せんとうの　ポケモンと　おなじ\l"
+	.string "{JPN}{JPN}タイプカップ\p"
+	.string "てもち　ぜんぶが　せんとうの　ポケモンと　おなじ\n"
 	.string "タイプを　もつこと。$"
 
 Veiled_CupArena_Text_Rule3::
-	.string "DOUBLES CUP\n"
+	.string "DOUBLES CUP!\p"
 	.string "Two at a time. Bring two or more!$"
-	.string "{JPN}{JPN}ダブルカップ\n"
-	.string "2ひきずつ　たたかう。　2ひき　いじょう\l"
+	.string "{JPN}{JPN}ダブルカップ\p"
+	.string "2ひきずつ　たたかう。　2ひき　いじょう\n"
 	.string "ひつよう！$"
 
 Veiled_CupArena_Text_Rule4::
-	.string "NO-LEGENDS CUP LEGENDARY, MYTHICAL,\n"
-	.string "ULTRA BEAST and PARADOX POKéMON\l"
-	.string "stay home.$"
-	.string "{JPN}{JPN}でんせつ　きんしカップ\n"
-	.string "でんせつ　まぼろし　ウルトラビースト\l"
+	.string "NO-LEGENDS CUP!\p"
+	.string "LEGENDARY, MYTHICAL, ULTRA BEAST\n"
+	.string "and PARADOX POKéMON stay home.$"
+	.string "{JPN}{JPN}でんせつ　きんしカップ\p"
+	.string "でんせつ　まぼろし　ウルトラビースト\n"
 	.string "パラドックスは　つかえない。$"
 
 Veiled_CupArena_Text_Ask::

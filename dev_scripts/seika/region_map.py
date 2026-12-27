@@ -51,8 +51,10 @@ SECTIONS = [
 # The Skyrift Isles (docs/SKYRIFT.md), out in the eastern sea. Filled in
 # from skyrift.py's map sections: (id, x, y, w, h, kind).
 SKYRIFT_SECTIONS = []
+# The Veiled Isles (docs/VEILED_ISLES.md), out west. Filled in from veiled.py.
+VEILED_SECTIONS = []
 # the isles' outline: ellipses (cx, cy, rx, ry) in cell coordinates
-SKYRIFT_ISLES = [(25.0, 12.5, 1.4, 0.8), (26.45, 10.5, 1.05, 2.05)]
+SKYRIFT_ISLES = [(4.0, 12.1, 2.1, 1.7), (25.0, 12.5, 1.4, 0.8), (26.45, 10.5, 1.05, 2.05)]
 
 
 def load_pal(p):
@@ -191,9 +193,23 @@ def draw():
             line(a, b, ROUTE_EDGE, 5)
         for a, b in zip(pts, pts[1:]):
             line(a, b, ROUTE, 3)
+    if VEILED_SECTIONS:
+        # the peak, a lane from Lanternport's to the pier, and the island's two roads
+        for y in range(S):
+            for x in range(S):
+                cx, cy = x / 8.0 - 1, y / 8.0 - 2
+                r = ((cx - 4.0) / 0.9) ** 2 + ((cy - 10.9) / 0.55) ** 2 + 0.25 * noise(x * 2, y * 2)
+                if mask[y][x] and r < 1.0:
+                    img[y][x] = ROCK[0 if r > 0.6 else 1]
+        tx, ty = centre(4, 12)
+        line((tx, ty + 10), (tx, ly + 10), WATER_ROUTE, 2)
+        line((tx, ly + 10), (lx - 4, ly + 10), WATER_ROUTE, 2)
+        for colour, width in ((ROUTE_EDGE, 5), (ROUTE, 3)):
+            line(centre(4, 11), (tx, ty), colour, width)
+            line(centre(3, 12), centre(5, 12), colour, width)
     # town dots: Kanto's dot tile
     dot = kanto_tile(54)
-    for sid, x, y, w, h, kind in SECTIONS + SKYRIFT_SECTIONS:
+    for sid, x, y, w, h, kind in SECTIONS + SKYRIFT_SECTIONS + VEILED_SECTIONS:
         if kind == 'town':
             ox, oy = (x + 1) * 8, (y + 2) * 8
             for yy in range(8):
@@ -237,7 +253,7 @@ def write(tiles, tmap):
     grid = [['MAPSEC_NONE'] * W_CELLS for _ in range(H_CELLS)]
     import json
     known = {m['id'] for m in json.load(open(os.path.join(ROOT, 'src/data/region_map/region_map_sections.json')))['map_sections']}
-    for sid, x, y, w, h, kind in SECTIONS + SKYRIFT_SECTIONS:
+    for sid, x, y, w, h, kind in SECTIONS + SKYRIFT_SECTIONS + VEILED_SECTIONS:
         if sid not in known:   # not built yet
             continue
         for yy in range(y, y + h):

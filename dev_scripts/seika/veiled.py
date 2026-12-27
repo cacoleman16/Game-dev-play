@@ -1319,9 +1319,9 @@ def mirage(ms):
     text(m, t + 'Floor', 'MIRAGE DUNGEON, FLOOR {STR_VAR_1}\nSHARDS CARRIED: {STR_VAR_2}', 'まぼろしダンジョン　{STR_VAR_1}かい\\nもっている　カケラ　{STR_VAR_2}')
     text(m, t + 'FloorBoss', 'MIRAGE DUNGEON, FLOOR {STR_VAR_1}\nSHARDS CARRIED: {STR_VAR_2}\fSomething strong guards the way\ndown!',
          'まぼろしダンジョン　{STR_VAR_1}かい\\nもっている　カケラ　{STR_VAR_2}\\pつよい　なにかが　みちを　まもっている！')
-    text(m, t + 'Loot', 'You found MIRAGE SHARDS!\n+{STR_VAR_1}', 'まぼろしの　カケラを　みつけた！\\n+{STR_VAR_1}')
+    text(m, t + 'Loot', 'You found MIRAGE SHARDS!\n+{STR_VAR_1}', 'まぼろしの　カケラを　みつけた！\\n{STR_VAR_1}')
     text(m, t + 'Boss', '{STR_VAR_1} blocks the portal, blazing\nwith strange light!\fFight it?', '{STR_VAR_1}が　ふしぎな　ひかりを　まとって　たちふさがる！\\pたたかう？')
-    text(m, t + 'BossLoot', 'The guardian\'s light broke into\nMIRAGE SHARDS! +{STR_VAR_1}', 'まもりぬしの　ひかりが　カケラに　なった！\\n+{STR_VAR_1}')
+    text(m, t + 'BossLoot', 'The guardian\'s light broke into\nMIRAGE SHARDS! +{STR_VAR_1}', 'まもりぬしの　ひかりが　カケラに　なった！\\n{STR_VAR_1}')
     text(m, t + 'Portal', 'FLOOR {STR_VAR_1}. You carry {STR_VAR_2} SHARDS.\nIf you faint, they are lost.', '{STR_VAR_1}かい。　カケラ　{STR_VAR_2}こ。\\nたおれたら　なくなってしまう。')
     text(m, t + 'PortalShut', 'The guardian holds the portal shut.', 'まもりぬしが　いりぐちを　とじている。')
     text(m, t + 'Deeper', 'GO DEEPER', 'もっと　したへ')
@@ -1415,11 +1415,11 @@ CUP = [  # same order as sCupTrainers in src/qol_veiled.c: trainer, sprite
     ('TRAINER_LEADER_MISTY', 'MISTY'), ('TRAINER_LEADER_LT_SURGE', 'LT_SURGE'), ('TRAINER_LEADER_ERIKA', 'ERIKA'), ('TRAINER_LEADER_SABRINA', 'SABRINA'),
     ('TRAINER_LEADER_BLAINE', 'BLAINE'), ('TRAINER_BRAWLY_5', 'BRAWLY'), ('TRAINER_WINONA_5', 'WINONA'), ('TRAINER_FLANNERY_5', 'FLANNERY'),
 ]
-RULES = [('OPEN CUP\nAnything goes!', 'オープンカップ\\nなんでも　あり！'),
-         ('LITTLE CUP\nOnly POKéMON that have not evolved,\nbut still can.', 'リトルカップ\\nまだ　しんかして　いないが　しんかできる　ポケモンだけ。'),
-         ('ONE-TYPE CUP\nYour whole team must share a type\nwith its first POKéMON.', 'タイプカップ\\nてもち　ぜんぶが　せんとうの　ポケモンと　おなじ　タイプを　もつこと。'),
-         ('DOUBLES CUP\nTwo at a time. Bring two or more!', 'ダブルカップ\\n2ひきずつ　たたかう。　2ひき　いじょう　ひつよう！'),
-         ('NO-LEGENDS CUP\nLEGENDARY, MYTHICAL, ULTRA BEAST and\nPARADOX POKéMON stay home.', 'でんせつ　きんしカップ\\nでんせつ　まぼろし　ウルトラビースト　パラドックスは　つかえない。')]
+RULES = [('OPEN CUP!\fAnything goes!', 'オープンカップ\\pなんでも　あり！'),
+         ('LITTLE CUP!\fOnly POKéMON that have not evolved,\nbut still can.', 'リトルカップ\\pまだ　しんかして　いないが　しんかできる　ポケモンだけ。'),
+         ('ONE-TYPE CUP!\fYour whole team must share a type\nwith its first POKéMON.', 'タイプカップ\\pてもち　ぜんぶが　せんとうの　ポケモンと　おなじ　タイプを　もつこと。'),
+         ('DOUBLES CUP!\fTwo at a time. Bring two or more!', 'ダブルカップ\\p2ひきずつ　たたかう。　2ひき　いじょう　ひつよう！'),
+         ('NO-LEGENDS CUP!\fLEGENDARY, MYTHICAL, ULTRA BEAST and\nPARADOX POKéMON stay home.', 'でんせつ　きんしカップ\\pでんせつ　まぼろし　ウルトラビースト　パラドックスは　つかえない。')]
 
 
 def arena(m):
@@ -1743,7 +1743,7 @@ def build():
     flymap._ENTRIES.append(('VEILHAVEN', TOWN, 'HEAL_LOCATION_VEILED_VEILHAVEN', SEC_TOWN))
     secs = {x['id']: x for x in c.MAPSECS}
     for sec, x, y, kind, ja in GEO:
-        rm.SKYRIFT_SECTIONS.append((sec, x, y, 1, 1, kind))
+        rm.VEILED_SECTIONS.append((sec, x, y, 1, 1, kind))
         secs[sec].update(x=x, y=y, width=1, height=1, name_ja=ja)
 
 

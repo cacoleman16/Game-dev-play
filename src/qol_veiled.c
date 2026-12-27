@@ -632,7 +632,7 @@ void QoL_CupRule(void)
     enum Species species, first = SPECIES_NONE;
     bool32 ok = TRUE, type0 = TRUE, type1 = TRUE;
 
-    sCupRule = Mix(Cycle(1), VarGet(VAR_QOL_CUP_WINS) + 1000) % CUP_RULES;
+    sCupRule = (Mix(Cycle(1), 1000) % CUP_RULES + VarGet(VAR_QOL_CUP_WINS)) % CUP_RULES;
     for (i = 0; i < PARTY_SIZE; i++)
     {
         struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];

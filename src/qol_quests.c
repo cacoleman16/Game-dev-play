@@ -126,13 +126,15 @@ void QoL_Research_Status(void)
 
 // [QoL] Skyrift companions (docs/SKYRIFT.md): where the player is, so the
 // companion can talk about it. VAR_RESULT: 0 Kanto and the Sevii Islands,
-// 1 Hoenn, 2 Seika, 3 the Skyrift Isles.
+// 1 Hoenn, 2 Seika, 3 the Skyrift Isles, 4 the Tidal and Veiled Isles.
 void QoL_CompanionPlace(void)
 {
     u32 sec = gMapHeader.regionMapSectionId;
 
     if (sec == MAPSEC_TIDAL_NIGHT_MARKET)
         gSpecialVar_Result = 2;
+    else if (sec > MAPSEC_SKYRIFT_OBSERVATORY && sec < MAPSEC_NONE)
+        gSpecialVar_Result = 4;
     else if (sec >= MAPSEC_SKYRIFT_RIFTWAKE_HARBOR && sec < MAPSEC_NONE)
         gSpecialVar_Result = 3;
     else if (sec >= MAPSEC_SEIKA_LANTERNPORT && sec < MAPSEC_NONE)

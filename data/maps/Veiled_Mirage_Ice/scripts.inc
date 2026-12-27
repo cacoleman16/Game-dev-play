@@ -205,7 +205,7 @@ QoL_Veiled_Mirage_Text_Loot::
 	.string "You found MIRAGE SHARDS!\n"
 	.string "+{STR_VAR_1}$"
 	.string "{JPN}{JPN}まぼろしの　カケラを　みつけた！\n"
-	.string "+{STR_VAR_1}$"
+	.string "{STR_VAR_1}$"
 
 QoL_Veiled_Mirage_Text_Boss::
 	.string "{STR_VAR_1} blocks the portal, blazing\n"
@@ -219,7 +219,7 @@ QoL_Veiled_Mirage_Text_BossLoot::
 	.string "The guardian's light broke into\n"
 	.string "MIRAGE SHARDS! +{STR_VAR_1}$"
 	.string "{JPN}{JPN}まもりぬしの　ひかりが　カケラに　なった！\n"
-	.string "+{STR_VAR_1}$"
+	.string "{STR_VAR_1}$"
 
 QoL_Veiled_Mirage_Text_Portal::
 	.string "FLOOR {STR_VAR_1}. You carry {STR_VAR_2} SHARDS.\n"

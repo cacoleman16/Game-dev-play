@@ -501,3 +501,11 @@ http://localhost:8000.
 Shiny Meadow, Eevee Garden, Boss Tower, Night Market, Sunken Observatory, the
 Box Link (Boxes and healing anywhere) and the Egg helper: see
 [docs/TIDAL_ISLES.md](docs/TIDAL_ISLES.md).
+
+## Veiled Isles, Team Umbra, Rift Dens and swarms
+
+Rift Dens (boosted Pokémon, one throw) and swarms (a route full of an uncommon
+Pokémon, more shinies) in all three regions, plus a post-League island chain
+with a safari reserve, a haunted manor, a snowy peak, a random dungeon, a
+tournament and a new gang, Team Umbra. The full guide with solutions is
+[docs/VEILED_ISLES.md](docs/VEILED_ISLES.md).
