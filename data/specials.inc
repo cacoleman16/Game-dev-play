@@ -658,3 +658,24 @@ gSpecials::
 	def_special QoL_BossTowerAfter
 	def_special QoL_MysteryMon
 	def_special QoL_IsNight
+@ [QoL] Rift Dens, outbreaks and the Veiled Isles (src/qol_veiled.c)
+	def_special QoL_OutbreakNews
+	def_special QoL_DenLook
+	def_special QoL_DenEmpty
+	def_special QoL_DenMon
+	def_special QoL_DenCatch
+	def_special QoL_MirageStart
+	def_special QoL_MirageNext
+	def_special QoL_MirageInfo
+	def_special QoL_MirageLoot
+	def_special QoL_MirageLeave
+	def_special QoL_MiragePay
+	def_special QoL_SafariFill
+	def_special QoL_SafariSupplies
+	def_special QoL_SafariLook
+	def_special QoL_SafariAct
+	def_special QoL_CupRule
+	def_special QoL_CupDraw
+	def_special QoL_CupPick
+	def_special QoL_CupAfter
+	def_special QoL_CupWon

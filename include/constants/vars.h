@@ -367,11 +367,21 @@
 #define VAR_QOL_DEXNAV_STEPS        0x40F8 // DexNav hidden-Pokemon step counter
 #define VAR_QOL_DIFFICULTY          0x40F9 // Trainer difficulty (HARD MODE on the bedroom NES)
 #define VAR_QOL_FIELD_RESEARCH      0x40FA // Side quest: current Field Research task (QOL_RESEARCH_*)
+#define VAR_QOL_UMBRA               0x40FB // Veiled Isles story (docs/VEILED_ISLES.md)
+#define VAR_QOL_RIFT_DENS           0x40FC // Rift Dens: emptied dens (low byte), cycle (high byte)
+#define VAR_QOL_MIRAGE_RUN          0x40FD // Mirage Dungeon: floor (low byte), shards carried (high byte)
+#define VAR_QOL_CUP_WINS            0x40FE // Champions' Cup wins
+#define VAR_QOL_MIRAGE_BANK         0x40FF // Mirage Dungeon: shards kept (10 bits), deepest floor (6 bits)
 #else
 #define VAR_QOL_LAST_REPEL          0
 #define VAR_QOL_DEXNAV_SPECIES      0
 #define VAR_QOL_DEXNAV_STEPS        0
 #define VAR_QOL_DIFFICULTY          0
+#define VAR_QOL_UMBRA               0
+#define VAR_QOL_RIFT_DENS           0
+#define VAR_QOL_MIRAGE_RUN          0
+#define VAR_QOL_CUP_WINS            0
+#define VAR_QOL_MIRAGE_BANK         0
 #define VAR_QOL_FIELD_RESEARCH      0
 #endif
 // Script-friendly copies of enum DifficultyLevel (checked in src/new_game.c).

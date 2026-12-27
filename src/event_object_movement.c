@@ -544,6 +544,9 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_NpcPinkReflection,     OBJ_EVENT_PAL_TAG_NPC_PINK_REFLECTION},
     {gObjectEventPal_NpcGreenReflection,    OBJ_EVENT_PAL_TAG_NPC_GREEN_REFLECTION},
     {gObjectEventPal_NpcWhiteReflection,    OBJ_EVENT_PAL_TAG_NPC_WHITE_REFLECTION},
+    {gObjectEventPal_QolUmbra,              OBJ_EVENT_PAL_TAG_QOL_UMBRA}, // [QoL] Veiled Isles
+    {gObjectEventPal_QolUmbraHood,          OBJ_EVENT_PAL_TAG_QOL_UMBRA_HOOD},
+    {gObjectEventPal_QolRiftDen,            OBJ_EVENT_PAL_TAG_QOL_RIFT_DEN},
     {gObjectEventPal_Meteorite,             OBJ_EVENT_PAL_TAG_METEORITE},
     {gObjectEventPal_SSAnne,                OBJ_EVENT_PAL_TAG_SS_ANNE},
     {gObjectEventPal_Seagallop,             OBJ_EVENT_PAL_TAG_SEAGALLOP},

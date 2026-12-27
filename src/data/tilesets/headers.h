@@ -861,6 +861,18 @@ const struct Tileset gTileset_General_Frlg =
     .callback = InitTilesetAnim_General_Frlg,
 };
 
+// [QoL] Veiled Isles
+const struct Tileset gTileset_General_Snow =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_General_Frlg,
+    .palettes = gTilesetPalettes_General_Snow,
+    .metatiles = gMetatiles_General_Frlg,
+    .metatileAttributes = gMetatileAttributes_General_Frlg,
+    .callback = InitTilesetAnim_General_Frlg,
+};
+
 const struct Tileset gTileset_PalletTown =
 {
     .isCompressed = TRUE,

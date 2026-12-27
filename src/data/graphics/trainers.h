@@ -486,6 +486,11 @@ const u16 gTrainerBackPicPalette_Leaf[] = INCGFX_U16("graphics/trainers/back_pic
 const u16 gTrainerBackPicPalette_Pokedude[] = INCGFX_U16("graphics/trainers/back_pics/pokedude.png", ".gbapal");
 const u16 gTrainerBackPicPalette_OldMan[] = INCGFX_U16("graphics/trainers/back_pics/old_man.png", ".gbapal");
 // [QoL] Skyrift companions (dev_scripts/qol_backpics.py)
+const u16 gTrainerPalette_QOL_UMBRA_M[] = INCGFX_U16("graphics/trainers/palettes/qol_umbra_rocket_grunt_m_frlg.pal", ".gbapal"); // [QoL] Team Umbra
+const u16 gTrainerPalette_QOL_UMBRA_F[] = INCGFX_U16("graphics/trainers/palettes/qol_umbra_rocket_grunt_f_frlg.pal", ".gbapal"); // [QoL] Team Umbra
+const u16 gTrainerPalette_QOL_SLATE[] = INCGFX_U16("graphics/trainers/palettes/qol_umbra_magma_admin.pal", ".gbapal"); // [QoL] Team Umbra
+const u16 gTrainerPalette_QOL_JET[] = INCGFX_U16("graphics/trainers/palettes/qol_umbra_magma_grunt_f.pal", ".gbapal"); // [QoL] Team Umbra
+const u16 gTrainerPalette_QOL_ONYX[] = INCGFX_U16("graphics/trainers/palettes/qol_umbra_elite_four_lorelei_frlg.pal", ".gbapal"); // [QoL] Team Umbra
 const u8 gTrainerBackPic_QolAltair[] = INCGFX_U8("graphics/trainers/back_pics/qol_altair.png", ".4bpp");
 const u8 gTrainerBackPic_QolDeneb[] = INCGFX_U8("graphics/trainers/back_pics/qol_deneb.png", ".4bpp");
 const u8 gTrainerBackPic_QolMira[] = INCGFX_U8("graphics/trainers/back_pics/qol_mira.png", ".4bpp");
@@ -1232,6 +1237,26 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_PAINTER_FRLG] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_PainterFrlg, gTrainerPalette_PainterFrlg),
+    },
+    [TRAINER_PIC_QOL_UMBRA_M] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_RocketGruntMFrlg, gTrainerPalette_QOL_UMBRA_M),
+    },
+    [TRAINER_PIC_QOL_UMBRA_F] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_RocketGruntFFrlg, gTrainerPalette_QOL_UMBRA_F),
+    },
+    [TRAINER_PIC_QOL_SLATE] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_MagmaAdmin, gTrainerPalette_QOL_SLATE),
+    },
+    [TRAINER_PIC_QOL_JET] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_MagmaGruntF, gTrainerPalette_QOL_JET),
+    },
+    [TRAINER_PIC_QOL_ONYX] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_EliteFourLoreleiFrlg, gTrainerPalette_QOL_ONYX),
     },
     [TRAINER_PIC_QOL_ALTAIR] =
     {

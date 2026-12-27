@@ -428,6 +428,14 @@ enum
 // These are dynamic object gfx ids.
 // They correspond with the values of the VAR_OBJ_GFX_ID_X vars.
 // More info about them in include/constants/vars.h
+// [QoL] Veiled Isles: sprites in unused doll slots
+#define OBJ_EVENT_GFX_RIFT_DEN     OBJ_EVENT_GFX_UNUSED_NATU_DOLL
+#define OBJ_EVENT_GFX_UMBRA_M      OBJ_EVENT_GFX_UNUSED_MAGNEMITE_DOLL
+#define OBJ_EVENT_GFX_UMBRA_F      OBJ_EVENT_GFX_UNUSED_SQUIRTLE_DOLL
+#define OBJ_EVENT_GFX_SLATE        OBJ_EVENT_GFX_UNUSED_WOOPER_DOLL
+#define OBJ_EVENT_GFX_JET          OBJ_EVENT_GFX_UNUSED_PIKACHU_DOLL
+#define OBJ_EVENT_GFX_ONYX         OBJ_EVENT_GFX_UNUSED_PORYGON2_DOLL
+
 #define OBJ_EVENT_GFX_VARS   (NUM_OBJ_EVENT_GFX + 1)
 #define OBJ_EVENT_GFX_VAR_0  (OBJ_EVENT_GFX_VARS + 0x0)
 #define OBJ_EVENT_GFX_VAR_1  (OBJ_EVENT_GFX_VARS + 0x1)
@@ -485,6 +493,8 @@ enum
 #define OBJ_EVENT_GFX_QOL_GLACEON                     (0x4000 + 471) // OBJ_EVENT_MON + SPECIES_GLACEON
 #define OBJ_EVENT_GFX_QOL_SYLVEON                     (0x4000 + 700) // OBJ_EVENT_MON + SPECIES_SYLVEON
 #define OBJ_EVENT_GFX_QOL_PALKIA                      (0x4000 + 484) // OBJ_EVENT_MON + SPECIES_PALKIA
+#define OBJ_EVENT_GFX_QOL_HAUNTER                     (0x4000 + 93) // OBJ_EVENT_MON + SPECIES_HAUNTER
+#define OBJ_EVENT_GFX_QOL_KYUREM                      (0x4000 + 646) // OBJ_EVENT_MON + SPECIES_KYUREM
 #define OBJ_EVENT_GFX_SPECIES_FEMALE(name)          (SPECIES_##name + OBJ_EVENT_MON + OBJ_EVENT_MON_FEMALE)
 #define OBJ_EVENT_GFX_SPECIES_SHINY_FEMALE(name)    (SPECIES_##name + OBJ_EVENT_MON + OBJ_EVENT_MON_SHINY + OBJ_EVENT_MON_FEMALE)
 
@@ -642,6 +652,10 @@ enum
 #define OBJ_EVENT_PAL_TAG_NEON_LIGHT              0x8004
 // Not a real OW palette tag; used for the white flash applied to followers
 #define OBJ_EVENT_PAL_TAG_WHITE                   (OBJ_EVENT_PAL_TAG_NONE - 1)
+// [QoL] Veiled Isles
+#define OBJ_EVENT_PAL_TAG_QOL_UMBRA               0x1180
+#define OBJ_EVENT_PAL_TAG_QOL_UMBRA_HOOD          0x1181
+#define OBJ_EVENT_PAL_TAG_QOL_RIFT_DEN            0x1182
 #define OBJ_EVENT_PAL_TAG_NONE                    0x11FF
 
 // This + localId is used as the tileTag

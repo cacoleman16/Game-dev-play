@@ -10,6 +10,7 @@
 #include "pokemon.h"
 #include "qol_extras.h"
 #include "qol_nuzlocke.h"
+#include "qol_veiled.h"
 #include "random.h"
 #include "rtc.h"
 #include "string_util.h"
@@ -122,6 +123,12 @@ void QoL_BossTowerAfter(void)
     sRushLevel = 0;
     if (!sRushWasBeaten)
         ClearTrainerFlag(gSpecialVar_0x8006);
+}
+
+// The Champions' Cup (src/qol_veiled.c) borrows the tower's levels.
+void QoL_CupSetLevel(u32 level)
+{
+    sRushLevel = level;
 }
 
 void QoL_BossTowerScaleParty(struct Pokemon *party)

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "qol_veiled.h"
 #include "qol_hoenn.h"
 #include "battle_setup.h"
 #include "bike.h"
@@ -708,6 +709,7 @@ bool8 TryStartStepBasedScript(struct MapPosition *position, u16 metatileBehavior
         return TRUE;
     if (OnStep_DexNavSearch())
         return TRUE;
+    QoL_SafariStep(); // [QoL]
     return FALSE;
 }
 

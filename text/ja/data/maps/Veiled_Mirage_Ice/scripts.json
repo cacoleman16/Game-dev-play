@@ -1,0 +1,14 @@
+{
+ "QoL_Veiled_Mirage_Text_Floor": "まぼろしダンジョン　{STR_VAR_1}かい\\nもっている　カケラ　{STR_VAR_2}",
+ "QoL_Veiled_Mirage_Text_FloorBoss": "まぼろしダンジョン　{STR_VAR_1}かい\\nもっている　カケラ　{STR_VAR_2}\\pつよい　なにかが　みちを　まもっている！",
+ "QoL_Veiled_Mirage_Text_Loot": "まぼろしの　カケラを　みつけた！\\n+{STR_VAR_1}",
+ "QoL_Veiled_Mirage_Text_Boss": "{STR_VAR_1}が　ふしぎな　ひかりを　まとって　たちふさがる！\\pたたかう？",
+ "QoL_Veiled_Mirage_Text_BossLoot": "まもりぬしの　ひかりが　カケラに　なった！\\n+{STR_VAR_1}",
+ "QoL_Veiled_Mirage_Text_Portal": "{STR_VAR_1}かい。　カケラ　{STR_VAR_2}こ。\\nたおれたら　なくなってしまう。",
+ "QoL_Veiled_Mirage_Text_PortalShut": "まもりぬしが　いりぐちを　とじている。",
+ "QoL_Veiled_Mirage_Text_Deeper": "もっと　したへ",
+ "QoL_Veiled_Mirage_Text_Leave": "カケラを　もって　でる",
+ "QoL_Veiled_Mirage_Text_StayHere": "まだ　ここに　いる",
+ "QoL_Veiled_Mirage_Text_Bottom": "この　したは　もう　ない。　ゆめの　すべてを　みたのだ！",
+ "QoL_Veiled_Mirage_Text_Out": "カケラを　{STR_VAR_2}こ　もちかえった。\\nぜんぶで　{STR_VAR_3}こ。"
+}

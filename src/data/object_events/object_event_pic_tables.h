@@ -1981,6 +1981,10 @@ static const struct SpriteFrameImage sPicTable_Clipboard[] = {
     overworld_frame(gObjectEventPic_Clipboard, 2, 2, 0),
 };
 
+static const struct SpriteFrameImage sPicTable_QolRiftDen[] = { // [QoL]
+    overworld_frame(gObjectEventPic_QolRiftDen, 4, 4, 0),
+};
+
 static const struct SpriteFrameImage sPicTable_BirthIslandStoneFrlg[] = {
     overworld_frame(gObjectEventPic_BirthIslandStoneFrlg, 4, 4, 0),
 };

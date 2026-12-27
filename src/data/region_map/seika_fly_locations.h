@@ -49,3 +49,8 @@
         .mapsec = MAPSEC_SKYRIFT_RIFTWAKE_HARBOR,
         .flag = FLAG_QOL_SKYRIFT_FLY_RIFTWAKE,
     },
+    {
+        .regionMapType = REGION_MAP_SEIKA,
+        .mapsec = MAPSEC_VEILED_VEILHAVEN,
+        .flag = FLAG_QOL_VEILED_FLY,
+    },

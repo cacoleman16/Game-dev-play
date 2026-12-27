@@ -2629,7 +2629,18 @@
 #define FLAG_QOL_TIDAL_PALKIA                    QOL_EXTRA_FLAG(0xE6)  // Palkia left the Sunken Observatory
 #define FLAG_QOL_TIDAL_ITEM_MEADOW               QOL_EXTRA_FLAG(0xE7)  // Shiny Meadow item ball
 #define FLAG_QOL_TIDAL_ITEM_SUNKEN               QOL_EXTRA_FLAG(0xE8)  // Sunken Observatory item ball
-#define QOL_SEIKA_FLAGS_END QOL_EXTRA_FLAG(0xE9)
+#define FLAG_QOL_VEILED_FLY                      QOL_EXTRA_FLAG(0xE9)  // visited Veilhaven (Fly)
+#define FLAG_QOL_VEILED_KYUREM                   QOL_EXTRA_FLAG(0xEA)  // Kyurem left Frostveil Summit
+#define FLAG_QOL_VEILED_LILAC                    QOL_EXTRA_FLAG(0xEB)  // said goodbye to Lilac
+#define FLAG_QOL_VEILED_SPA                      QOL_EXTRA_FLAG(0xEC)  // got the hot spring keeper's gift
+#define FLAG_QOL_VEILED_CUP                      QOL_EXTRA_FLAG(0xED)  // won the first Champions' Cup
+#define FLAG_QOL_VEILED_ITEM_SAFARI              QOL_EXTRA_FLAG(0xEE)  // item ball
+#define FLAG_QOL_VEILED_ITEM_MANOR               QOL_EXTRA_FLAG(0xEF)  // item ball
+#define FLAG_QOL_VEILED_ITEM_MANOR_2F            QOL_EXTRA_FLAG(0xF0)  // item ball
+#define FLAG_QOL_VEILED_ITEM_CAVE                QOL_EXTRA_FLAG(0xF1)  // item ball
+#define FLAG_QOL_VEILED_ITEM_SUMMIT              QOL_EXTRA_FLAG(0xF2)  // item ball
+#define FLAG_QOL_VEILED_ITEM_BASE                QOL_EXTRA_FLAG(0xF3)  // item ball
+#define QOL_SEIKA_FLAGS_END QOL_EXTRA_FLAG(0xF4)
 // [QoL] end of Seika flags
 #else
 #define FLAG_QOL_EXP_SHARE          0

@@ -429,6 +429,14 @@
       "y": 11,
       "respawn_map": "MAP_SKYRIFT_RIFTWAKE_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_SKYRIFT_RIFTWAKE_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_VEILED_VEILHAVEN",
+      "map": "MAP_VEILED_VEILHAVEN",
+      "x": 14,
+      "y": 22,
+      "respawn_map": "MAP_SEIKA_VEILHAVEN_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_SEIKA_VEILHAVEN_NURSE"
     }
   ]
 }

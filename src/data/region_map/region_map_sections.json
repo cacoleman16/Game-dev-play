@@ -1993,6 +1993,69 @@
       "width": 1,
       "height": 1,
       "name_ja": "よるのいちば"
+    },
+    {
+      "id": "MAPSEC_VEILED_VEILHAVEN",
+      "name": "VEILHAVEN",
+      "x": 4,
+      "y": 12,
+      "width": 1,
+      "height": 1,
+      "name_ja": "ベールみなと"
+    },
+    {
+      "id": "MAPSEC_VEILED_SAFARI_RESERVE",
+      "name": "SAFARI RESERVE",
+      "x": 5,
+      "y": 12,
+      "width": 1,
+      "height": 1,
+      "name_ja": "サファリほごく"
+    },
+    {
+      "id": "MAPSEC_VEILED_MANOR",
+      "name": "HAUNTED MANOR",
+      "x": 3,
+      "y": 12,
+      "width": 1,
+      "height": 1,
+      "name_ja": "ゆうれいやしき"
+    },
+    {
+      "id": "MAPSEC_VEILED_FROSTVEIL",
+      "name": "FROSTVEIL PEAK",
+      "x": 4,
+      "y": 11,
+      "width": 1,
+      "height": 1,
+      "name_ja": "こおりベールやま"
+    },
+    {
+      "id": "MAPSEC_VEILED_MIRAGE",
+      "name": "MIRAGE DUNGEON",
+      "x": 3,
+      "y": 13,
+      "width": 1,
+      "height": 1,
+      "name_ja": "まぼろしダンジョン"
+    },
+    {
+      "id": "MAPSEC_VEILED_CUP",
+      "name": "CHAMPIONS' CUP",
+      "x": 5,
+      "y": 11,
+      "width": 1,
+      "height": 1,
+      "name_ja": "チャンピオンズカップ"
+    },
+    {
+      "id": "MAPSEC_VEILED_UMBRA_BASE",
+      "name": "UMBRA BASE",
+      "x": 5,
+      "y": 13,
+      "width": 1,
+      "height": 1,
+      "name_ja": "アンブラだんアジト"
     }
   ]
 }

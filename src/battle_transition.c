@@ -1800,7 +1800,23 @@ static bool8 PokeballsTrail_End(struct Task *task)
 
 bool8 FldEff_PokeballTrail(void)
 {
-    u8 spriteId = CreateSpriteAtEnd(&sSpriteTemplate_Pokeball, gFieldEffectArguments[0], gFieldEffectArguments[1], 0);
+    u8 spriteId = CreateSpriteAtEndUnchecked(&sSpriteTemplate_Pokeball, gFieldEffectArguments[0], gFieldEffectArguments[1], 0);
+
+    // [QoL] Big follower Pokémon can fill sprite memory. The ball's rows then
+    // just turn black, without the ball.
+    if (spriteId == MAX_SPRITES)
+    {
+        u16 *ptr = (u16 *)(BG_VRAM + (((REG_BG0CNT >> 8) & 0x1F) << 11));
+        u32 posY = gFieldEffectArguments[1] >> 3;
+
+        for (u32 y = posY - 2; y < posY + 2; y++)
+        {
+            for (u32 x = 0; x < 32; x++)
+                SET_TILE(ptr, y, x, 1);
+        }
+        FieldEffectActiveListRemove(FLDEFF_POKEBALL_TRAIL);
+        return FALSE;
+    }
     gSprites[spriteId].oam.priority = 0;
     gSprites[spriteId].oam.affineMode = ST_OAM_AFFINE_NORMAL;
     gSprites[spriteId].sSide = gFieldEffectArguments[2];

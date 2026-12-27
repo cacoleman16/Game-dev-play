@@ -816,6 +816,31 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .tiles = sDoorAnimTiles_SlidingDouble,
         .palettes = sDoorAnimPalettes_SlidingDouble
     },
+    // [QoL] Veiled Isles: the same doors under snow
+    {
+        .metatileNum = METATILE_GeneralFrlg_Door,
+        .tileset = &gTileset_General_Snow,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x1,
+        .tiles = sDoorAnimTiles_GeneralFrlg,
+        .palettes = sDoorAnimPalettes_GeneralFrlg
+    },
+    {
+        .metatileNum = METATILE_GeneralFrlg_SlidingSingleDoor,
+        .tileset = &gTileset_General_Snow,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_1x1,
+        .tiles = sDoorAnimTiles_SlidingSingle,
+        .palettes = sDoorAnimPalettes_SlidingSingle
+    },
+    {
+        .metatileNum = METATILE_GeneralFrlg_SlidingDoubleDoor,
+        .tileset = &gTileset_General_Snow,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_1x1,
+        .tiles = sDoorAnimTiles_SlidingDouble,
+        .palettes = sDoorAnimPalettes_SlidingDouble
+    },
     {
         .metatileNum = METATILE_PalletTown_Door,
         .tileset = &gTileset_PalletTown,

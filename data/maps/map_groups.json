@@ -1260,6 +1260,27 @@
     "Tidal_BossTower",
     "Tidal_SunkenHall",
     "Tidal_SunkenVault",
-    "Tidal_NightMarket"
+    "Tidal_NightMarket",
+    "Veiled_Veilhaven",
+    "Seika_Veilhaven_PokemonCenter_1F",
+    "Seika_Veilhaven_PokemonCenter_2F",
+    "Seika_Veilhaven_Mart",
+    "Veiled_SafariReserve",
+    "Veiled_Manor_1F",
+    "Veiled_Manor_2F",
+    "Veiled_Manor_Cellar",
+    "Veiled_FrostveilVillage",
+    "Seika_Frostveil_House1",
+    "Seika_Frostveil_House2",
+    "Veiled_FrostveilCave",
+    "Veiled_FrostveilSummit",
+    "Veiled_Mirage_Ice",
+    "Veiled_Mirage_Graves",
+    "Veiled_Mirage_Ruins",
+    "Veiled_Mirage_Lab",
+    "Veiled_Mirage_Glade",
+    "Veiled_CupArena",
+    "Veiled_UmbraBase",
+    "Veiled_UmbraThrone"
   ]
 }

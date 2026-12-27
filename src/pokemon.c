@@ -1,5 +1,6 @@
 #include "global.h"
 #include "qol_extras.h"
+#include "qol_veiled.h"
 #include "malloc.h"
 #include "apprentice.h"
 #include "battle.h"
@@ -895,6 +896,7 @@ bool32 ComputePlayerShinyOdds(u32 personality, u32 value)
         totalRerolls += 7;
     if (QoL_InShinyMeadow())
         totalRerolls += 31;
+    totalRerolls += QoL_OutbreakShinyRolls();
 
     if (LURE_STEP_COUNT != 0)
         totalRerolls += 1;
@@ -5159,6 +5161,7 @@ u16 GetBattleBGM(void)
         case TRAINER_CLASS_AQUA_LEADER:
         case TRAINER_CLASS_MAGMA_LEADER:
         case TRAINER_CLASS_NOVA_LEADER: // [QoL] Starfall
+        case TRAINER_CLASS_UMBRA_BOSS:
             return MUS_VS_AQUA_MAGMA_LEADER;
         case TRAINER_CLASS_TEAM_AQUA:
         case TRAINER_CLASS_TEAM_MAGMA:
@@ -5166,6 +5169,8 @@ u16 GetBattleBGM(void)
         case TRAINER_CLASS_MAGMA_ADMIN:
         case TRAINER_CLASS_TEAM_NOVA:
         case TRAINER_CLASS_NOVA_ADMIN:
+        case TRAINER_CLASS_TEAM_UMBRA:
+        case TRAINER_CLASS_UMBRA_ADMIN:
             return MUS_VS_AQUA_MAGMA;
         case TRAINER_CLASS_LEADER:
             return MUS_VS_GYM_LEADER;

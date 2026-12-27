@@ -329,7 +329,7 @@ class Canvas:
         return out
 
     def render(self, path, scale=1, marks=None):
-        pair = mt.TilesetPair(PRIMARY, self.secondary)
+        pair = mt.TilesetPair(getattr(self, 'primary', PRIMARY), self.secondary)
         mt.render_grid(pair, self.resolve(), scale, marks).save(path)
 
 

@@ -740,9 +740,25 @@
 #define TRAINER_TIDAL_GARDEN_LEAFEON               727
 #define TRAINER_TIDAL_GARDEN_GLACEON               728
 #define TRAINER_TIDAL_GARDEN_SYLVEON               729
+#define TRAINER_VEILED_SAFARI_GRUNT_1              730
+#define TRAINER_VEILED_SAFARI_GRUNT_2              731
+#define TRAINER_VEILED_MANOR_GRUNT_1               732
+#define TRAINER_VEILED_MANOR_GRUNT_2               733
+#define TRAINER_VEILED_SLATE_MANOR                 734
+#define TRAINER_VEILED_SKIER_FJORD                 735
+#define TRAINER_VEILED_SKIER_NEVE                  736
+#define TRAINER_VEILED_SUMMIT_GRUNT                737
+#define TRAINER_VEILED_JET_SUMMIT                  738
+#define TRAINER_VEILED_MIRA                        739
+#define TRAINER_VEILED_BASE_GRUNT_1                740
+#define TRAINER_VEILED_BASE_GRUNT_2                741
+#define TRAINER_VEILED_BASE_GRUNT_3                742
+#define TRAINER_VEILED_SLATE_BASE                  743
+#define TRAINER_VEILED_JET_BASE                    744
+#define TRAINER_VEILED_ONYX                        745
 // [QoL] end of Seika trainers
 
-#define TRAINERS_COUNT_FRLG                      730 // [QoL] was 624 (Team Nova and Seika added)
+#define TRAINERS_COUNT_FRLG                      746 // [QoL] was 624 (Team Nova and Seika added)
 #define MAX_TRAINERS_COUNT_FRLG                  768
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_FRLG_H

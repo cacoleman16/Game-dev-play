@@ -418,6 +418,10 @@ const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT] =
     [TRAINER_CLASS_TEAM_NOVA] =            { _("TEAM NOVA"), 10 },
     [TRAINER_CLASS_NOVA_ADMIN] =           { _("NOVA ADMIN"), 15 },
     [TRAINER_CLASS_NOVA_LEADER] =          { _("NOVA LEADER"), 30, BALL_CHERISH },
+    // [QoL] Veiled Isles
+    [TRAINER_CLASS_TEAM_UMBRA] =           { _("TEAM UMBRA"), 12 },
+    [TRAINER_CLASS_UMBRA_ADMIN] =          { _("UMBRA ADMIN"), 18 },
+    [TRAINER_CLASS_UMBRA_BOSS] =           { _("UMBRA BOSS"), 35, BALL_DUSK },
 };
 
 static void (*const sTurnActionsFuncsTable[])(void) =
@@ -5104,6 +5108,9 @@ static void HandleEndTurn_BattleWon(void)
         case TRAINER_CLASS_TEAM_NOVA: // [QoL] Starfall
         case TRAINER_CLASS_NOVA_ADMIN:
         case TRAINER_CLASS_NOVA_LEADER:
+        case TRAINER_CLASS_TEAM_UMBRA: // [QoL] Veiled Isles
+        case TRAINER_CLASS_UMBRA_ADMIN:
+        case TRAINER_CLASS_UMBRA_BOSS:
             PlayBGM(MUS_VICTORY_AQUA_MAGMA);
             break;
         case TRAINER_CLASS_LEADER:

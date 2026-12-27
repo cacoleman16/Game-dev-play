@@ -11,6 +11,7 @@
 #include "field_player_avatar.h"
 #include "link.h"
 #include "mass_outbreak.h"
+#include "qol_veiled.h"
 #include "metatile_behavior.h"
 #include "overworld.h"
 #include "ow_abilities.h"
@@ -575,12 +576,17 @@ bool8 TryGenerateWildMon(const struct WildPokemonInfo *wildMonInfo, enum WildPok
     }
 
     level = ChooseWildMonLevel(wildMonInfo->wildPokemon, wildMonIndex, area);
+    // [QoL] outbreaks and the Mirage Dungeon
+    u32 pickedLevel = level;
+    enum Species species = QoL_PickWildSpecies(wildMonInfo->wildPokemon[wildMonIndex].species, &pickedLevel, area == WILD_AREA_LAND);
+    level = pickedLevel;
     if (flags & WILD_CHECK_REPEL && !IsWildLevelAllowedByRepel(level))
         return FALSE;
     if (gMapHeader.mapLayoutId != LAYOUT_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_WILD_MONS && flags & WILD_CHECK_KEEN_EYE && !IsAbilityAllowingEncounter(level))
         return FALSE;
 
-    CreateWildMon(QoL_RandomizeSpecies(wildMonInfo->wildPokemon[wildMonIndex].species), level); // [QoL] randomizer
+    CreateWildMon(QoL_RandomizeSpecies(species), level); // [QoL] randomizer
+    QoL_WildSpeciesDone();
     return TRUE;
 }
 
@@ -712,7 +718,7 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
     }
     else
     {
-        if (MetatileBehavior_IsLandWildEncounter(curMetatileBehavior) == TRUE)
+        if (MetatileBehavior_IsLandWildEncounter(curMetatileBehavior) == TRUE || QoL_InMirage()) // [QoL] the whole Mirage floor
         {
             timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_LAND);
 

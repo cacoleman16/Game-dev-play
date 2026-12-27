@@ -1,0 +1,22 @@
+{
+ "Veiled_CupArena_Text_Onyx": "あら！　もう　チャンピオンが？　わたくしは　マダム・オニキス。　この　カップは　トレーナーの　みなさまへの　おくりもの。\\p8にんの　チャンピオンと　さいこうの　ポケモンが　ひとつ　やねの　したに。　ねむれませんわ！\\pまだ　じゅんびちゅうですの。　しまの　かんこうを　どうぞ。",
+ "Veiled_CupArena_Text_BarrierEarly": "「かんけいしゃ　いがい　たちいり　きんし」\\nドアの　まえで　むらさきの　ひかりが　ゆれている。",
+ "Veiled_CupArena_Text_BarrierLate": "オニキスは　いない。　ドアは　さけめの　ひかりで　ふさがれている。\\pまぼろしダンジョンの　がくしゃなら　くわしい　はずだ。",
+ "Veiled_CupArena_Text_Host": "チャンピオンズカップへ　ようこそ！　こんどは　ほんものです。\\p8にん　3かいせん。　ルールは　まいかい　かわります！　きょうは‥",
+ "Veiled_CupArena_Text_Rule0": "オープンカップ\\nなんでも　あり！",
+ "Veiled_CupArena_Text_Rule1": "リトルカップ\\nまだ　しんかして　いないが　しんかできる　ポケモンだけ。",
+ "Veiled_CupArena_Text_Rule2": "タイプカップ\\nてもち　ぜんぶが　せんとうの　ポケモンと　おなじ　タイプを　もつこと。",
+ "Veiled_CupArena_Text_Rule3": "ダブルカップ\\n2ひきずつ　たたかう。　2ひき　いじょう　ひつよう！",
+ "Veiled_CupArena_Text_Rule4": "でんせつ　きんしカップ\\nでんせつ　まぼろし　ウルトラビースト　パラドックスは　つかえない。",
+ "Veiled_CupArena_Text_Ask": "さんかできます。　あいては　あなたの　いちばん　つよい　ポケモンの　レベルに　あわせます。\\pでますか？",
+ "Veiled_CupArena_Text_CantEnter": "いまの　てもちでは　ルールに　あいません。　ボックスリンクで　かえるか　また　どうぞ！",
+ "Veiled_CupArena_Text_Quarter": "じゅんじゅんけっしょう！\\nあいては　{STR_VAR_1}！",
+ "Veiled_CupArena_Text_Semi": "じゅんけっしょう！　{STR_VAR_2}を　やぶった　{STR_VAR_1}の　とうじょう！",
+ "Veiled_CupArena_Text_Final": "けっしょう！　{STR_VAR_2}を　やぶった　{STR_VAR_1}と　たいせん！",
+ "Veiled_CupArena_Text_CupLose": "いい　しょうぶだった！　ゆうしょう　しろよ！",
+ "Veiled_CupArena_Text_Lost": "ざんねん　はいたいです！　ポケモンは　かいふくしました。　また　どうぞ。",
+ "Veiled_CupArena_Text_Won": "チャンピオンズカップ　ゆうしょう！\\nゆうしょう　{STR_VAR_1}かい",
+ "Veiled_CupArena_Text_FirstWin": "はじめての　ゆうしょうには　めずらしい　パートナーを！",
+ "Veiled_CupArena_Text_GotDreepy": "{PLAYER}は　いろちがいの　ドラメシヤを　もらった！",
+ "Veiled_CupArena_Text_Bye": "いつでも　おまちしております！"
+}

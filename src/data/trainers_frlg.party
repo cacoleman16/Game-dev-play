@@ -18399,4 +18399,561 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Calm Mind
 - Mystical Fire
 
+=== TRAINER_VEILED_SAFARI_GRUNT_1 ===
+Name: GRUNT
+Class: Team Umbra
+Pic: Qol Umbra M
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Smart Trainer
+
+Liepard
+Level: 64
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Knock Off
+- Play Rough
+- Fake Out
+- U-turn
+
+Mightyena
+Level: 64
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Crunch
+- Play Rough
+- Sucker Punch
+- Fire Fang
+
+=== TRAINER_VEILED_SAFARI_GRUNT_2 ===
+Name: GRUNT
+Class: Team Umbra
+Pic: Qol Umbra F
+Gender: Female
+Music: Intense
+Double Battle: No
+AI: Smart Trainer
+
+Arbok
+Level: 64
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Gunk Shot
+- Earthquake
+- Glare
+- Sucker Punch
+
+Honchkrow
+Level: 65
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Brave Bird
+- Night Slash
+- Heat Wave
+- Roost
+
+=== TRAINER_VEILED_MANOR_GRUNT_1 ===
+Name: GRUNT
+Class: Team Umbra
+Pic: Qol Umbra F
+Gender: Female
+Music: Intense
+Double Battle: No
+AI: Smart Trainer
+
+Drifblim
+Level: 65
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Ball
+- Thunderbolt
+- Will-O-Wisp
+- Acrobatics
+
+Houndoom
+Level: 66
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dark Pulse
+- Flamethrower
+- Nasty Plot
+- Sludge Bomb
+
+=== TRAINER_VEILED_MANOR_GRUNT_2 ===
+Name: GRUNT
+Class: Team Umbra
+Pic: Qol Umbra M
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Smart Trainer
+
+Muk
+Level: 65
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Gunk Shot
+- Shadow Sneak
+- Ice Punch
+- Drain Punch
+
+Sableye
+Level: 66
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Foul Play
+- Will-O-Wisp
+- Recover
+- Shadow Claw
+
+=== TRAINER_VEILED_SLATE_MANOR ===
+Name: SLATE
+Class: Umbra Admin
+Pic: Qol Slate
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore / Full Restore
+
+Banette
+Level: 67
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Claw
+- Knock Off
+- Will-O-Wisp
+- Shadow Sneak
+
+Krookodile
+Level: 67
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earthquake
+- Crunch
+- Stone Edge
+- Taunt
+
+Toxicroak
+Level: 67
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Drain Punch
+- Gunk Shot
+- Sucker Punch
+- Swords Dance
+
+Dusknoir @ Leftovers
+Level: 68
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Poltergeist
+- Earthquake
+- Ice Punch
+- Pain Split
+
+=== TRAINER_VEILED_SKIER_FJORD ===
+Name: FJORD
+Class: Hiker Frlg
+Pic: Hiker Frlg
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Smart Trainer
+
+Avalugg
+Level: 65
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Avalanche
+- Body Press
+- Recover
+- Earthquake
+
+Beartic
+Level: 66
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Icicle Crash
+- Superpower
+- Aqua Jet
+- Swords Dance
+
+=== TRAINER_VEILED_SKIER_NEVE ===
+Name: NEVE
+Class: Cooltrainer Frlg
+Pic: Cooltrainer F Frlg
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Smart Trainer
+
+Froslass
+Level: 66
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Ice Beam
+- Shadow Ball
+- Thunderbolt
+- Destiny Bond
+
+Ninetales-Alola @ Light Clay
+Level: 66
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Blizzard
+- Moonblast
+- Aurora Veil
+- Freeze-Dry
+
+Baxcalibur
+Level: 67
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Glaive Rush
+- Icicle Crash
+- Earthquake
+- Dragon Dance
+
+=== TRAINER_VEILED_SUMMIT_GRUNT ===
+Name: GRUNT
+Class: Team Umbra
+Pic: Qol Umbra M
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Smart Trainer
+
+Weavile
+Level: 67
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Knock Off
+- Icicle Crash
+- Ice Shard
+- Low Kick
+
+Scrafty
+Level: 67
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Drain Punch
+- Crunch
+- Dragon Dance
+- Ice Punch
+
+=== TRAINER_VEILED_JET_SUMMIT ===
+Name: JET
+Class: Umbra Admin
+Pic: Qol Jet
+Gender: Female
+Music: Intense
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore / Full Restore
+
+Crobat
+Level: 69
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Brave Bird
+- Cross Poison
+- Hypnosis
+- Roost
+
+Mandibuzz
+Level: 69
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Foul Play
+- Toxic
+- Roost
+- Brave Bird
+
+Magnezone
+Level: 69
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunderbolt
+- Flash Cannon
+- Tri Attack
+- Thunder Wave
+
+Hydreigon @ Life Orb
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dark Pulse
+- Draco Meteor
+- Flamethrower
+- Earth Power
+
+=== TRAINER_VEILED_MIRA ===
+Name: MIRA
+Class: Lass Frlg
+Pic: Lass Frlg
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Smart Trainer
+
+Clefable @ Leftovers
+Level: 74
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Moonblast
+- Flamethrower
+- Soft-Boiled
+- Calm Mind
+
+Ampharos
+Level: 74
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunderbolt
+- Dragon Pulse
+- Focus Blast
+- Cotton Guard
+
+Espeon
+Level: 74
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Dazzling Gleam
+- Shadow Ball
+- Morning Sun
+
+Minior @ White Herb
+Level: 75
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shell Smash
+- Acrobatics
+- Rock Slide
+- Earthquake
+
+Togekiss
+Level: 75
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Air Slash
+- Dazzling Gleam
+- Nasty Plot
+- Aura Sphere
+
+Metagross @ Life Orb
+Level: 76
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Meteor Mash
+- Zen Headbutt
+- Earthquake
+- Bullet Punch
+
+=== TRAINER_VEILED_BASE_GRUNT_1 ===
+Name: GRUNT
+Class: Team Umbra
+Pic: Qol Umbra F
+Gender: Female
+Music: Intense
+Double Battle: No
+AI: Smart Trainer
+
+Gengar
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Ball
+- Sludge Bomb
+- Focus Blast
+- Hypnosis
+
+Bisharp
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Iron Head
+- Sucker Punch
+- Swords Dance
+- Low Kick
+
+=== TRAINER_VEILED_BASE_GRUNT_2 ===
+Name: GRUNT
+Class: Team Umbra
+Pic: Qol Umbra M
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Smart Trainer
+
+Drapion
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Knock Off
+- Poison Jab
+- Earthquake
+- Swords Dance
+
+Mimikyu
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Play Rough
+- Shadow Claw
+- Shadow Sneak
+- Swords Dance
+
+=== TRAINER_VEILED_BASE_GRUNT_3 ===
+Name: GRUNT
+Class: Team Umbra
+Pic: Qol Umbra F
+Gender: Female
+Music: Intense
+Double Battle: No
+AI: Smart Trainer
+
+Zoroark
+Level: 71
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Night Daze
+- Flamethrower
+- Nasty Plot
+- Sludge Bomb
+
+Aegislash
+Level: 71
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Ball
+- Flash Cannon
+- King's Shield
+- Shadow Sneak
+
+=== TRAINER_VEILED_SLATE_BASE ===
+Name: SLATE
+Class: Umbra Admin
+Pic: Qol Slate
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore / Full Restore
+
+Dusknoir @ Leftovers
+Level: 73
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Poltergeist
+- Earthquake
+- Ice Punch
+- Pain Split
+
+Krookodile
+Level: 73
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earthquake
+- Crunch
+- Stone Edge
+- Taunt
+
+Toxicroak
+Level: 73
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Drain Punch
+- Gunk Shot
+- Sucker Punch
+- Swords Dance
+
+Grimmsnarl
+Level: 73
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Spirit Break
+- Darkest Lariat
+- Bulk Up
+- Drain Punch
+
+Chandelure @ Life Orb
+Level: 74
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Ball
+- Fire Blast
+- Energy Ball
+- Calm Mind
+
+=== TRAINER_VEILED_JET_BASE ===
+Name: JET
+Class: Umbra Admin
+Pic: Qol Jet
+Gender: Female
+Music: Intense
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore / Full Restore
+
+Crobat
+Level: 73
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Brave Bird
+- Cross Poison
+- Hypnosis
+- Roost
+
+Magnezone
+Level: 73
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunderbolt
+- Flash Cannon
+- Tri Attack
+- Thunder Wave
+
+Weavile
+Level: 73
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Knock Off
+- Icicle Crash
+- Ice Shard
+- Swords Dance
+
+Salazzle
+Level: 73
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flamethrower
+- Sludge Wave
+- Nasty Plot
+- Dragon Pulse
+
+Hydreigon @ Life Orb
+Level: 74
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dark Pulse
+- Draco Meteor
+- Flamethrower
+- Earth Power
+
+=== TRAINER_VEILED_ONYX ===
+Name: ONYX
+Class: Umbra Boss
+Pic: Qol Onyx
+Gender: Female
+Music: Intense
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore / Full Restore
+
+Umbreon @ Leftovers
+Level: 76
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Foul Play
+- Toxic
+- Moonlight
+- Protect
+
+Spiritomb
+Level: 76
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dark Pulse
+- Shadow Ball
+- Will-O-Wisp
+- Calm Mind
+
+Gengar
+Level: 77
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Ball
+- Sludge Wave
+- Focus Blast
+- Destiny Bond
+
+Tyranitar
+Level: 77
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Stone Edge
+- Crunch
+- Earthquake
+- Dragon Dance
+
+Roaring Moon
+Level: 77
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dragon Dance
+- Crunch
+- Acrobatics
+- Earthquake
+
+Darkrai @ Life Orb
+Level: 78
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dark Pulse
+- Dark Void
+- Sludge Bomb
+- Nasty Plot
+
 /* [QoL] end of Seika region */

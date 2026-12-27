@@ -1,0 +1,90 @@
+{
+  "id": "MAP_VEILED_FROSTVEIL_SUMMIT",
+  "name": "Veiled_FrostveilSummit",
+  "layout": "LAYOUT_VEILED_FROSTVEIL_SUMMIT",
+  "music": "MUS_RG_VICTORY_ROAD",
+  "region": "REGION_SEIKA",
+  "region_map_section": "MAPSEC_VEILED_FROSTVEIL",
+  "requires_flash": false,
+  "weather": "WEATHER_SNOW",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_UMBRA_M",
+      "x": 13,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "Veiled_FrostveilSummit_EventScript_Grunt",
+      "flag": "FLAG_TEMP_1",
+      "local_id": "LOCALID_VEILED_SUMMIT_GRUNT"
+    },
+    {
+      "local_id": "LOCALID_VEILED_KYUREM",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_QOL_KYUREM",
+      "x": 14,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Veiled_FrostveilSummit_EventScript_Kyurem",
+      "flag": "FLAG_QOL_VEILED_KYUREM"
+    },
+    {
+      "local_id": "LOCALID_VEILED_JET",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_JET",
+      "x": 14,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Veiled_FrostveilSummit_EventScript_Jet",
+      "flag": "FLAG_TEMP_1"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 20,
+      "y": 17,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Veiled_FrostveilSummit_EventScript_Item",
+      "flag": "FLAG_QOL_VEILED_ITEM_SUMMIT"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 10,
+      "y": 17,
+      "elevation": 3,
+      "dest_map": "MAP_VEILED_FROSTVEIL_CAVE",
+      "dest_warp_id": "3"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

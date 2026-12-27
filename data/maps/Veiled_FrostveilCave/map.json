@@ -1,0 +1,94 @@
+{
+  "id": "MAP_VEILED_FROSTVEIL_CAVE",
+  "name": "Veiled_FrostveilCave",
+  "layout": "LAYOUT_VEILED_FROSTVEIL_CAVE",
+  "music": "MUS_RG_MT_MOON",
+  "region": "REGION_SEIKA",
+  "region_map_section": "MAPSEC_VEILED_FROSTVEIL",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_UNDERGROUND",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_HIKER_FRLG",
+      "x": 6,
+      "y": 33,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "5",
+      "script": "Veiled_FrostveilCave_EventScript_Fjord",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_F",
+      "x": 14,
+      "y": 19,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "5",
+      "script": "Veiled_FrostveilCave_EventScript_Neve",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 4,
+      "y": 19,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Veiled_FrostveilCave_EventScript_Item",
+      "flag": "FLAG_QOL_VEILED_ITEM_CAVE"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 9,
+      "y": 36,
+      "elevation": 3,
+      "dest_map": "MAP_VEILED_FROSTVEIL_VILLAGE",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 10,
+      "y": 36,
+      "elevation": 3,
+      "dest_map": "MAP_VEILED_FROSTVEIL_VILLAGE",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 11,
+      "y": 36,
+      "elevation": 3,
+      "dest_map": "MAP_VEILED_FROSTVEIL_VILLAGE",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 10,
+      "y": 3,
+      "elevation": 3,
+      "dest_map": "MAP_VEILED_FROSTVEIL_SUMMIT",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

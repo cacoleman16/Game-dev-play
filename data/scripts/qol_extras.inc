@@ -9,11 +9,13 @@ QoL_EventScript_BoxLink::
 	waitmessage
 	dynmultipush QoL_Text_BoxLinkBoxes, 0
 	dynmultipush QoL_Text_BoxLinkHeal, 1
+	dynmultipush QoL_Text_BoxLinkSwarm, 3
 	dynmultipush QoL_Text_BoxLinkCancel, 2
-	dynmultistack 0, 0, FALSE, 3, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	dynmultistack 0, 0, FALSE, 4, FALSE, 0, DYN_MULTICHOICE_CB_NONE
 	switch VAR_RESULT
 	case 0, QoL_EventScript_BoxLinkBoxes
 	case 1, QoL_EventScript_BoxLinkHeal
+	case 3, QoL_EventScript_SwarmNews
 	closemessage
 	releaseall
 	end
