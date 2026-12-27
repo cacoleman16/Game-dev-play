@@ -154,9 +154,11 @@ QoL_EventScript_LanternportSailor::
 	waitmessage
 	dynmultipush QoL_Skyrift_Ferry_Text_Skyrift, 0
 	dynmultipush QoL_Skyrift_Ferry_Text_Vermilion, 1
+	dynmultipush QoL_Tidal_Text_Dest, 3
 	dynmultipush QoL_Text_DestCancel, 2
-	dynmultistack 0, 0, FALSE, 3, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	dynmultistack 0, 0, FALSE, 4, FALSE, 0, DYN_MULTICHOICE_CB_NONE
 	switch VAR_RESULT
+	case 3, QoL_EventScript_SailToTidal
 	case 0, QoL_EventScript_SailToSkyrift
 	case 1, QoL_EventScript_SailToKanto
 	msgbox QoL_Text_TidalComeBack, MSGBOX_DEFAULT
@@ -194,3 +196,46 @@ QoL_Skyrift_Ferry_Text_Skyrift::
 Skyrift_RiftwakeHarbor_QoLFly_OnTransition::
 	setflag FLAG_QOL_SKYRIFT_FLY_RIFTWAKE
 	end
+
+QoL_Tidal_Sunken_EventScript_Bell::
+	lock
+	faceplayer
+	goto_if_unset FLAG_QOL_SKYRIFT_CLIMAX, QoL_Tidal_Sunken_BellWait
+	msgbox QoL_Tidal_Sunken_Text_Bell, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, QoL_Tidal_Sunken_BellNo
+	closemessage
+	playse SE_M_DIVE
+	fadescreen FADE_TO_BLACK
+	warp MAP_TIDAL_SUNKEN_HALL, 10, 11
+	waitstate
+	end
+
+QoL_Tidal_Sunken_BellWait::
+	msgbox QoL_Tidal_Sunken_Text_BellWait, MSGBOX_DEFAULT
+	release
+	end
+
+QoL_Tidal_Sunken_BellNo::
+	release
+	end
+
+QoL_Tidal_Sunken_Text_BellWait::
+	.string "My diving bell goes right to the\n"
+	.string "sea floor. But the rift makes the\l"
+	.string "water boil.\p"
+	.string "Once somebody calms that sky, come\n"
+	.string "and see me!$"
+	.string "{JPN}{JPN}おれの　せんすい　ベルは　うみの　そこまで\n"
+	.string "いける。　だが　さけめの　せいで　うみが\l"
+	.string "あれてる。\p"
+	.string "そらが　おちついたら　また　きてくれ！$"
+
+QoL_Tidal_Sunken_Text_Bell::
+	.string "The sea's calm at last! And there\n"
+	.string "is a second OBSERVATORY down there,\l"
+	.string "full of air.\p"
+	.string "Take the diving bell down?$"
+	.string "{JPN}{JPN}やっと　うみが　しずまった！　そこには\n"
+	.string "もうひとつの　てんもんだいが　ある。　くうきも\l"
+	.string "あるぞ。\p"
+	.string "せんすい　ベルで　おりるか？$"

@@ -29,6 +29,7 @@ QoL_EventScript_TidalMenu::
 	call QoL_EventScript_PushBirthIsland @ [QoL] Starfall finale
 	call QoL_EventScript_PushSeika @ [QoL] Seika region (after the finale)
 	call QoL_EventScript_PushSkyrift @ [QoL] Skyrift Isles (docs/SKYRIFT.md)
+	dynmultipush QoL_Tidal_Text_Dest, 8 @ [QoL] Tidal Isles (docs/TIDAL_ISLES.md)
 	dynmultipush QoL_Text_DestCancel, 9
 	dynmultistack 0, 0, FALSE, 5, FALSE, 0, DYN_MULTICHOICE_CB_NONE
 	switch VAR_RESULT
@@ -40,6 +41,7 @@ QoL_EventScript_TidalMenu::
 	case 5, QoL_EventScript_SailToStarfallIsle
 	case 6, QoL_EventScript_SailToSeika
 	case 7, QoL_EventScript_SailToSkyrift
+	case 8, QoL_EventScript_SailToTidal
 	goto QoL_EventScript_TidalCancel
 	end
 

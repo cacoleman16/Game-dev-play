@@ -1,0 +1,17 @@
+{
+ "QoL_Tidal_Market_Text_Leave": "トモシビタウンに　もどるかい？",
+ "QoL_Tidal_Market_Text_Mystery": "この　はこに　ポケモンが　ねむっておる。　なにが　でるかは　わしも　しらん！\\p20000えんで　おまえさんの　ものじゃ。　どうする？",
+ "QoL_Tidal_Market_Text_MysteryGot": "はこが　ひらいた‥\\n{STR_VAR_1}だ！",
+ "QoL_Tidal_Market_Text_NoMoney": "おかねが　たりないよ。",
+ "QoL_Tidal_Market_Text_NoRoom": "もう　もてないようじゃ！",
+ "QoL_Tidal_Market_Text_Game": "ひを　さがせ！　3つの　ランタンの　ひとつに　ひが　ともってる。　1かい　1000えん！\\pやるかい？",
+ "QoL_Tidal_Market_Text_GamePick": "ぐるぐる　まわして‥\\nどれだ？",
+ "QoL_Tidal_Market_Text_Left": "ひだり",
+ "QoL_Tidal_Market_Text_Middle": "まんなか",
+ "QoL_Tidal_Market_Text_Right": "みぎ",
+ "QoL_Tidal_Market_Text_GameWin": "あたり！　いい　めを　してるね！",
+ "QoL_Tidal_Market_Text_GameLose": "はずれ！　ざんねん！",
+ "QoL_Tidal_Market_Text_GameAgain": "もういちど　1000えんで　やるかい？",
+ "Tidal_NightMarket_Text_Girl": "まいばん　きてるの！　ママには　ないしょよ。",
+ "Tidal_NightMarket_Text_OldMan": "ここの　しなは　そらから　おちたか　ふねから　おちたか‥　きくんじゃ　ないぞ！"
+}

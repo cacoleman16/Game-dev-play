@@ -18199,4 +18199,204 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Flamethrower
 - Leech Seed
 
+=== TRAINER_TIDAL_GARDEN_VAPOREON ===
+Name: MARINA
+Class: Swimmer F Frlg
+Pic: Swimmer F Frlg
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Smart Trainer
+
+Lanturn
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Volt Switch
+- Scald
+- Ice Beam
+- Thunder Wave
+
+Vaporeon @ Leftovers
+Level: 52
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Scald
+- Ice Beam
+- Wish
+- Shadow Ball
+
+=== TRAINER_TIDAL_GARDEN_JOLTEON ===
+Name: VOLKER
+Class: Camper Frlg
+Pic: Camper Frlg
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Smart Trainer
+
+Electivire
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Wild Charge
+- Ice Punch
+- Earthquake
+- Cross Chop
+
+Jolteon @ Leftovers
+Level: 52
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunderbolt
+- Shadow Ball
+- Volt Switch
+- Charm
+
+=== TRAINER_TIDAL_GARDEN_FLAREON ===
+Name: EMBERLY
+Class: Picnicker Frlg
+Pic: Picnicker Frlg
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Smart Trainer
+
+Ninetales
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flamethrower
+- Extrasensory
+- Nasty Plot
+- Will-O-Wisp
+
+Flareon @ Leftovers
+Level: 52
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flare Blitz
+- Superpower
+- Quick Attack
+- Will-O-Wisp
+
+=== TRAINER_TIDAL_GARDEN_ESPEON ===
+Name: DAWNA
+Class: Psychic Frlg
+Pic: Psychic F
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Smart Trainer
+
+Gardevoir
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Moonblast
+- Thunderbolt
+- Calm Mind
+
+Espeon @ Leftovers
+Level: 52
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Shadow Ball
+- Dazzling Gleam
+- Morning Sun
+
+=== TRAINER_TIDAL_GARDEN_UMBREON ===
+Name: NOCTIS
+Class: Cooltrainer Frlg
+Pic: Cooltrainer M Frlg
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Smart Trainer
+
+Weavile
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Night Slash
+- Icicle Crash
+- Ice Shard
+- Swords Dance
+
+Umbreon @ Leftovers
+Level: 52
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Foul Play
+- Toxic
+- Moonlight
+- Protect
+
+=== TRAINER_TIDAL_GARDEN_LEAFEON ===
+Name: FERN
+Class: Pkmn Breeder Frlg
+Pic: Pokemon Breeder Frlg
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Smart Trainer
+
+Roserade
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Giga Drain
+- Sludge Bomb
+- Shadow Ball
+- Sleep Powder
+
+Leafeon @ Leftovers
+Level: 52
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Leaf Blade
+- X-Scissor
+- Swords Dance
+- Synthesis
+
+=== TRAINER_TIDAL_GARDEN_GLACEON ===
+Name: SNOWDEN
+Class: Black Belt Frlg
+Pic: Black Belt Frlg
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Smart Trainer
+
+Mamoswine
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Icicle Crash
+- Earthquake
+- Ice Shard
+- Stone Edge
+
+Glaceon @ Leftovers
+Level: 52
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Ice Beam
+- Shadow Ball
+- Freeze-Dry
+- Mirror Coat
+
+=== TRAINER_TIDAL_GARDEN_SYLVEON ===
+Name: RIBBONA
+Class: Beauty Frlg
+Pic: Beauty Frlg
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Smart Trainer
+
+Clefable
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Moonblast
+- Flamethrower
+- Thunderbolt
+- Moonlight
+
+Sylveon @ Leftovers
+Level: 52
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Moonblast
+- Psyshock
+- Calm Mind
+- Mystical Fire
+
 /* [QoL] end of Seika region */

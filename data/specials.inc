@@ -651,3 +651,10 @@ gSpecials::
 	def_special QoL_PainterSet
 @ [QoL] The Evolution Expert (data/scripts/qol_evolution.inc)
 	def_special QoL_EvolutionInfo
+@ [QoL] The Tidal Isles and helpers (src/qol_extras.c)
+	def_special QoL_BoxLinkCheck
+	def_special QoL_ReadyEgg
+	def_special QoL_BossTowerPick
+	def_special QoL_BossTowerAfter
+	def_special QoL_MysteryMon
+	def_special QoL_IsNight

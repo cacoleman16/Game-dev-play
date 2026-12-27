@@ -1,6 +1,7 @@
 // [QoL] Merged regions: storage for the Hoenn flags and vars of the FireRed
 // build, and helpers for Hoenn maps. See include/qol_hoenn.h.
 #include "global.h"
+#include "qol_extras.h"
 #include "event_data.h"
 #include "qol_hoenn.h"
 #include "script.h"
@@ -79,7 +80,7 @@ void QoL_HoennSetup(void)
 bool32 QoL_VisibleWildActive(void)
 {
 #if IS_FRLG
-    if (FlagGet(FLAG_QOL_VISIBLE_WILD))
+    if (FlagGet(FLAG_QOL_VISIBLE_WILD) || QoL_InShinyMeadow())
         return TRUE;
     return gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_FARAWAY_ISLAND_INTERIOR)
         && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_FARAWAY_ISLAND_INTERIOR);

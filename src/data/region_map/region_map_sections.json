@@ -1948,6 +1948,51 @@
       "width": 1,
       "height": 1,
       "name_ja": "ノバてんもんだい"
+    },
+    {
+      "id": "MAPSEC_TIDAL_SHINY_MEADOW",
+      "name": "SHINY MEADOW",
+      "x": 21,
+      "y": 13,
+      "width": 1,
+      "height": 1,
+      "name_ja": "ヒカリのそうげん"
+    },
+    {
+      "id": "MAPSEC_TIDAL_EEVEE_GARDEN",
+      "name": "EEVEE GARDEN",
+      "x": 22,
+      "y": 13,
+      "width": 1,
+      "height": 1,
+      "name_ja": "イーブイのにわ"
+    },
+    {
+      "id": "MAPSEC_TIDAL_BOSS_TOWER",
+      "name": "BOSS TOWER",
+      "x": 21,
+      "y": 12,
+      "width": 1,
+      "height": 1,
+      "name_ja": "ボスタワー"
+    },
+    {
+      "id": "MAPSEC_TIDAL_SUNKEN_OBSERVATORY",
+      "name": "SUNKEN OBSERV.",
+      "x": 24,
+      "y": 13,
+      "width": 1,
+      "height": 1,
+      "name_ja": "しずんだてんもんだい"
+    },
+    {
+      "id": "MAPSEC_TIDAL_NIGHT_MARKET",
+      "name": "NIGHT MARKET",
+      "x": 18,
+      "y": 14,
+      "width": 1,
+      "height": 1,
+      "name_ja": "よるのいちば"
     }
   ]
 }

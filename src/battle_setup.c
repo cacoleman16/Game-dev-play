@@ -1,4 +1,5 @@
 #include "global.h"
+#include "qol_extras.h"
 #include "wild_encounter.h"
 #include "data.h"
 #include "main.h"
@@ -1511,7 +1512,7 @@ void BattleSetup_StartTrainerBattle(void)
 
         SetHillTrainerFlag();
     }
-    else if (GetTrainerBattleType(TRAINER_BATTLE_PARAM.opponentA) == TRAINER_BATTLE_TYPE_DOUBLES)
+    else if (GetTrainerBattleType(TRAINER_BATTLE_PARAM.opponentA) == TRAINER_BATTLE_TYPE_DOUBLES && !QoL_InBossTowerBattle()) // [QoL] the tower is singles
     {
         gBattleTypeFlags |= BATTLE_TYPE_DOUBLE;
     }
@@ -2232,6 +2233,7 @@ static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
     if (!GetTrainerStructFromId(trainerNum)->overrideTrainer)
     {
         CreateNPCTrainerPartyFromTrainer(party, GetTrainerStructFromId(trainerNum));
+        QoL_BossTowerScaleParty(party); // [QoL]
         return;
     }
 

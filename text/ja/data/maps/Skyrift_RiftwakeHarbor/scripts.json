@@ -10,5 +10,7 @@
  "QoL_Skyrift_Ferry_Text_Where": "どこへ　ふねを　だそうか？",
  "QoL_Skyrift_Ferry_Text_Lanternport": "トモシビタウン",
  "QoL_Skyrift_Ferry_Text_Vermilion": "クチバシティ",
- "QoL_Skyrift_Ferry_Text_Skyrift": "ソラサケしょとう"
+ "QoL_Skyrift_Ferry_Text_Skyrift": "ソラサケしょとう",
+ "QoL_Tidal_Sunken_Text_BellWait": "おれの　せんすい　ベルは　うみの　そこまで　いける。　だが　さけめの　せいで　うみが　あれてる。\\pそらが　おちついたら　また　きてくれ！",
+ "QoL_Tidal_Sunken_Text_Bell": "やっと　うみが　しずまった！　そこには　もうひとつの　てんもんだいが　ある。　くうきも　あるぞ。\\pせんすい　ベルで　おりるか？"
 }

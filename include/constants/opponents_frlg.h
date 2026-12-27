@@ -732,9 +732,17 @@
 #define TRAINER_SKYRIFT_SIRIUS_GATE                719
 #define TRAINER_SKYRIFT_SIRIUS                     720
 #define TRAINER_SKYRIFT_VEGA                       721
+#define TRAINER_TIDAL_GARDEN_VAPOREON              722
+#define TRAINER_TIDAL_GARDEN_JOLTEON               723
+#define TRAINER_TIDAL_GARDEN_FLAREON               724
+#define TRAINER_TIDAL_GARDEN_ESPEON                725
+#define TRAINER_TIDAL_GARDEN_UMBREON               726
+#define TRAINER_TIDAL_GARDEN_LEAFEON               727
+#define TRAINER_TIDAL_GARDEN_GLACEON               728
+#define TRAINER_TIDAL_GARDEN_SYLVEON               729
 // [QoL] end of Seika trainers
 
-#define TRAINERS_COUNT_FRLG                      722 // [QoL] was 624 (Team Nova and Seika added)
+#define TRAINERS_COUNT_FRLG                      730 // [QoL] was 624 (Team Nova and Seika added)
 #define MAX_TRAINERS_COUNT_FRLG                  768
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_FRLG_H

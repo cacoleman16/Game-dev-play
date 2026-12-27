@@ -1042,3 +1042,44 @@ QoL_Skyrift_Chat_MIRAStartB::
 	msgbox QoL_Skyrift_Chat_Text_MIRAStartB, MSGBOX_DEFAULT
 	release
 	end
+
+QoL_Tidal_Market_EventScript_Lamplighter::
+	lock
+	faceplayer
+	special QoL_IsNight
+	goto_if_eq VAR_RESULT, TRUE, QoL_Tidal_Market_Night
+	msgbox QoL_Tidal_Market_Text_Day, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, QoL_Tidal_Market_Close
+	goto QoL_Tidal_Market_Go
+
+QoL_Tidal_Market_Night::
+	msgbox QoL_Tidal_Market_Text_Night, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, QoL_Tidal_Market_Close
+QoL_Tidal_Market_Go::
+	closemessage
+	fadescreen FADE_TO_BLACK
+	delay 30
+	warp MAP_TIDAL_NIGHT_MARKET, 14, 15
+	waitstate
+	end
+
+QoL_Tidal_Market_Close::
+	release
+	end
+
+QoL_Tidal_Market_Text_Day::
+	.string "The NIGHT MARKET only opens after\n"
+	.string "dark, down a lane no map shows.\p"
+	.string "Shall we sit and wait until the\n"
+	.string "lanterns are lit?$"
+	.string "{JPN}{JPN}よるの　いちばは　くらく　なってから\n"
+	.string "ひらくのさ。　ちずに　ない　こみちの　おくでね。\p"
+	.string "あかりが　ともるまで　まつかい？$"
+
+QoL_Tidal_Market_Text_Night::
+	.string "The lanterns are lit. The NIGHT\n"
+	.string "MARKET is open!\p"
+	.string "Follow me?$"
+	.string "{JPN}{JPN}あかりが　ともった。　よるの　いちばが\n"
+	.string "ひらいたよ！\p"
+	.string "ついて　くるかい？$"

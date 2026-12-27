@@ -2622,7 +2622,14 @@
 #define FLAG_QOL_SKYRIFT_HIDE_INN_ALTAIR         QOL_EXTRA_FLAG(0xDF)  // Altair not in the Riftwake Inn lobby
 #define FLAG_QOL_SKYRIFT_HIDE_INN_DENEB          QOL_EXTRA_FLAG(0xE0)  // Deneb not in the Riftwake Inn lobby
 #define FLAG_QOL_SKYRIFT_HIDE_INN_MIRA           QOL_EXTRA_FLAG(0xE1)  // Mira not in the Riftwake Inn lobby
-#define QOL_SEIKA_FLAGS_END QOL_EXTRA_FLAG(0xE2)
+#define FLAG_QOL_TIDAL_NO_WHITEOUT               QOL_EXTRA_FLAG(0xE2)  // in a Boss Tower climb: losing doesn't black out
+#define FLAG_QOL_TIDAL_TOWER_WON                 QOL_EXTRA_FLAG(0xE3)  // first full Boss Tower climb
+#define FLAG_QOL_TIDAL_GARDEN_PRIZE              QOL_EXTRA_FLAG(0xE4)  // got the Eevee Garden's shiny Eevee
+#define FLAG_QOL_TIDAL_LAMPS                     QOL_EXTRA_FLAG(0xE5)  // solved the Sunken Observatory's star-stones
+#define FLAG_QOL_TIDAL_PALKIA                    QOL_EXTRA_FLAG(0xE6)  // Palkia left the Sunken Observatory
+#define FLAG_QOL_TIDAL_ITEM_MEADOW               QOL_EXTRA_FLAG(0xE7)  // Shiny Meadow item ball
+#define FLAG_QOL_TIDAL_ITEM_SUNKEN               QOL_EXTRA_FLAG(0xE8)  // Sunken Observatory item ball
+#define QOL_SEIKA_FLAGS_END QOL_EXTRA_FLAG(0xE9)
 // [QoL] end of Seika flags
 #else
 #define FLAG_QOL_EXP_SHARE          0

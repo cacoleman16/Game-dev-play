@@ -1,4 +1,5 @@
 #include "global.h"
+#include "qol_extras.h"
 #include "data.h"
 #include "event_data.h"
 #include "script.h"
@@ -48,6 +49,9 @@ enum DifficultyLevel GetBattlePartnerDifficultyLevel(u16 partnerId)
 enum DifficultyLevel GetTrainerDifficultyLevel(u16 trainerId)
 {
     enum DifficultyLevel difficulty = GetCurrentDifficultyLevel();
+
+    if (QoL_InBossTowerBattle()) // [QoL] leaders bring their HARD MODE teams
+        difficulty = DIFFICULTY_HARD;
 
     if (difficulty == DIFFICULTY_NORMAL)
         return DIFFICULTY_NORMAL;

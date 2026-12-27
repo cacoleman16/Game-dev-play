@@ -1,0 +1,10 @@
+{
+ "QoL_Tidal_Tower_Text_Hello": "ボスタワーへ　ようこそ！\\pカントー　ホウエン　セイカの　リーダー　3にんずつ　さいごに　チャンピオン。　ぜんぶで　10せんです。\\pレベル70から　だんだん　つよく　なります。　3せんごとに　かいふくします。\\pのぼりますか？",
+ "QoL_Tidal_Tower_Text_Closed": "ボスタワーへ　ようこそ！\\pカントーと　ホウエンと　セイカの　チャンピオンだけが　のぼれます。　また　どうぞ！",
+ "QoL_Tidal_Tower_Text_Next": "だい{STR_VAR_2}せん！\\n{STR_VAR_1}の　とうじょう！",
+ "QoL_Tidal_Tower_Text_Lose": "みごと！　もっと　うえへ　すすめ！",
+ "QoL_Tidal_Tower_Text_Rest": "ポケモンは　かいふくしました。\\nつづけますか？",
+ "QoL_Tidal_Tower_Text_Top": "ちょうじょうです！　3つの　ちほうの　リーダーと　チャンピオンに　かちました！\\pおめでとうございます！",
+ "QoL_Tidal_Tower_Text_Lost": "おしかった！　ポケモンは　かいふくしました。　また　ちょうせんしてください。",
+ "QoL_Tidal_Tower_Text_Bye": "いつでも　おまちしております。"
+}

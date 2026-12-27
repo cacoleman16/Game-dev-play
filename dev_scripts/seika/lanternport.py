@@ -104,6 +104,7 @@ def build():
     # the Evolution Expert (data/scripts/qol_evolution.inc)
     pc.objects.append(g.obj('OBJ_EVENT_GFX_SCIENTIST', 0, 4, 'QoL_EventScript_EvolutionExpert',
                             move='MOVEMENT_TYPE_FACE_RIGHT'))
+    pc.objects.append(g.obj('OBJ_EVENT_GFX_DAISY', 0, 2, 'QoL_EventScript_EggHelper'))
     mart('Lanternport', SEC, t, w_mart, MART_ITEMS, npcs=[
         ('OBJ_EVENT_GFX_GENTLEMAN_FRLG', 6, 4,
          'A FIRE STONE for the festival\n'

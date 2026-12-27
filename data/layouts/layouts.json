@@ -9765,6 +9765,71 @@
       "border_filepath": "data/layouts/Skyrift_Observatory_Roof/border.bin",
       "blockdata_filepath": "data/layouts/Skyrift_Observatory_Roof/map.bin",
       "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_TIDAL_SHINY_MEADOW",
+      "name": "Tidal_ShinyMeadow_Layout",
+      "width": 34,
+      "height": 40,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_General_Frlg",
+      "secondary_tileset": "gTileset_SeviiIslands67",
+      "border_filepath": "data/layouts/Tidal_ShinyMeadow/border.bin",
+      "blockdata_filepath": "data/layouts/Tidal_ShinyMeadow/map.bin",
+      "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_TIDAL_EEVEE_GARDEN",
+      "name": "Tidal_EeveeGarden_Layout",
+      "width": 38,
+      "height": 26,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_General_Frlg",
+      "secondary_tileset": "gTileset_SeviiIslands67",
+      "border_filepath": "data/layouts/Tidal_EeveeGarden/border.bin",
+      "blockdata_filepath": "data/layouts/Tidal_EeveeGarden/map.bin",
+      "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_TIDAL_SUNKEN_HALL",
+      "name": "Tidal_SunkenHall_Layout",
+      "width": 22,
+      "height": 15,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_BuildingFrlg",
+      "secondary_tileset": "gTileset_SilphCo",
+      "border_filepath": "data/layouts/Tidal_SunkenHall/border.bin",
+      "blockdata_filepath": "data/layouts/Tidal_SunkenHall/map.bin",
+      "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_TIDAL_SUNKEN_VAULT",
+      "name": "Tidal_SunkenVault_Layout",
+      "width": 22,
+      "height": 15,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_BuildingFrlg",
+      "secondary_tileset": "gTileset_SilphCo",
+      "border_filepath": "data/layouts/Tidal_SunkenVault/border.bin",
+      "blockdata_filepath": "data/layouts/Tidal_SunkenVault/map.bin",
+      "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_TIDAL_NIGHT_MARKET",
+      "name": "Tidal_NightMarket_Layout",
+      "width": 28,
+      "height": 22,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_General_Frlg",
+      "secondary_tileset": "gTileset_VermilionCity",
+      "border_filepath": "data/layouts/Tidal_NightMarket/border.bin",
+      "blockdata_filepath": "data/layouts/Tidal_NightMarket/map.bin",
+      "layout_version": "frlg"
     }
   ]
 }

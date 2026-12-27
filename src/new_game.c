@@ -1,4 +1,5 @@
 #include "global.h"
+#include "qol_extras.h"
 #include "qol_hoenn.h"
 #include "clock.h"
 #include "new_game.h"
@@ -257,6 +258,7 @@ static void SetupQoLNewGame(void)
     AddBagItem(ITEM_Z_POWER_RING, 1);
     AddBagItem(ITEM_DYNAMAX_BAND, 1);
     AddBagItem(ITEM_TERA_ORB, 1);
+    QoL_GiveBoxLink(); // PC boxes and healing anywhere
     FlagSet(FLAG_QOL_DYNAMAX_BATTLES);
     FlagSet(FLAG_QOL_TERA_ORB_CHARGED);
     // Side quest: the Galarian birds stay hidden until Field Research reveals them.

@@ -495,3 +495,9 @@ http://localhost:8000.
    and a randomizer option for gift Pokémon with matching dialogue.
 4. **Hoenn polish**: Hoenn badges on the trainer card, PokéNav, and translating Hoenn's ~4,300 texts into Japanese.
 5. **More side quests**, e.g. around the Sevii Islands and the Trainer Tower.
+
+## Tidal Isles, Night Market and new helpers
+
+Shiny Meadow, Eevee Garden, Boss Tower, Night Market, Sunken Observatory, the
+Box Link (Boxes and healing anywhere) and the Egg helper: see
+[docs/TIDAL_ISLES.md](docs/TIDAL_ISLES.md).

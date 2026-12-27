@@ -1,4 +1,5 @@
 #include "global.h"
+#include "qol_extras.h"
 #include "overworld.h"
 #include "battle_pyramid.h"
 #include "battle_setup.h"
@@ -2125,6 +2126,9 @@ void CB2_ContinueSavedGame(void)
         ResetWinStreaks();
 
     LoadSaveblockMapHeader();
+#if IS_FRLG
+    QoL_GiveBoxLink(); // [QoL] for saves from before it existed
+#endif
     ClearDiveAndHoleWarps();
     trainerHillMapId = GetCurrentTrainerHillMapId();
     if (gMapHeader.mapLayoutId == LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR)

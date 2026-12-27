@@ -64,6 +64,8 @@ static const u8* const sTrainerSlides[DIFFICULTY_COUNT][TRAINER_PARTNER(PARTNER_
     },
 };
 
+static const u8* const sNoTrainerSlides[TRAINER_SLIDE_COUNT] = {0}; // [QoL]
+
 static const u8* const sFrontierTrainerSlides[DIFFICULTY_COUNT][FRONTIER_TRAINERS_COUNT][TRAINER_SLIDE_COUNT] =
 {
     [DIFFICULTY_NORMAL] =
@@ -127,6 +129,8 @@ static const u8* const *GetTrainerSlideArray(enum DifficultyLevel difficulty, u3
 #else
     if (gBattleTypeFlags & BATTLE_TYPE_FRONTIER)
         return sFrontierTrainerSlides[difficulty][trainerId];
+    else if (trainerId >= ARRAY_COUNT(sTrainerSlides[0]))
+        return sNoTrainerSlides; // [QoL] Hoenn's trainers come after the table (HARD MODE read past its end)
     else
         return sTrainerSlides[difficulty][trainerId];
 #endif // TESTING

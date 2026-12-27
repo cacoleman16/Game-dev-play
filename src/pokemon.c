@@ -1,4 +1,5 @@
 #include "global.h"
+#include "qol_extras.h"
 #include "malloc.h"
 #include "apprentice.h"
 #include "battle.h"
@@ -892,6 +893,8 @@ bool32 ComputePlayerShinyOdds(u32 personality, u32 value)
         totalRerolls += 31;
     else if (FlagGet(FLAG_QOL_SHINY_X8))
         totalRerolls += 7;
+    if (QoL_InShinyMeadow())
+        totalRerolls += 31;
 
     if (LURE_STEP_COUNT != 0)
         totalRerolls += 1;

@@ -1741,6 +1741,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/qol_starfall.inc"
 	.include "data/scripts/qol_shiny.inc"
 	.include "data/scripts/qol_evolution.inc"
+	.include "data/scripts/qol_extras.inc"
 	.include "data/scripts/battle_frontier.inc"
 	.include "data/scripts/apricorn_tree.inc"
 	.include "data/scripts/wild_encounter.inc"

@@ -1,0 +1,14 @@
+{
+ "QoL_Text_BoxLinkWhat": "ボックスリンクが　うなっている。\\nなにを　する？",
+ "QoL_Text_BoxLinkBoxes": "ポケモンボックス",
+ "QoL_Text_BoxLinkHeal": "かいふく",
+ "QoL_Text_BoxLinkCancel": "やめる",
+ "QoL_Text_BoxLinkHealed": "てもちの　ポケモンが　げんきに　なった！",
+ "QoL_Text_BoxLinkNuzlocke": "ナズロックの　ルールでは　かいふくに　つかえない。",
+ "QoL_Text_BoxLinkNo": "ここは　でんぱが　とどかない。",
+ "QoL_Text_EggHello": "わたしが　うたうと　タマゴが　すぐに　かえるの！\\p2000えんよ。　うたって　あげようか？",
+ "QoL_Text_EggReady": "ラララ‥　あっ！　うごいた！",
+ "QoL_Text_EggNotEgg": "それは　タマゴじゃ　ないわ！",
+ "QoL_Text_EggNoMoney": "おかねが　たりないわ。",
+ "QoL_Text_EggTip": "しってた？　ポケモンの　つよさの　がめんは　とても　べんりよ。\\pさいしょの　ページで　Aボタンを　おすと　なまえを　かえられるの。\\pわざの　ページで　スタートを　おすと　わざを　おもいだせるわ！"
+}
