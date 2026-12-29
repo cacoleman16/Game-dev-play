@@ -507,7 +507,7 @@ http://localhost:8000.
    strings that FireRed never shows are left in English.
 3. **Hard mode for more trainers** (rival fights, Giovanni's Rocket battles),
    and a randomizer option for gift Pokémon with matching dialogue.
-4. **Hoenn polish**: Hoenn badges on the trainer card, PokéNav, and translating Hoenn's ~4,300 texts into Japanese.
+4. **Hoenn polish**: PokéNav, and translating Hoenn's ~4,300 texts into Japanese.
 5. **More side quests**, e.g. around the Sevii Islands and the Trainer Tower.
 
 ## Tidal Isles, Night Market and new helpers
