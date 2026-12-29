@@ -37,6 +37,7 @@ QoL_EventScript_CoachOne::
 	special QoL_CoachCheck
 	goto_if_eq VAR_RESULT, FALSE, QoL_EventScript_CoachNoNeed
 	showmoneybox 0, 0
+	bufferpartymonnick STR_VAR_1, VAR_0x8004 @ the money box uses STR_VAR_1 too
 	msgbox QoL_Text_CoachPriceOne, MSGBOX_YESNO
 	goto QoL_EventScript_CoachDeal
 
@@ -94,8 +95,7 @@ QoL_LevelCoach_Items::
 	.2byte ITEM_EXP_CANDY_XL
 	.2byte ITEM_LUCKY_EGG
 	.2byte ITEM_NONE
-	release
-	end
+	.align 2
 
 QoL_EventScript_CoachExpSpeed::
 	call QoL_EventScript_NextExpSpeed
