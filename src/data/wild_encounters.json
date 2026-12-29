@@ -39214,6 +39214,302 @@
               }
             ]
           }
+        },
+        {
+          "map": "MAP_NIGHT_LULLWATER",
+          "base_label": "gNight_Lullwater",
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_JELLICENT"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_LANTURN"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_DEWGONG"
+              },
+              {
+                "min_level": 62,
+                "max_level": 66,
+                "species": "SPECIES_SLOWBRO"
+              },
+              {
+                "min_level": 64,
+                "max_level": 68,
+                "species": "SPECIES_MILOTIC"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 40,
+                "max_level": 45,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 40,
+                "max_level": 45,
+                "species": "SPECIES_CHINCHOU"
+              },
+              {
+                "min_level": 45,
+                "max_level": 50,
+                "species": "SPECIES_FRILLISH"
+              },
+              {
+                "min_level": 45,
+                "max_level": 50,
+                "species": "SPECIES_CHINCHOU"
+              },
+              {
+                "min_level": 45,
+                "max_level": 50,
+                "species": "SPECIES_FINNEON"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LANTURN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LUMINEON"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_JELLICENT"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_MILOTIC"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_EELEKTROSS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_NIGHT_GLOAMFEN",
+          "base_label": "gNight_Gloamfen",
+          "land_mons": {
+            "encounter_rate": 14,
+            "mons": [
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_MISDREAVUS"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_PHANTUMP"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_LAMPENT"
+              },
+              {
+                "min_level": 65,
+                "max_level": 67,
+                "species": "SPECIES_HYPNO"
+              },
+              {
+                "min_level": 65,
+                "max_level": 67,
+                "species": "SPECIES_NOCTOWL"
+              },
+              {
+                "min_level": 65,
+                "max_level": 67,
+                "species": "SPECIES_SHIINOTIC"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_MUNNA"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_MUSHARNA"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_GOURGEIST"
+              },
+              {
+                "min_level": 67,
+                "max_level": 69,
+                "species": "SPECIES_MISMAGIUS"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_KOMALA"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_NIGHT_GROTTO",
+          "base_label": "gNight_Grotto",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_SABLEYE"
+              },
+              {
+                "min_level": 65,
+                "max_level": 67,
+                "species": "SPECIES_DUSCLOPS"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_CARBINK"
+              },
+              {
+                "min_level": 65,
+                "max_level": 67,
+                "species": "SPECIES_MAWILE"
+              },
+              {
+                "min_level": 65,
+                "max_level": 67,
+                "species": "SPECIES_GRANBULL"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_BOLDORE"
+              },
+              {
+                "min_level": 65,
+                "max_level": 67,
+                "species": "SPECIES_CHIMECHO"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_AXEW"
+              },
+              {
+                "min_level": 67,
+                "max_level": 69,
+                "species": "SPECIES_NOIVERN"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_GLIMMET"
+              },
+              {
+                "min_level": 67,
+                "max_level": 69,
+                "species": "SPECIES_AEGISLASH_SHIELD"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_NIGHT_RIDGE",
+          "base_label": "gNight_Ridge",
+          "land_mons": {
+            "encounter_rate": 14,
+            "mons": [
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_NOCTOWL"
+              },
+              {
+                "min_level": 65,
+                "max_level": 67,
+                "species": "SPECIES_ABSOL"
+              },
+              {
+                "min_level": 65,
+                "max_level": 67,
+                "species": "SPECIES_SKARMORY"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_GLIGAR"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_LYCANROC_MIDNIGHT"
+              },
+              {
+                "min_level": 65,
+                "max_level": 67,
+                "species": "SPECIES_CLEFABLE"
+              },
+              {
+                "min_level": 65,
+                "max_level": 67,
+                "species": "SPECIES_LUNATONE"
+              },
+              {
+                "min_level": 65,
+                "max_level": 67,
+                "species": "SPECIES_SOLROCK"
+              },
+              {
+                "min_level": 65,
+                "max_level": 67,
+                "species": "SPECIES_STARAPTOR"
+              },
+              {
+                "min_level": 67,
+                "max_level": 69,
+                "species": "SPECIES_GLISCOR"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_BOMBIRDIER"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_MANDIBUZZ"
+              }
+            ]
+          }
         }
       ]
     },

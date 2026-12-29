@@ -2056,6 +2056,51 @@
       "width": 1,
       "height": 1,
       "name_ja": "アンブラだんアジト"
+    },
+    {
+      "id": "MAPSEC_NIGHT_LULLWATER",
+      "name": "LULLWATER",
+      "x": 4,
+      "y": 6,
+      "width": 1,
+      "height": 1,
+      "name_ja": "ララバイみなと"
+    },
+    {
+      "id": "MAPSEC_NIGHT_GLOAMFEN",
+      "name": "GLOAMFEN",
+      "x": 4,
+      "y": 5,
+      "width": 1,
+      "height": 1,
+      "name_ja": "うすやみのぬま"
+    },
+    {
+      "id": "MAPSEC_NIGHT_GROTTO",
+      "name": "HUSHED GROTTO",
+      "x": 3,
+      "y": 4,
+      "width": 1,
+      "height": 1,
+      "name_ja": "しずまりのほらあな"
+    },
+    {
+      "id": "MAPSEC_NIGHT_RIDGE",
+      "name": "WAKING RIDGE",
+      "x": 5,
+      "y": 4,
+      "width": 1,
+      "height": 1,
+      "name_ja": "めざめのおね"
+    },
+    {
+      "id": "MAPSEC_NIGHT_SPIRE",
+      "name": "MOONLESS SPIRE",
+      "x": 4,
+      "y": 3,
+      "width": 1,
+      "height": 1,
+      "name_ja": "つきなしのとう"
     }
   ]
 }

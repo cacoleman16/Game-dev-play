@@ -1,0 +1,106 @@
+{
+  "id": "MAP_NIGHT_SPIRE_2F",
+  "name": "Night_Spire_2F",
+  "layout": "LAYOUT_NIGHT_SPIRE_2F",
+  "music": "MUS_RG_POKE_TOWER",
+  "region": "REGION_SEIKA",
+  "region_map_section": "MAPSEC_NIGHT_SPIRE",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 2,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_LITTLE_BOY_FRLG",
+      "x": 7,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Night_Spire_2F_EventScript_Boy",
+      "flag": "FLAG_TEMP_1"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_QOL_DARKRAI",
+      "x": 7,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Night_Spire_2F_EventScript_Boy",
+      "flag": "FLAG_TEMP_1"
+    },
+    {
+      "local_id": "LOCALID_NIGHT_TOP_CRESSELIA",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_QOL_CRESSELIA",
+      "x": 7,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Night_Spire_2F_EventScript_Cresselia",
+      "flag": "FLAG_TEMP_5"
+    },
+    {
+      "local_id": "LOCALID_NIGHT_TOP_DARKRAI",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_QOL_DARKRAI",
+      "x": 7,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Night_Spire_2F_EventScript_Darkrai",
+      "flag": "FLAG_TEMP_4"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 2,
+      "y": 10,
+      "elevation": 3,
+      "dest_map": "MAP_NIGHT_SPIRE_1F",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 7,
+      "y": 6,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Night_Spire_2F_EventScript_Stone"
+    },
+    {
+      "type": "sign",
+      "x": 7,
+      "y": 7,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Night_Spire_2F_EventScript_Stone"
+    }
+  ]
+}

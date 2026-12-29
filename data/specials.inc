@@ -650,6 +650,13 @@ gSpecials::
 	def_special QoL_PainterCheck
 	def_special QoL_PainterSet
 	def_special QoL_CountShinyKinds @ src/qol_shiny.c
+	def_special QoL_NightSet @ src/qol_night.c
+	def_special QoL_NightTest @ src/qol_night.c
+	def_special QoL_NightHide @ src/qol_night.c
+	def_special QoL_NightStage @ src/qol_night.c
+	def_special QoL_NightFenDark @ src/qol_night.c
+	def_special QoL_NightFenBrighten @ src/qol_night.c
+	def_special QoL_NightLampsLeft @ src/qol_night.c
 @ [QoL] The Evolution Expert (data/scripts/qol_evolution.inc)
 	def_special QoL_EvolutionInfo
 @ [QoL] The Tidal Isles and helpers (src/qol_extras.c)

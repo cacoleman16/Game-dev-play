@@ -451,9 +451,16 @@ def write_maps(maps, group, region, scripts_inc, mapsecs=(), heal_locations=(), 
     _update_json('data/layouts/layouts.json', upd_layouts)
 
     def upd_groups(d):
-        if group not in d['group_order']:
-            d['group_order'].append(group)
-        d[group] = [m.name for m in maps]
+        # a group holds at most 127 maps (the save stores map numbers as s8), so a
+        # map can name another group; groups are only ever added at the end
+        groups = {group: []}
+        for m in maps:
+            groups.setdefault(getattr(m, 'group', group), []).append(m.name)
+        for k, names in groups.items():
+            assert len(names) <= 127, k
+            if k not in d['group_order']:
+                d['group_order'].append(k)
+            d[k] = names
     _update_json('data/maps/map_groups.json', upd_groups)
 
     with open(os.path.join(ROOT, scripts_inc), 'w', encoding='utf-8') as f:

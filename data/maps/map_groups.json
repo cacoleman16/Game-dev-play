@@ -75,7 +75,8 @@
     "gMapGroup_IndoorTwoIslandRoute_Frlg",
     "gMapGroup_IndoorSixIslandRoute_Frlg",
     "gMapGroup_IndoorSevenIslandRoute_Frlg",
-    "gMapGroup_Seika"
+    "gMapGroup_Seika",
+    "gMapGroup_Night"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1282,5 +1283,19 @@
     "Veiled_CupArena",
     "Veiled_UmbraBase",
     "Veiled_UmbraThrone"
+  ],
+  "gMapGroup_Night": [
+    "Night_Lullwater",
+    "Seika_Lullwater_PokemonCenter_1F",
+    "Seika_Lullwater_PokemonCenter_2F",
+    "Seika_Lullwater_Mart",
+    "Seika_Lullwater_House1",
+    "Night_Gloamfen",
+    "Night_Grotto",
+    "Night_Ridge",
+    "Night_SpireGrounds",
+    "Night_Spire_1F",
+    "Night_Spire_2F",
+    "Night_Dream"
   ]
 }

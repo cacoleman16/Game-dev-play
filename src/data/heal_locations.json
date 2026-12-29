@@ -437,6 +437,14 @@
       "y": 22,
       "respawn_map": "MAP_SEIKA_VEILHAVEN_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_SEIKA_VEILHAVEN_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_NIGHT_LULLWATER",
+      "map": "MAP_NIGHT_LULLWATER",
+      "x": 11,
+      "y": 18,
+      "respawn_map": "MAP_SEIKA_LULLWATER_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_SEIKA_LULLWATER_NURSE"
     }
   ]
 }

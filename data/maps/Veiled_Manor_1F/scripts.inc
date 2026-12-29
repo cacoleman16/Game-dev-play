@@ -257,6 +257,7 @@ Veiled_Manor_1F_PortraitDust::
 	end
 
 Veiled_Manor_1F_PortraitDone::
+	goto_if_ge VAR_QOL_NIGHT, 6, Veiled_Manor_1F_PortraitWren
 	msgbox Veiled_Manor_1F_Text_PortraitDone, MSGBOX_DEFAULT
 	releaseall
 	end
@@ -316,3 +317,16 @@ Veiled_Manor_1F_Text_PortraitDone::
 	.string "be smiling.$"
 	.string "{JPN}{JPN}しょうぞうがの　かぞくは　わらっているように\n"
 	.string "みえる。$"
+
+Veiled_Manor_1F_PortraitWren::
+	msgbox Veiled_Manor_1F_Text_PortraitWren, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Veiled_Manor_1F_Text_PortraitWren::
+	.string "There's somebody new in the corner\n"
+	.string "of the portrait: a boy with a\l"
+	.string "paintbrush, looking straight at\l"
+	.string "LILAC.$"
+	.string "{JPN}{JPN}えの　すみに　あたらしい　ひとが　いる。　ふでを\n"
+	.string "もって　ライラを　みている　おとこのこだ。$"

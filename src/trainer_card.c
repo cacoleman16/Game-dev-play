@@ -21,6 +21,7 @@
 #include "gpu_regs.h"
 #include "international_string_util.h"
 #include "pokedex.h"
+#include "regions.h"
 #include "pokemon_icon.h"
 #include "graphics.h"
 #include "pokemon_icon.h"
@@ -30,6 +31,7 @@
 #include "constants/songs.h"
 #include "constants/game_stat.h"
 #include "constants/battle_frontier.h"
+#include "constants/region_map_sections.h"
 #include "constants/rgb.h"
 #include "constants/trainers.h"
 #include "constants/union_room.h"
@@ -90,6 +92,16 @@ struct TrainerCardData
     u16 bgTilemapBuffer[0x1000];
     u16 cardTop;
     u8 language;
+    u8 badgePage; // [QoL] BADGE_PAGE_*
+};
+
+// [QoL] The front of your own card shows one region's badges at a time.
+enum
+{
+    BADGE_PAGE_KANTO,
+    BADGE_PAGE_HOENN,
+    BADGE_PAGE_SEIKA,
+    BADGE_PAGE_COUNT,
 };
 
 // EWRAM
@@ -128,6 +140,9 @@ static void SetUpTrainerCardTask(void);
 static void InitTrainerCardData(void);
 static u8 GetSetCardType(void);
 static void PrintNameOnCardFront(void);
+static void PrintBadgePage(void);
+static void DecompressBadgeTiles(void);
+static void SwitchBadgePage(s32 direction);
 static void PrintIdOnCard(void);
 static void PrintMoneyOnCard(void);
 static void PrintPokedexOnCard(void);
@@ -188,6 +203,7 @@ static const u16 sTrainerCardSticker2_Pal[]      = INCGFX_U16("graphics/trainer_
 static const u16 sTrainerCardSticker3_Pal[]      = INCGFX_U16("graphics/trainer_card/frlg/stickers3.pal", ".gbapal");
 static const u16 sTrainerCardSticker4_Pal[]      = INCGFX_U16("graphics/trainer_card/frlg/stickers4.pal", ".gbapal");
 static const u32 sHoennTrainerCardBadges_Gfx[]   = INCGFX_U32("graphics/trainer_card/badges.png", ".4bpp.smol");
+static const u32 sSeikaTrainerCardBadges_Gfx[]   = INCGFX_U32("graphics/trainer_card/seika_badges.png", ".4bpp.smol");
 static const u32 sKantoTrainerCardBadges_Gfx[]   = INCGFX_U32("graphics/trainer_card/frlg/badges.png", ".4bpp.smol");
 
 static const struct BgTemplate sTrainerCardBgTemplates[4] =
@@ -449,6 +465,10 @@ static void Task_TrainerCard(u8 taskId)
             PlaySE(SE_RG_CARD_FLIP);
             sData->mainState = STATE_WAIT_FLIP_TO_BACK;
         }
+        else if (IS_FRLG && !sData->isLink && JOY_NEW(DPAD_LEFT | DPAD_RIGHT | L_BUTTON | R_BUTTON))
+        {
+            SwitchBadgePage(JOY_NEW(DPAD_LEFT | L_BUTTON) ? -1 : 1);
+        }
         else if (JOY_NEW(B_BUTTON))
         {
             if (gReceivedRemoteLinkPlayers && sData->isLink && InUnionRoom() == TRUE)
@@ -562,10 +582,7 @@ static bool8 LoadCardGfx(void)
         }
         break;
     case 3:
-        if (sData->cardType != CARD_TYPE_FRLG)
-            DecompressDataWithHeaderWram(sHoennTrainerCardBadges_Gfx, sData->badgeTiles);
-        else
-            DecompressDataWithHeaderWram(sKantoTrainerCardBadges_Gfx, sData->badgeTiles);
+        DecompressBadgeTiles();
         break;
     case 4:
         if (sData->cardType != CARD_TYPE_FRLG)
@@ -824,11 +841,92 @@ void CopyTrainerCardData(struct TrainerCard *dst, struct TrainerCard *src, u8 ga
     }
 }
 
+// [QoL] Hoenn's and Seika's badges on the front of the card
+static u32 GetBadgeFlag(u32 page, u32 i)
+{
+#if IS_FRLG
+    static const u16 sSeikaBadgeFlags[NUM_BADGES] =
+    {
+        FLAG_QOL_SEIKA_BADGE01, FLAG_QOL_SEIKA_BADGE02, FLAG_QOL_SEIKA_BADGE03, FLAG_QOL_SEIKA_BADGE04,
+        FLAG_QOL_SEIKA_BADGE05, FLAG_QOL_SEIKA_BADGE06, FLAG_QOL_SEIKA_BADGE07, FLAG_QOL_SEIKA_BADGE08,
+    };
+
+    if (page == BADGE_PAGE_HOENN)
+        return FLAG_HOENN_BADGE01_GET + i;
+    if (page == BADGE_PAGE_SEIKA)
+        return sSeikaBadgeFlags[i];
+#endif
+    return FLAG_BADGE01_GET + i;
+}
+
+static bool32 BadgePageHasBadges(u32 page)
+{
+    for (u32 i = 0; i < NUM_BADGES; i++)
+    {
+        if (FlagGet(GetBadgeFlag(page, i)))
+            return TRUE;
+    }
+    return FALSE;
+}
+
+static void CountPageBadges(void)
+{
+    for (u32 i = 0; i < NUM_BADGES; i++)
+        sData->badgeCount[i] = FlagGet(GetBadgeFlag(sData->badgePage, i)) ? 1 : 0;
+}
+
+static void DecompressBadgeTiles(void)
+{
+    const u32 *gfx = sData->cardType != CARD_TYPE_FRLG ? sHoennTrainerCardBadges_Gfx : sKantoTrainerCardBadges_Gfx;
+
+    if (sData->badgePage == BADGE_PAGE_HOENN)
+        gfx = sHoennTrainerCardBadges_Gfx;
+    else if (sData->badgePage == BADGE_PAGE_SEIKA)
+        gfx = sSeikaTrainerCardBadges_Gfx;
+    DecompressDataWithHeaderWram(gfx, sData->badgeTiles);
+}
+
+// Names the region, with arrows, once another region's badges can be shown.
+static void PrintBadgePage(void)
+{
+    static const u8 *const sNames[BADGE_PAGE_COUNT] =
+    {
+        COMPOUND_STRING("{LEFT_ARROW} KANTO {RIGHT_ARROW}${JPN}{JPN}{LEFT_ARROW} カントー {RIGHT_ARROW}"),
+        COMPOUND_STRING("{LEFT_ARROW} HOENN {RIGHT_ARROW}${JPN}{JPN}{LEFT_ARROW} ホウエン {RIGHT_ARROW}"),
+        COMPOUND_STRING("{LEFT_ARROW} SEIKA {RIGHT_ARROW}${JPN}{JPN}{LEFT_ARROW} セイカ {RIGHT_ARROW}"),
+    };
+    const u8 *str = sNames[sData->badgePage];
+
+    if (!IS_FRLG || sData->isLink || !(BadgePageHasBadges(BADGE_PAGE_HOENN) || BadgePageHasBadges(BADGE_PAGE_SEIKA)))
+        return;
+    FillWindowPixelRect(WIN_CARD_TEXT, PIXEL_FILL(0), 72, 104, 72, 14);
+    AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_SMALL, 72 + GetStringCenterAlignXOffset(FONT_SMALL, str, 72), 104,
+                                 sTrainerCardTextColors, TEXT_SKIP_DRAW, str);
+}
+
+static void SwitchBadgePage(s32 direction)
+{
+    u32 page = sData->badgePage;
+
+    do
+    {
+        page = (page + BADGE_PAGE_COUNT + direction) % BADGE_PAGE_COUNT;
+    } while (page != BADGE_PAGE_KANTO && !BadgePageHasBadges(page));
+    if (page == sData->badgePage)
+        return;
+    PlaySE(SE_RG_CARD_FLIPPING);
+    sData->badgePage = page;
+    CountPageBadges();
+    DecompressBadgeTiles();
+    LoadBgTiles(3, sData->badgeTiles, ARRAY_COUNT(sData->badgeTiles), 0);
+    FillBgTilemapBufferRect_Palette0(3, 0, 4, 16, 24, 2);
+    DrawStarsAndBadgesOnCard();
+    PrintBadgePage();
+    DrawTrainerCardWindow(WIN_CARD_TEXT);
+}
+
 static void SetDataFromTrainerCard(void)
 {
-    u8 i;
-    u32 badgeFlag;
-
     sData->hasPokedex = FALSE;
     sData->hasHofResult = FALSE;
     sData->hasLinkResults = FALSE;
@@ -852,11 +950,20 @@ static void SetDataFromTrainerCard(void)
     if (sData->trainerCard.battleTowerWins || sData->trainerCard.battleTowerStraightWins)
         sData->hasBattleTowerWins++;
 
-    for (i = 0, badgeFlag = FLAG_BADGE01_GET; badgeFlag < FLAG_BADGE01_GET + NUM_BADGES; badgeFlag++, i++)
+#if IS_FRLG
+    // [QoL] start on the region you are in, if you have badges there
+    if (!sData->isLink)
     {
-        if (FlagGet(badgeFlag))
-            sData->badgeCount[i]++;
+        enum Region region = GetCurrentRegion();
+        u32 page = region == REGION_HOENN ? BADGE_PAGE_HOENN : BADGE_PAGE_KANTO;
+
+        if (gMapHeader.regionMapSectionId >= MAPSEC_SEIKA_LANTERNPORT && gMapHeader.regionMapSectionId < MAPSEC_NONE)
+            page = BADGE_PAGE_SEIKA;
+        if (BadgePageHasBadges(page))
+            sData->badgePage = page;
     }
+#endif
+    CountPageBadges();
 }
 
 static void InitGpuRegs(void)
@@ -952,6 +1059,9 @@ static bool8 PrintAllOnCardFront(void)
         break;
     case 5:
         PrintProfilePhraseOnCard();
+        break;
+    case 6:
+        PrintBadgePage();
         break;
     default:
         sData->printState = 0;

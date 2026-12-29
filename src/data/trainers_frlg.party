@@ -18956,4 +18956,435 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Sludge Bomb
 - Nasty Plot
 
+=== TRAINER_NIGHT_FEN_HOB ===
+Name: HOB
+Class: Hiker Frlg
+Pic: Hiker Frlg
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Smart Trainer
+
+Snorlax @ Leftovers
+Level: 72
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Body Slam
+- Crunch
+- Rest
+- Sleep Talk
+
+Slaking
+Level: 72
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Giga Impact
+- Earthquake
+- Shadow Claw
+- Bulk Up
+
+=== TRAINER_NIGHT_FEN_DELL ===
+Name: DELL
+Class: Lass Frlg
+Pic: Lass Frlg
+Gender: Female
+Music: Suspicious
+Double Battle: No
+AI: Smart Trainer
+
+Jumpluff
+Level: 72
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Sleep Powder
+- Giga Drain
+- Leech Seed
+- Acrobatics
+
+Musharna
+Level: 72
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Moonblast
+- Hypnosis
+- Calm Mind
+
+Altaria
+Level: 73
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dragon Pulse
+- Moonblast
+- Roost
+- Sing
+
+=== TRAINER_NIGHT_FEN_NOD ===
+Name: NOD
+Class: Fisherman Frlg
+Pic: Fisherman Frlg
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Smart Trainer
+
+Slowking
+Level: 73
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Scald
+- Psychic
+- Slack Off
+- Yawn
+
+Quagsire
+Level: 73
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earthquake
+- Liquidation
+- Yawn
+- Recover
+
+Whiscash
+Level: 73
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earthquake
+- Liquidation
+- Stone Edge
+- Spark
+
+=== TRAINER_NIGHT_SLATE ===
+Name: NIGHTMARE
+Class: Umbra Admin
+Pic: Qol Slate
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore / Full Restore
+
+Dusknoir @ Leftovers
+Level: 77
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Poltergeist
+- Earthquake
+- Ice Punch
+- Pain Split
+
+Grimmsnarl
+Level: 77
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Spirit Break
+- Darkest Lariat
+- Bulk Up
+- Drain Punch
+
+Chandelure
+Level: 77
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Ball
+- Fire Blast
+- Energy Ball
+- Calm Mind
+
+Hypno
+Level: 78
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hypnosis
+- Dream Eater
+- Psychic
+- Nasty Plot
+
+Zoroark @ Life Orb
+Level: 78
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Night Daze
+- Flamethrower
+- Nasty Plot
+- Sludge Bomb
+
+=== TRAINER_NIGHT_GROTTO_MAUD ===
+Name: MAUD
+Class: Channeler Frlg
+Pic: Channeler Frlg
+Gender: Female
+Music: Suspicious
+Double Battle: No
+AI: Smart Trainer
+
+Mismagius
+Level: 74
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Ball
+- Dazzling Gleam
+- Mystical Fire
+- Nasty Plot
+
+Drifblim
+Level: 74
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Ball
+- Thunderbolt
+- Hypnosis
+- Acrobatics
+
+=== TRAINER_NIGHT_GROTTO_FLINT ===
+Name: FLETCH
+Class: Ruin Maniac Frlg
+Pic: Ruin Maniac Frlg
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Smart Trainer
+
+Gigalith
+Level: 74
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Stone Edge
+- Earthquake
+- Explosion
+- Iron Head
+
+Excadrill
+Level: 74
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earthquake
+- Iron Head
+- Rock Slide
+- Swords Dance
+
+Glimmora
+Level: 75
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Power Gem
+- Sludge Wave
+- Earth Power
+- Spikes
+
+=== TRAINER_NIGHT_JET ===
+Name: NIGHTMARE
+Class: Umbra Admin
+Pic: Qol Jet
+Gender: Female
+Music: Intense
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore / Full Restore
+
+Crobat
+Level: 77
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Brave Bird
+- Cross Poison
+- Hypnosis
+- Roost
+
+Weavile
+Level: 77
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Knock Off
+- Icicle Crash
+- Ice Shard
+- Swords Dance
+
+Magnezone
+Level: 77
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunderbolt
+- Flash Cannon
+- Tri Attack
+- Thunder Wave
+
+Honchkrow
+Level: 78
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Brave Bird
+- Sucker Punch
+- Heat Wave
+- Nasty Plot
+
+Hydreigon @ Life Orb
+Level: 78
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dark Pulse
+- Draco Meteor
+- Flamethrower
+- Earth Power
+
+=== TRAINER_NIGHT_RIDGE_WINK ===
+Name: WINKA
+Class: Bird Keeper Frlg
+Pic: Bird Keeper Frlg
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Smart Trainer
+
+Noctowl
+Level: 74
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hurricane
+- Moonblast
+- Hypnosis
+- Roost
+
+Staraptor
+Level: 74
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Brave Bird
+- Close Combat
+- Double-Edge
+- Roost
+
+=== TRAINER_NIGHT_RIDGE_ROY ===
+Name: ROY
+Class: Camper Frlg
+Pic: Camper Frlg
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Smart Trainer
+
+Lycanroc-Midnight
+Level: 74
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Stone Edge
+- Close Combat
+- Crunch
+- Swords Dance
+
+Ursaring
+Level: 74
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Facade
+- Close Combat
+- Crunch
+- Rest
+
+Clefable
+Level: 75
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Moonblast
+- Flamethrower
+- Thunderbolt
+- Moonlight
+
+=== TRAINER_NIGHT_SPIRE_VESPER ===
+Name: VESPER
+Class: Psychic Frlg
+Pic: Psychic F
+Gender: Female
+Music: Suspicious
+Double Battle: No
+AI: Smart Trainer
+
+Gothitelle
+Level: 76
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Thunderbolt
+- Shadow Ball
+- Calm Mind
+
+Reuniclus @ Life Orb
+Level: 76
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Focus Blast
+- Shadow Ball
+- Recover
+
+Hatterene
+Level: 76
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Dazzling Gleam
+- Mystical Fire
+- Calm Mind
+
+=== TRAINER_NIGHT_SPIRE_MORRIS ===
+Name: MORRIS
+Class: Gentleman Frlg
+Pic: Gentleman Frlg
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Smart Trainer
+
+Persian
+Level: 76
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Double-Edge
+- Knock Off
+- Play Rough
+- Hypnosis
+
+Bronzong
+Level: 76
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Iron Head
+- Psychic
+- Hypnosis
+- Earthquake
+
+Dragapult
+Level: 77
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dragon Darts
+- Shadow Ball
+- Flamethrower
+- U-turn
+
+=== TRAINER_NIGHT_WREN ===
+Name: WREN
+Class: Youngster Frlg
+Pic: Youngster Frlg
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore / Full Restore / Full Restore
+
+Hypno @ Leftovers
+Level: 79
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hypnosis
+- Dream Eater
+- Psychic
+- Nasty Plot
+
+Froslass
+Level: 79
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Ice Beam
+- Shadow Ball
+- Destiny Bond
+- Thunderbolt
+
+Persian-Alola
+Level: 80
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Foul Play
+- Dark Pulse
+- Power Gem
+- Nasty Plot
+
+Smeargle @ Focus Sash
+Level: 80
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Spore
+- Shell Smash
+- Moongeist Beam
+- Fleur Cannon
+
+Grimmsnarl
+Level: 80
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Spirit Break
+- Darkest Lariat
+- Bulk Up
+- Drain Punch
+
+Lunala @ Life Orb
+Level: 82
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Moongeist Beam
+- Psychic
+- Ice Beam
+- Calm Mind
+
 /* [QoL] end of Seika region */

@@ -54,3 +54,8 @@
         .mapsec = MAPSEC_VEILED_VEILHAVEN,
         .flag = FLAG_QOL_VEILED_FLY,
     },
+    {
+        .regionMapType = REGION_MAP_SEIKA,
+        .mapsec = MAPSEC_NIGHT_LULLWATER,
+        .flag = FLAG_QOL_NIGHT_FLY,
+    },

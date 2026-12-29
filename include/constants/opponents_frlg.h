@@ -756,9 +756,21 @@
 #define TRAINER_VEILED_SLATE_BASE                  743
 #define TRAINER_VEILED_JET_BASE                    744
 #define TRAINER_VEILED_ONYX                        745
+#define TRAINER_NIGHT_FEN_HOB                      746
+#define TRAINER_NIGHT_FEN_DELL                     747
+#define TRAINER_NIGHT_FEN_NOD                      748
+#define TRAINER_NIGHT_SLATE                        749
+#define TRAINER_NIGHT_GROTTO_MAUD                  750
+#define TRAINER_NIGHT_GROTTO_FLINT                 751
+#define TRAINER_NIGHT_JET                          752
+#define TRAINER_NIGHT_RIDGE_WINK                   753
+#define TRAINER_NIGHT_RIDGE_ROY                    754
+#define TRAINER_NIGHT_SPIRE_VESPER                 755
+#define TRAINER_NIGHT_SPIRE_MORRIS                 756
+#define TRAINER_NIGHT_WREN                         757
 // [QoL] end of Seika trainers
 
-#define TRAINERS_COUNT_FRLG                      746 // [QoL] was 624 (Team Nova and Seika added)
+#define TRAINERS_COUNT_FRLG                      758 // [QoL] was 624 (Team Nova and Seika added)
 #define MAX_TRAINERS_COUNT_FRLG                  768
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_FRLG_H

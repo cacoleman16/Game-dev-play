@@ -2645,7 +2645,10 @@
 #define FLAG_QOL_STAR_PRIZE_6                    QOL_EXTRA_FLAG(0xF6)  // Star Collector: prize for 6 kinds of shiny Pokémon
 #define FLAG_QOL_STAR_PRIZE_10                   QOL_EXTRA_FLAG(0xF7)  // Star Collector: prize for 10 kinds of shiny Pokémon
 #define FLAG_QOL_STAR_PRIZE_15                   QOL_EXTRA_FLAG(0xF8)  // Star Collector: prize for 15 kinds of shiny Pokémon
-#define QOL_SEIKA_FLAGS_END QOL_EXTRA_FLAG(0xF9)
+#define FLAG_QOL_NIGHT_FLY                       QOL_EXTRA_FLAG(0xF9)  // visited Lullwater (Fly)
+#define FLAG_QOL_NIGHT_CRESSELIA                 QOL_EXTRA_FLAG(0xFA)  // caught Cresselia
+#define FLAG_QOL_NIGHT_DARKRAI                   QOL_EXTRA_FLAG(0xFB)  // caught Darkrai
+#define QOL_SEIKA_FLAGS_END QOL_EXTRA_FLAG(0xFC)
 // [QoL] end of Seika flags
 #else
 #define FLAG_QOL_EXP_SHARE          0

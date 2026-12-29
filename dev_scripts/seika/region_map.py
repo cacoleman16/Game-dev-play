@@ -53,8 +53,10 @@ SECTIONS = [
 SKYRIFT_SECTIONS = []
 # The Veiled Isles (docs/VEILED_ISLES.md), out west. Filled in from veiled.py.
 VEILED_SECTIONS = []
+# Lullwater's isle (docs/LONG_NIGHT.md), in the north-west. Filled in from night.py.
+NIGHT_SECTIONS = []
 # the isles' outline: ellipses (cx, cy, rx, ry) in cell coordinates
-SKYRIFT_ISLES = [(4.0, 12.1, 2.1, 1.7), (25.0, 12.5, 1.4, 0.8), (26.45, 10.5, 1.05, 2.05)]
+SKYRIFT_ISLES = [(4.0, 12.1, 2.1, 1.7), (25.0, 12.5, 1.4, 0.8), (26.45, 10.5, 1.05, 2.05), (4.0, 4.6, 1.9, 2.3)]
 
 
 def load_pal(p):
@@ -207,9 +209,15 @@ def draw():
         for colour, width in ((ROUTE_EDGE, 5), (ROUTE, 3)):
             line(centre(4, 11), (tx, ty), colour, width)
             line(centre(3, 12), centre(5, 12), colour, width)
+    if NIGHT_SECTIONS:
+        for colour, width in ((ROUTE_EDGE, 5), (ROUTE, 3)):       # one road north, forking round the spire
+            line(centre(4, 6), centre(4, 5), colour, width)
+            for x in (3, 5):
+                line(centre(4, 5), centre(x, 4), colour, width)
+                line(centre(x, 4), centre(4, 3), colour, width)
     # town dots: Kanto's dot tile
     dot = kanto_tile(54)
-    for sid, x, y, w, h, kind in SECTIONS + SKYRIFT_SECTIONS + VEILED_SECTIONS:
+    for sid, x, y, w, h, kind in SECTIONS + SKYRIFT_SECTIONS + VEILED_SECTIONS + NIGHT_SECTIONS:
         if kind == 'town':
             ox, oy = (x + 1) * 8, (y + 2) * 8
             for yy in range(8):
@@ -253,7 +261,7 @@ def write(tiles, tmap):
     grid = [['MAPSEC_NONE'] * W_CELLS for _ in range(H_CELLS)]
     import json
     known = {m['id'] for m in json.load(open(os.path.join(ROOT, 'src/data/region_map/region_map_sections.json')))['map_sections']}
-    for sid, x, y, w, h, kind in SECTIONS + SKYRIFT_SECTIONS + VEILED_SECTIONS:
+    for sid, x, y, w, h, kind in SECTIONS + SKYRIFT_SECTIONS + VEILED_SECTIONS + NIGHT_SECTIONS:
         if sid not in known:   # not built yet
             continue
         for yy in range(y, y + h):

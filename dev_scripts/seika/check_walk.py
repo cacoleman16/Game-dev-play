@@ -35,7 +35,7 @@ for m in c.MAPS:
 
     def water(x, y):
         return 0x10 <= pair.behavior(grid[y][x] & 0x3FF) <= 0x1B
-    start = next(iter(sorted(warps)), None) or {'ICE': (9, 14), 'GRAVES': (7, 16), 'RUINS': (11, 14), 'LAB': (11, 13), 'GLADE': (12, 16)}.get(m.name.split('_')[-1].upper(), None)
+    start = next(iter(sorted(warps)), None) or {'ICE': (9, 14), 'GRAVES': (7, 16), 'RUINS': (11, 14), 'LAB': (11, 13), 'GLADE': (12, 16), 'DREAM': (22, 33)}.get(m.name.split('_')[-1].upper(), None)
     if start is None:
         start = (1, 20)
     seen, todo = {start}, [start]

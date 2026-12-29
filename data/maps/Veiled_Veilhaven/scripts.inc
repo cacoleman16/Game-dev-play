@@ -1,5 +1,5 @@
 Veiled_Veilhaven_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, Veiled_Veilhaven_OnTransition
+	map_script MAP_SCRIPT_ON_TRANSITION, QoL_Night_Veilhaven_OnTransition
 	.byte 0
 
 Veiled_Veilhaven_EventScript_SignManor::
@@ -313,3 +313,97 @@ QoL_Veiled_Gate_Text_GotPrism::
 	.string "{JPN}{JPN}{PLAYER}は　さけめの　プリズムを\n"
 	.string "もらった！\l"
 	.string "スタジアムの　バリアを　やぶれる。$"
+
+QoL_Night_Veilhaven_OnTransition::
+	call_if_lt VAR_QOL_UMBRA, 5, QoL_Night_NotYet
+	goto Veiled_Veilhaven_OnTransition
+
+QoL_Night_NotYet::
+	setflag FLAG_TEMP_2
+	return
+
+QoL_Night_EventScript_Slate::
+	lock
+	faceplayer
+	goto_if_ge VAR_QOL_NIGHT, 1, QoL_Night_SlateAgain
+	msgbox QoL_Night_Text_Slate, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, QoL_Night_SlateNo
+	goto QoL_Night_Sail
+
+QoL_Night_SlateAgain::
+	msgbox QoL_Night_Text_SlateAgain, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, QoL_Night_SlateNo
+QoL_Night_Sail::
+	closemessage
+	playse SE_SHIP
+	fadescreen FADE_TO_BLACK
+	delay 60
+	warp MAP_NIGHT_LULLWATER, 20, 32
+	waitstate
+	release
+	end
+
+QoL_Night_SlateNo::
+	msgbox QoL_Night_Text_SlateNo, MSGBOX_DEFAULT
+	release
+	end
+
+QoL_Night_EventScript_Jet::
+	lock
+	faceplayer
+	goto_if_ge VAR_QOL_NIGHT, 6, QoL_Night_JetAfter
+	msgbox QoL_Night_Text_Jet, MSGBOX_DEFAULT
+	release
+	end
+
+QoL_Night_JetAfter::
+	msgbox QoL_Night_Text_JetAfter, MSGBOX_DEFAULT
+	release
+	end
+
+QoL_Night_Text_Slate::
+	.string "SLATE: Don't reach for your BALLS.\n"
+	.string "We're done with all that.\p"
+	.string "MADAM used to talk to the dark. We\n"
+	.string "thought she was lonely. But JET and\l"
+	.string "I heard it too. The dark was\l"
+	.string "counting.\p"
+	.string "“...thirty-nine. Forty.”\p"
+	.string "There's a town across the water\n"
+	.string "that counts along with it, fast\l"
+	.string "asleep. We can't fix it alone.\p"
+	.string "Will you sail to LULLWATER with us?$"
+	.string "{JPN}{JPN}スレート「ボールは　しまえ。　もう　わるさは\n"
+	.string "しない。\p"
+	.string "マダムは　くらやみと　はなしてた。\n"
+	.string "さびしいんだと　おもってた。　だが　おれたちにも\l"
+	.string "きこえた。　くらやみは　かぞえてたんだ。\p"
+	.string "「‥39。　40。」\p"
+	.string "うみの　むこうに　ねむったまま　いっしょに\n"
+	.string "かぞえる　まちが　ある。　おれたちだけじゃ\l"
+	.string "むりだ。\p"
+	.string "ララバイみなとへ　いっしょに　いくか？$"
+
+QoL_Night_Text_SlateAgain::
+	.string "SLATE: The boat's ready. LULLWATER?$"
+	.string "{JPN}{JPN}スレート「ふねは　だせる。　ララバイみなとか？$"
+
+QoL_Night_Text_SlateNo::
+	.string "SLATE: Then sleep on it. While you\n"
+	.string "still wake up afterwards.$"
+	.string "{JPN}{JPN}スレート「なら　ひとばん　ねて　かんがえろ。\n"
+	.string "めが　さめる　うちにな。$"
+
+QoL_Night_Text_Jet::
+	.string "JET: I gave back the POKéMON. All\n"
+	.string "of them. It took nine days.\p"
+	.string "I thought I'd sleep better.$"
+	.string "{JPN}{JPN}ジェット「ポケモンは　ぜんぶ　かえしたわ。\n"
+	.string "9にち　かかった。\p"
+	.string "これで　よく　ねむれると　おもったのに。$"
+
+QoL_Night_Text_JetAfter::
+	.string "JET: I slept eleven hours. SLATE\n"
+	.string "thought I was cursed again!$"
+	.string "{JPN}{JPN}ジェット「11じかんも　ねちゃった。　スレートが\n"
+	.string "また　のろいかと　おもったって！$"
