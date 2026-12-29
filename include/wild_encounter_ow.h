@@ -87,6 +87,7 @@ void DespawnAllOverworldWildEncounters(enum TypeOWE oweType, u32 flags);
 void QoL_ClearVisibleWildForDexNav(void); // [QoL]
 u32 TryAndDespawnOldestGeneratedOWE_ToFreeObject();
 void DespawnOWEOnBattleStart(void);
+void QoL_UpdateShinySpots(void); // [QoL]
 void TryDespawnOWEsCrossingMapConnection(void);
 void RestoreSavedOWEBehaviorState(struct ObjectEvent *owe, struct Sprite *sprite);
 void SetSavedOWEMovementState(struct ObjectEvent *owe);

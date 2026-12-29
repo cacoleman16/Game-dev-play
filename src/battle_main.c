@@ -44,6 +44,7 @@
 #include "pokedex.h"
 #include "pokemon.h"
 #include "pokerus.h"
+#include "qol_shiny.h"
 #include "random.h"
 #include "recorded_battle.h"
 #include "roamer.h"
@@ -4069,6 +4070,15 @@ static void HandleTurnActionSelectionState(void)
                 {
                     gSelectionBattleScripts[battler] = BattleScript_PrintCantEscapeFromBattle;
                     gBattleCommunication[battler] = STATE_SELECTION_SCRIPT;
+                    gBattleStruct->battlerState[battler].selectionScriptFinished = FALSE;
+                    gBattleStruct->stateIdAfterSelScript[battler] = STATE_BEFORE_ACTION_CHOSEN;
+                    return;
+                }
+                else if (gBattleResources->bufferB[battler][1] == B_ACTION_RUN && !(gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+                      && QoL_ShinyWildInBattle()) // [QoL] are you sure?
+                {
+                    gSelectionBattleScripts[battler] = BattleScript_QolShinyRun;
+                    gBattleCommunication[battler] = STATE_SELECTION_SCRIPT_MAY_RUN;
                     gBattleStruct->battlerState[battler].selectionScriptFinished = FALSE;
                     gBattleStruct->stateIdAfterSelScript[battler] = STATE_BEFORE_ACTION_CHOSEN;
                     return;

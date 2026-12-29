@@ -47,6 +47,7 @@
 #include "chooseboxmon.h"
 #include "party_menu.h"
 #include "qol_language.h"
+#include "qol_shiny.h"
 
 /*
     NOTE: This file is large. Some general groups of functions have
@@ -540,6 +541,7 @@ struct PokemonStorageSystemData
 
 static u32 sItemIconGfxBuffer[98];
 
+static EWRAM_DATA bool8 sDisplayMonShiny = FALSE; // [QoL]
 EWRAM_DATA static u8 sPreviousBoxOption = 0;
 EWRAM_DATA static struct ChooseBoxMenu *sChooseBoxMenu = NULL;
 EWRAM_DATA static struct PokemonStorageSystemData *sStorage = NULL;
@@ -952,6 +954,8 @@ static const u16 sPartySlotEmpty_Tilemap[]   = INCBIN_U16("graphics/pokemon_stor
 static const u16 sWaveform_Pal[]             = INCGFX_U16("graphics/pokemon_storage/waveform.png", ".gbapal");
 static const u32 sWaveform_Gfx[]             = INCGFX_U32("graphics/pokemon_storage/waveform.png", ".4bpp");
 static const u16 sUnused_Pal[]               = INCGFX_U16("graphics/pokemon_storage/unused.pal", ".gbapal");
+static const u16 sStarColors[] = {RGB(11, 6, 1), RGB(31, 25, 4)}; // [QoL] outline and fill of the shiny star
+static const u8 sShinyBounce[] = {1, 3, 4, 4, 3, 1};
 static const u16 sTextWindows_Pal[]          = INCGFX_U16("graphics/pokemon_storage/text_windows.pal", ".gbapal");
 
 static const struct WindowTemplate sWindowTemplates[] =
@@ -1960,9 +1964,37 @@ static void VBlankCB_PokeStorage(void)
     }
 }
 
+// [QoL] Shiny Pokémon in the open Box bounce, so they are easy to spot.
+static void BounceShinyBoxIcons(void)
+{
+    static EWRAM_DATA u32 sShinyInBox = 0;
+    static EWRAM_DATA u8 sBounceTimer = 0;
+    u32 i = sBounceTimer++ % 32;
+
+    if (i < IN_BOX_COUNT) // checks one spot a frame
+    {
+        struct BoxPokemon *boxMon = GetBoxedMonPtr(StorageGetCurrentBox(), i);
+
+        if (GetBoxMonData(boxMon, MON_DATA_IS_SHINY) && GetBoxMonData(boxMon, MON_DATA_SPECIES) != SPECIES_NONE && !GetBoxMonData(boxMon, MON_DATA_IS_EGG))
+            sShinyInBox |= 1u << i;
+        else
+            sShinyInBox &= ~(1u << i);
+    }
+    for (i = 0; i < IN_BOX_COUNT; i++)
+    {
+        struct Sprite *sprite = sStorage->boxMonsSprites[i];
+        u32 step = (sBounceTimer + i * 4) & 31;
+
+        if (sprite == NULL || sprite->callback != SpriteCallbackDummy)
+            continue;
+        sprite->y2 = (sShinyInBox & (1u << i)) && step < 12 ? -sShinyBounce[step / 2] : 0;
+    }
+}
+
 static void CB2_PokeStorage(void)
 {
     RunTasks();
+    BounceShinyBoxIcons();
     DoScheduledBgTilemapCopiesToVram();
     ScrollBackground();
     UpdateCloseBoxButtonFlash();
@@ -3882,6 +3914,7 @@ static void InitPalettesAndSprites(void)
         LoadPalette(sScrollingBg_Pal, BG_PLTT_ID(3), sizeof(sScrollingBg_Pal));
     else
         LoadPalette(sScrollingBgMoveItems_Pal, BG_PLTT_ID(3), sizeof(sScrollingBgMoveItems_Pal));
+    LoadPalette(sStarColors, BG_PLTT_ID(3) + 14, sizeof(sStarColors)); // [QoL]
 
     SetGpuReg(REG_OFFSET_BG1CNT, BGCNT_PRIORITY(1) | BGCNT_CHARBASE(1) | BGCNT_16COLOR | BGCNT_SCREENBASE(30));
     CreateDisplayMonSprite();
@@ -4029,6 +4062,8 @@ static void PrintDisplayMonInfo(void)
         AddTextPrinterParameterized(WIN_DISPLAY_INFO, FONT_SHORT, sStorage->displayMonGenderLvlText, 10, 42, TEXT_SKIP_DRAW, NULL);
     }
 
+    if (sStorage->displayMonSpecies != SPECIES_NONE && !sStorage->displayMonIsEgg && sDisplayMonShiny) // [QoL] a gold star after the level
+        QoL_DrawStarOnWindow(WIN_DISPLAY_INFO, 58, sStorage->boxOption != OPTION_MOVE_ITEMS ? 32 : 45, 14, 15);
     CopyWindowToVram(WIN_DISPLAY_INFO, COPYWIN_GFX);
     if (sStorage->displayMonSpecies != SPECIES_NONE)
     {
@@ -6984,6 +7019,12 @@ void SetMonFormPSS_ItemHold(struct BoxPokemon *boxMon)
 
 static void SetDisplayMonData(void *pokemon, u8 mode)
 {
+    // [QoL] for the gold star
+    if (mode == MODE_PARTY)
+        sDisplayMonShiny = GetMonData((struct Pokemon *)pokemon, MON_DATA_IS_SHINY);
+    else
+        sDisplayMonShiny = mode == MODE_BOX && GetBoxMonData((struct BoxPokemon *)pokemon, MON_DATA_IS_SHINY);
+
     u8 *txtPtr;
     u16 gender;
     bool8 sanityIsBadEgg;

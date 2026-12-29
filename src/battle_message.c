@@ -38,6 +38,7 @@
 #include "constants/trainer_hill.h"
 #include "constants/weather.h"
 #include "qol_language.h"
+#include "qol_shiny.h"
 
 struct BattleWindowText
 {
@@ -91,6 +92,9 @@ static const u8 sText_OpponentMon1Appeared[] = _("{B_OPPONENT_MON1_NAME} appeare
 static const u8 sText_WildPkmnAppeared[] = _("You encountered a wild {B_OPPONENT_MON1_NAME}!\p${JPN}{JPN}あっ！　やせいの　{B_OPPONENT_MON1_NAME}が\nとびだしてきた！\p");
 static const u8 sText_LegendaryPkmnAppeared[] = _("You encountered a wild {B_OPPONENT_MON1_NAME}!\p${JPN}{JPN}あっ！　やせいの　{B_OPPONENT_MON1_NAME}が\nとびだしてきた！\p");
 static const u8 sText_WildPkmnAppearedPause[] = _("You encountered a wild {B_OPPONENT_MON1_NAME}!{PAUSE 127}${JPN}{JPN}あっ！　やせいの　{B_OPPONENT_MON1_NAME}が\nとびだしてきた！{PAUSE 127}");
+// [QoL] shiny wild Pokémon are announced
+static const u8 sText_ShinyWildPkmnAppeared[] = _("Wow! You encountered a SHINY wild {B_OPPONENT_MON1_NAME}!\p${JPN}{JPN}わあ！　いろちがいの　やせいの\n{B_OPPONENT_MON1_NAME}が　とびだしてきた！\p");
+static const u8 sText_TwoWildPkmnAppearedShiny[] = _("Wow! A wild {B_OPPONENT_MON1_NAME} and {B_OPPONENT_MON2_NAME} appeared! One of them is SHINY!\p${JPN}{JPN}わあ！　やせいの　{B_OPPONENT_MON1_NAME}と\n{B_OPPONENT_MON2_NAME}が　とびだしてきた！\pいろちがいが　いるぞ！\p");
 static const u8 sText_TwoWildPkmnAppeared[] = _("Oh! A wild {B_OPPONENT_MON1_NAME} and {B_OPPONENT_MON2_NAME} appeared!\p${JPN}{JPN}あっ！　やせいの　{B_OPPONENT_MON1_NAME}と\n{B_OPPONENT_MON2_NAME}が　とびだしてきた！\p");
 static const u8 sText_GhostAppearedCantId[] = _("The GHOST appeared!\pDarn!\nThe GHOST can't be ID'd!\p${JPN}{JPN}ゆうれいが　あらわれた！\pダメだ！\nゆうれいの　しょうたいが　わからない！\p");
 static const u8 sText_TheGhostAppeared[] = _("The GHOST appeared!\p${JPN}{JPN}ゆうれいが　あらわれた！\p");
@@ -860,6 +864,7 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_PKMNGIGANTAMAXED]                     = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} grew huge into its Gigantamax form!${JPN}{JPN}{B_ATK_NAME_WITH_PREFIX}は　きょだいな\nキョダイマックスの　すがたに　なった！"),
     [STRINGID_TIMETODYNAMAX]                        = COMPOUND_STRING("Time to Dynamax!${JPN}{JPN}ダイマックスの　じかんだ！"),
     [STRINGID_TIMETOGIGANTAMAX]                     = COMPOUND_STRING("Time to Gigantamax!${JPN}{JPN}キョダイマックスの　じかんだ！"),
+    [STRINGID_QOL_SHINYRUN]                         = COMPOUND_STRING("It's SHINY! Do you really want to run away?${JPN}{JPN}いろちがいだよ！\nほんとうに　にげる？"), // [QoL]
     [STRINGID_QUESTIONFORFEITBATTLE]                = COMPOUND_STRING("Would you like to give up on this battle and quit now? Quitting the battle is the same as losing the battle.${JPN}{JPN}しょうぶを　あきらめて　やめますか？　やめると\nまけたことに　なります"),
     [STRINGID_POWERCONSTRUCTPRESENCEOFMANY]         = COMPOUND_STRING("You sense the presence of many!${JPN}{JPN}たくさんの　けはいを　かんじる！"),
     [STRINGID_POWERCONSTRUCTTRANSFORM]              = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} transformed into its Complete Forme!${JPN}{JPN}{B_ATK_NAME_WITH_PREFIX}は　パーフェクトフォルムに\nへんかした！"),
@@ -2509,6 +2514,13 @@ void BufferStringBattle(enum StringID stringID, enum BattlerId battler)
                 stringPtr = sText_GhostAppearedCantId;
             else if (gBattleTypeFlags & BATTLE_TYPE_GHOST)
                 stringPtr = sText_TheGhostAppeared;
+            else if (QoL_ShinyWildInBattle() && !(gBattleTypeFlags & BATTLE_TYPE_CATCH_TUTORIAL)) // [QoL]
+            {
+                if (IsDoubleBattle() && IsValidForBattle(GetBattlerMon(GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT))))
+                    stringPtr = sText_TwoWildPkmnAppearedShiny;
+                else
+                    stringPtr = sText_ShinyWildPkmnAppeared;
+            }
             else if (gBattleTypeFlags & BATTLE_TYPE_LEGENDARY)
                 stringPtr = sText_LegendaryPkmnAppeared;
             else if (IsDoubleBattle() && IsValidForBattle(GetBattlerMon(GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT))))

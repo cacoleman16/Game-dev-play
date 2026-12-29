@@ -98,10 +98,10 @@ def meadow(m):
     m.scripts += (
         P + '_EventScript_Sailor::\n\tlock\n\tfaceplayer\n\tmessage QoL_Skyrift_Ferry_Text_Where\n\twaitmessage\n'
         '\tdynmultipush QoL_Skyrift_Ferry_Text_Vermilion, 0\n\tcall_if_set FLAG_QOL_STARFALL_DONE, ' + P + '_PushLanternport\n'
-        '\tcall ' + P + '_PushSkyrift\n\tdynmultipush QoL_Text_DestCancel, 9\n'
-        '\tdynmultistack 0, 0, FALSE, 4, FALSE, 0, DYN_MULTICHOICE_CB_NONE\n'
+        '\tcall ' + P + '_PushSkyrift\n\tcall QoL_EventScript_PushVeiled\n\tdynmultipush QoL_Text_DestCancel, 9\n'
+        '\tdynmultistack 0, 0, FALSE, 5, FALSE, 0, DYN_MULTICHOICE_CB_NONE\n'
         '\tswitch VAR_RESULT\n\tcase 0, QoL_EventScript_SailToKanto\n\tcase 1, QoL_EventScript_SailToSeika\n'
-        '\tcase 2, QoL_EventScript_SailToSkyrift\n'
+        '\tcase 2, QoL_EventScript_SailToSkyrift\n\tcase 10, QoL_EventScript_SailToVeiled\n'
         '\tmsgbox QoL_Text_TidalComeBack, MSGBOX_DEFAULT\n\trelease\n\tend\n\n'
         + P + '_PushLanternport::\n\tdynmultipush QoL_Skyrift_Ferry_Text_Lanternport, 1\n\treturn\n\n'
         + P + '_PushSkyrift::\n\tgoto_if_unset FLAG_QOL_SKYRIFT_CHOSEN, Common_EventScript_NopReturn\n'

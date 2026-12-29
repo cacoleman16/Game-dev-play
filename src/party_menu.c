@@ -59,6 +59,7 @@
 #include "scanline_effect.h"
 #include "script.h"
 #include "sound.h"
+#include "qol_shiny.h"
 #include "sprite.h"
 #include "start_menu.h"
 #include "string_util.h"
@@ -2596,7 +2597,19 @@ static void DisplayPartyPokemonNickname(struct Pokemon *mon, struct PartyMenuBox
         if (c == 1)
             menuBox->infoRects->blitFunc(menuBox->windowId, menuBox->infoRects->dimensions[0] >> 3, menuBox->infoRects->dimensions[1] >> 3, menuBox->infoRects->dimensions[2] >> 3, menuBox->infoRects->dimensions[3] >> 3, FALSE);
         GetMonNickname(mon, nickname);
-        DisplayPartyPokemonBarDetailToFit(menuBox->windowId, nickname, 0, menuBox->infoRects->dimensions, 50);
+        if (GetMonData(mon, MON_DATA_IS_SHINY) && !GetMonData(mon, MON_DATA_IS_EGG)) // [QoL] a gold star after the name
+        {
+            u32 width = 50 - QOL_STAR_SIZE;
+            u32 fontId = GetFontIdToFit(nickname, FONT_SMALL, 0, width);
+
+            DisplayPartyPokemonBarDetailToFit(menuBox->windowId, nickname, 0, menuBox->infoRects->dimensions, width);
+            QoL_DrawStarOnWindow(menuBox->windowId, menuBox->infoRects->dimensions[0] + min(GetStringWidth(fontId, nickname, 0), width) + 1,
+                                 menuBox->infoRects->dimensions[1] + 2, 13, 14);
+        }
+        else
+        {
+            DisplayPartyPokemonBarDetailToFit(menuBox->windowId, nickname, 0, menuBox->infoRects->dimensions, 50);
+        }
     }
 }
 

@@ -6,6 +6,7 @@
 #include "battle_interface.h"
 #include "battle_z_move.h"
 #include "graphics.h"
+#include "qol_shiny.h"
 #include "sprite.h"
 #include "window.h"
 #include "string_util.h"
@@ -1818,17 +1819,25 @@ void UpdateNickInHealthbox(u8 healthboxSpriteId, struct Pokemon *mon)
     gSprites[healthboxSpriteId].data[1] = healthboxSpriteId2;
     gSprites[healthboxSpriteId2].data[1] = SPRITE_NONE;
 
-    u32 fontId = GetFontIdToFit(gDisplayedStringBattle, FONT_SMALL, 0, 55);
+    // [QoL] a gold star after a shiny Pokémon's name
+    bool32 star = GetMonData(mon, MON_DATA_IS_SHINY)
+               && !(GetBattlerSide(gSprites[healthboxSpriteId].hMain_Battler) == B_SIDE_OPPONENT && IsGhostBattleWithoutScope());
+    u32 fontId = GetFontIdToFit(gDisplayedStringBattle, FONT_SMALL, 0, star ? 55 - QOL_STAR_SIZE : 55);
+    u32 starX = min(GetStringWidth(fontId, gDisplayedStringBattle, 0), 55 - QOL_STAR_SIZE);
 
     if (IsOnPlayerSide(gSprites[healthboxSpriteId].data[6]))
     {
         FillSpriteRectColor(healthboxSpriteId, 16, 5, 55, 11, HEALTHBOX_BG_INDEX);
         AddSpriteTextPrinterParameterized6(healthboxSpriteId, fontId, 16, 3, 0, 0, sHealthBoxTextColor, 0, gDisplayedStringBattle);
+        if (star)
+            QoL_DrawStarOnSprite(healthboxSpriteId, 16 + starX, 6, 1, 9);
     }
     else
     {
         FillSpriteRectColor(healthboxSpriteId, 8, 5, 55, 11, HEALTHBOX_BG_INDEX);
         AddSpriteTextPrinterParameterized6(healthboxSpriteId, fontId, 8, 3, 0, 0, sHealthBoxTextColor, 0, gDisplayedStringBattle);
+        if (star)
+            QoL_DrawStarOnSprite(healthboxSpriteId, 8 + starX, 6, 1, 9);
     }
 
     gSprites[healthboxSpriteId].data[1] = savedValue1;

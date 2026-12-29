@@ -43,6 +43,7 @@ I_MANOR2 = flag('FLAG_QOL_VEILED_ITEM_MANOR_2F', 'item ball')
 I_CAVE = flag('FLAG_QOL_VEILED_ITEM_CAVE', 'item ball')
 I_SUMMIT = flag('FLAG_QOL_VEILED_ITEM_SUMMIT', 'item ball')
 I_BASE = flag('FLAG_QOL_VEILED_ITEM_BASE', 'item ball')
+STAR_PRIZES = [flag('FLAG_QOL_STAR_PRIZE_%d' % n, 'Star Collector: prize for %d kinds of shiny Pokémon' % n) for n in (1, 3, 6, 10, 15)]
 
 
 def wrap(en):
@@ -199,10 +200,10 @@ def town(m):
     m.scripts += (
         P + '_EventScript_Sailor::\n\tlock\n\tfaceplayer\n\tmessage QoL_Skyrift_Ferry_Text_Where\n\twaitmessage\n'
         '\tdynmultipush QoL_Skyrift_Ferry_Text_Vermilion, 0\n\tcall_if_set FLAG_QOL_STARFALL_DONE, QoL_Tidal_PushLanternport\n'
-        '\tdynmultipush QoL_Tidal_Text_Dest, 3\n\tdynmultipush QoL_Text_DestCancel, 9\n'
-        '\tdynmultistack 0, 0, FALSE, 4, FALSE, 0, DYN_MULTICHOICE_CB_NONE\n'
+        '\tdynmultipush QoL_Tidal_Text_Dest, 3\n\tcall QoL_Tidal_PushSkyrift\n\tdynmultipush QoL_Text_DestCancel, 9\n'
+        '\tdynmultistack 0, 0, FALSE, 5, FALSE, 0, DYN_MULTICHOICE_CB_NONE\n'
         '\tswitch VAR_RESULT\n\tcase 0, QoL_EventScript_SailToKanto\n\tcase 1, QoL_EventScript_SailToSeika\n'
-        '\tcase 3, QoL_EventScript_SailToTidal\n\tmsgbox QoL_Text_TidalComeBack, MSGBOX_DEFAULT\n\trelease\n\tend\n\n'
+        '\tcase 2, QoL_EventScript_SailToSkyrift\n\tcase 3, QoL_EventScript_SailToTidal\n\tmsgbox QoL_Text_TidalComeBack, MSGBOX_DEFAULT\n\trelease\n\tend\n\n'
         'QoL_EventScript_PushVeiled::\n\tgoto_if_unset FLAG_SYS_GAME_CLEAR, Common_EventScript_NopReturn\n'
         '\tdynmultipush ' + P + '_Text_Dest, 10\n\treturn\n\n'
         'QoL_EventScript_SailToVeiled::\n\tcall QoL_EventScript_SetSail\n\twarp ' + TOWN + ', 22, 34\n\twaitstate\n\trelease\n\tend\n\n')
@@ -291,7 +292,7 @@ def safari(m):
 	dynmultipush %N_Text_Bait, 0
 	dynmultipush %N_Text_Sneak, 1
 	dynmultipush %N_Text_BackOff, 9
-	dynmultistack 0, 0, FALSE, 4, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	dynmultistack 0, 0, FALSE, 4, FALSE, 2, DYN_MULTICHOICE_CB_NONE
 	goto_if_gt VAR_RESULT, 2, %N_MonLeave
 	copyvar VAR_TEMP_2, VAR_RESULT
 	copyvar VAR_0x8004, VAR_TEMP_1
@@ -1672,6 +1673,7 @@ def write_dens():
     for i, (where, x, y) in enumerate(DENS):
         if not where.startswith('MAP_'):
             jobs[where] = ('OBJ_EVENT_GFX_RIFT_DEN', x, y, 'QoL_EventScript_RiftDen%d' % i)
+    jobs['PewterCity_Frlg'] = ('OBJ_EVENT_GFX_BEAUTY_FRLG', 22, 9, 'QoL_EventScript_StarCollector')  # data/scripts/qol_shiny.inc
     for f in glob.glob(os.path.join(c.ROOT, 'data/maps/*PokemonCenter_1F*/map.json')):
         name = f.split(os.sep)[-2]
         if name.startswith('Seika_'):

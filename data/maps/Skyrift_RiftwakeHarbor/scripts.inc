@@ -122,12 +122,16 @@ Skyrift_EventScript_HarborSailor::
 	message QoL_Skyrift_Ferry_Text_Where
 	waitmessage
 	dynmultipush QoL_Skyrift_Ferry_Text_Lanternport, 0
-	dynmultipush QoL_Text_DestCancel, 1
 	dynmultipush QoL_Skyrift_Ferry_Text_Vermilion, 2
-	dynmultistack 0, 0, FALSE, 3, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	dynmultipush QoL_Tidal_Text_Dest, 3
+	call QoL_EventScript_PushVeiled
+	dynmultipush QoL_Text_DestCancel, 1
+	dynmultistack 0, 0, FALSE, 5, FALSE, 0, DYN_MULTICHOICE_CB_NONE
 	switch VAR_RESULT
 	case 0, QoL_Skyrift_Ferry_ToLanternport
 	case 2, QoL_EventScript_SailToKanto
+	case 3, QoL_EventScript_SailToTidal
+	case 10, QoL_EventScript_SailToVeiled
 	msgbox QoL_Text_TidalComeBack, MSGBOX_DEFAULT
 	release
 	end
@@ -155,9 +159,11 @@ QoL_EventScript_LanternportSailor::
 	dynmultipush QoL_Skyrift_Ferry_Text_Skyrift, 0
 	dynmultipush QoL_Skyrift_Ferry_Text_Vermilion, 1
 	dynmultipush QoL_Tidal_Text_Dest, 3
+	call QoL_EventScript_PushVeiled
 	dynmultipush QoL_Text_DestCancel, 2
-	dynmultistack 0, 0, FALSE, 4, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	dynmultistack 0, 0, FALSE, 5, FALSE, 0, DYN_MULTICHOICE_CB_NONE
 	switch VAR_RESULT
+	case 10, QoL_EventScript_SailToVeiled
 	case 3, QoL_EventScript_SailToTidal
 	case 0, QoL_EventScript_SailToSkyrift
 	case 1, QoL_EventScript_SailToKanto

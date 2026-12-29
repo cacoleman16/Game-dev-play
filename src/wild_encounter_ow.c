@@ -152,6 +152,7 @@ static bool32 CheckCurrentWildMonHeaderForOWE(bool32 shouldSpawnWaterMons);
 static u32 GetOldestActiveOWESlot(bool32 forceRemove);
 static u32 GetNextOWESpawnSlot(void);
 static enum Species GetSpeciesByOWESpawnSlot(u32 spawnSlot);
+static void ForgetShinySpot(const struct ObjectEvent *owe);
 static bool32 TrySelectTileForOWE(s32* outX, s32* outY);
 static void SetSpeciesInfoForOWE(struct InfoOWE *info, u32 x, u32 y);
 static u32 GetGraphicsIdForOWE(const struct InfoOWE *info);
@@ -318,7 +319,7 @@ void UpdateOverworldWildEncounter(void)
         RemoveObjectEvent(owe);
     objectEventId = SpawnSpecialObjectEvent(&objectEventTemplate);
 
-    assertf(objectEventId < OBJECT_EVENTS_COUNT, "could not spawn generated overworld encounter. too many object events exist")
+    if (objectEventId >= OBJECT_EVENTS_COUNT) // [QoL] was an error screen
     {
         SetMinimumOWESpawnTimer();
         return;
@@ -882,17 +883,10 @@ static u32 GetGraphicsIdForOWE(const struct InfoOWE *info)
 
 static bool32 CheckCanLoadOWE(enum Species speciesId, bool32 isFemale, bool32 isShiny, s32 x, s32 y)
 {
-    assertf(CheckCanLoadOWE_Palette(speciesId, isFemale, isShiny, x, y), "could not load palette for overworld encounter\nspecies: %d\nfemale: %d\nshiny: %d\ncoords: %d %d", speciesId, isFemale, isShiny, x, y)
-    {
-        return FALSE;
-    }
-
-    assertf(CheckCanLoadOWE_Tiles(speciesId, isFemale, isShiny, x, y), "could not load sprite tiles for overworld encounter\nspecies: %d\nfemale: %d\nshiny: %d\ncoords: %d %d", speciesId, isFemale, isShiny, x, y)
-    {
-        return FALSE;
-    }
-
-    return TRUE;
+    // [QoL] No room (big followers fill sprite memory) is normal: try again
+    // later instead of stopping the game with an error screen.
+    return CheckCanLoadOWE_Palette(speciesId, isFemale, isShiny, x, y)
+        && CheckCanLoadOWE_Tiles(speciesId, isFemale, isShiny, x, y);
 }
 
 static bool32 CheckCanLoadOWE_Palette(enum Species speciesId, bool32 isFemale, bool32 isShiny, s32 x, s32 y)
@@ -1116,6 +1110,176 @@ u32 TryAndDespawnOldestGeneratedOWE_ToFreeObject(void)
     return RemoveOldestGeneratedOWE();
 }
 
+// [QoL] Shiny visible wild Pokémon wait for you. Every shiny one is remembered
+// with its place (in vars, so it is saved with the game) until you bump into
+// it: leaving the map, a trainer walking through it, blacking out or turning
+// the game off no longer lose it. It is back when you return.
+#define QOL_SHINY_SPOTS_COUNT 3
+
+struct ShinySpot
+{
+    u16 graphicsId; // 0: free
+    u16 map;
+    u8 x;
+    u8 y;
+    u8 level;
+    enum CategoryOWE category;
+};
+
+STATIC_ASSERT(sizeof(struct ShinySpot) == 4 * sizeof(u16), ShinySpotIsFourVars);
+
+static struct ShinySpot *GetShinySpots(void)
+{
+    return (struct ShinySpot *)GetVarPointer(VAR_QOL_SHINY_SPOTS);
+}
+
+static u32 ShinySpotMap(u32 mapGroup, u32 mapNum)
+{
+    return (mapGroup << 8) | mapNum;
+}
+
+static struct ShinySpot *FindShinySpot(const struct ObjectEvent *owe)
+{
+    struct ShinySpot *spots = GetShinySpots();
+
+    for (u32 i = 0; i < QOL_SHINY_SPOTS_COUNT; i++)
+    {
+        if (spots[i].graphicsId == owe->graphicsId
+         && spots[i].map == ShinySpotMap(owe->mapGroup, owe->mapNum)
+         && spots[i].level == (owe->sOverworldEncounterLevel & ~OWE_NO_DESPAWN_FLAG))
+            return &spots[i];
+    }
+    return NULL;
+}
+
+static void ForgetShinySpot(const struct ObjectEvent *owe)
+{
+    struct ShinySpot *spot = FindShinySpot(owe);
+
+    if (spot != NULL && IS_LOCALID_GENERATED_OWE(owe->localId))
+        memset(spot, 0, sizeof(*spot));
+}
+
+static bool32 IsShinyGeneratedOWE(const struct ObjectEvent *owe)
+{
+    return owe->active && IS_LOCALID_GENERATED_OWE(owe->localId) && IS_OW_MON_OBJ(owe) && OW_SHINY(owe)
+        && HasOWENoDespawnFlag(owe) && GetOWECategory(owe) >= ROAMER_COUNT;
+}
+
+static void RememberShinySpot(const struct ObjectEvent *owe)
+{
+    struct ShinySpot *spots = GetShinySpots();
+    struct ShinySpot *spot = FindShinySpot(owe);
+    u32 i;
+
+    if (spot == NULL)
+    {
+        for (i = 0; i < QOL_SHINY_SPOTS_COUNT && spots[i].graphicsId != 0; i++)
+            ;
+        if (i == QOL_SHINY_SPOTS_COUNT) // full: the oldest makes room
+        {
+            for (i = 0; i < QOL_SHINY_SPOTS_COUNT - 1; i++)
+                spots[i] = spots[i + 1];
+        }
+        spot = &spots[i];
+    }
+    spot->graphicsId = owe->graphicsId;
+    spot->map = ShinySpotMap(owe->mapGroup, owe->mapNum);
+    spot->x = owe->currentCoords.x;
+    spot->y = owe->currentCoords.y;
+    spot->level = owe->sOverworldEncounterLevel & ~OWE_NO_DESPAWN_FLAG;
+    spot->category = GetOWECategory(owe);
+}
+
+// Brings back the shiny Pokémon of a spot. FALSE: not possible right now.
+static bool32 RestoreShinySpot(const struct ShinySpot *spot)
+{
+    enum Species species = spot->graphicsId & OBJ_EVENT_MON_SPECIES_MASK;
+    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+    u32 i, slot, id;
+
+    if (!CheckValidOWESpecies(species) || !AreCoordsInsidePlayerMap(spot->x, spot->y))
+        return FALSE;
+    if (abs(player->currentCoords.x - spot->x) + abs(player->currentCoords.y - spot->y) < 2)
+        return FALSE;
+    for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+    {
+        if (gObjectEvents[i].active && gObjectEvents[i].currentCoords.x == spot->x && gObjectEvents[i].currentCoords.y == spot->y)
+            return FALSE;
+    }
+
+    slot = GetNextOWESpawnSlot();
+    if (slot == OWE_INVALID_SPAWN_SLOT || !CheckCanLoadOWE(species, (spot->graphicsId & OBJ_EVENT_MON_FEMALE) != 0, TRUE, spot->x, spot->y))
+    {
+        // An ordinary one makes room; the next try has more luck.
+        slot = GetOldestActiveOWESlot(FALSE);
+        if (slot != OWE_INVALID_SPAWN_SLOT)
+            RemoveObjectEvent(&gObjectEvents[GetObjectEventIdByLocalId(GetLocalIdByOWESpawnSlot(slot))]);
+        return FALSE;
+    }
+
+    struct ObjectEventTemplate template = {
+        .localId = GetLocalIdByOWESpawnSlot(slot),
+        .graphicsId = spot->graphicsId,
+        .x = spot->x - MAP_OFFSET,
+        .y = spot->y - MAP_OFFSET,
+        .elevation = MapGridGetElevationAt(spot->x, spot->y),
+        .movementType = OWE_GetMovementTypeFromSpecies(species),
+        .trainerType = TRAINER_TYPE_OW_WILD_ENCOUNTER,
+    };
+    id = SpawnSpecialObjectEvent(&template);
+    if (id >= OBJECT_EVENTS_COUNT)
+        return FALSE;
+    gObjectEvents[id].disableCoveringGroundEffects = TRUE;
+    gObjectEvents[id].sOverworldEncounterLevel = spot->level | OWE_NO_DESPAWN_FLAG;
+    gObjectEvents[id].sOverworldEncounterCategory = spot->category;
+    return TRUE;
+}
+
+// Every frame on the field.
+void QoL_UpdateShinySpots(void)
+{
+    static EWRAM_DATA u8 sRestoreTimer = 0;
+    struct ShinySpot *spots = GetShinySpots();
+    u32 here = ShinySpotMap(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum);
+    u32 i, onMap = 0;
+
+    for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+    {
+        struct ObjectEvent *owe = &gObjectEvents[i];
+        struct ShinySpot *spot;
+
+        if (!IsShinyGeneratedOWE(owe) || ShinySpotMap(owe->mapGroup, owe->mapNum) != here
+         || !AreCoordsInsidePlayerMap(owe->currentCoords.x, owe->currentCoords.y))
+            continue;
+        RememberShinySpot(owe);
+        spot = FindShinySpot(owe);
+        onMap |= 1u << (spot - spots);
+    }
+
+    if (sRestoreTimer != 0)
+    {
+        sRestoreTimer--;
+        return;
+    }
+    if (ArePlayerFieldControlsLocked() || FlagGet(DN_FLAG_SEARCHING) || FlagGet(WE_FLAG_NO_ENCOUNTER))
+        return; // Not tied to VISIBLE WILD: one left on a swarm route stays after the swarm.
+    for (i = 0; i < QOL_SHINY_SPOTS_COUNT; i++)
+    {
+        if (spots[i].graphicsId == 0 || spots[i].map != here || (onMap & (1u << i)))
+            continue;
+        if (!(spots[i].graphicsId & OBJ_EVENT_MON) || !(spots[i].graphicsId & OBJ_EVENT_MON_SHINY)
+         || !CheckValidOWESpecies(spots[i].graphicsId & OBJ_EVENT_MON_SPECIES_MASK))
+        {
+            memset(&spots[i], 0, sizeof(spots[i]));
+            continue;
+        }
+        sRestoreTimer = 20;
+        RestoreShinySpot(&spots[i]);
+        break;
+    }
+}
+
 void DespawnOWEOnBattleStart(void)
 {
     struct ObjectEvent *owe = &gObjectEvents[GetObjectEventIdByLocalId(gSpecialVar_LastTalked)];
@@ -1125,6 +1289,7 @@ void DespawnOWEOnBattleStart(void)
     if (IsOverworldWildEncounter(owe, OWE_MANUAL))
         FlagSet(GetObjectEventFlagIdByLocalIdAndMap(owe->localId, owe->mapNum, owe->mapGroup));
 
+    ForgetShinySpot(owe); // [QoL] this one has been battled
     ClearObjectEvent(owe);
     SetNewOWESpawnCountdown();
     gSpecialVar_LastTalked = LOCALID_NONE;
@@ -1143,7 +1308,10 @@ void TryDespawnOWEsCrossingMapConnection(void)
 
 u32 RemoveOldestGeneratedOWE(void)
 {
-    u32 oldestSlot = GetOldestActiveOWESlot(TRUE);
+    u32 oldestSlot = GetOldestActiveOWESlot(FALSE); // [QoL] shiny ones go last
+
+    if (oldestSlot == OWE_INVALID_SPAWN_SLOT)
+        oldestSlot = GetOldestActiveOWESlot(TRUE);
 
     if (oldestSlot == OWE_INVALID_SPAWN_SLOT)
         return OBJECT_EVENTS_COUNT;

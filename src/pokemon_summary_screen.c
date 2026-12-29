@@ -34,6 +34,7 @@
 #include "pokemon_storage_system.h"
 #include "pokemon_summary_screen.h"
 #include "pokerus.h"
+#include "qol_shiny.h"
 #include "region_map.h"
 #include "scanline_effect.h"
 #include "sound.h"
@@ -3221,7 +3222,20 @@ static void PrintNotEggInfo(void)
     StringAppend(gStringVar1, gStringVar2);
     PrintTextOnWindow(PSS_LABEL_WINDOW_PORTRAIT_SPECIES, gStringVar1, 24, 17, 0, 1);
     GetMonNickname(mon, gStringVar1);
-    PrintTextOnWindowToFitPx(PSS_LABEL_WINDOW_PORTRAIT_NICKNAME, gStringVar1, 0, 1, 0, 1, WindowWidthPx(PSS_LABEL_WINDOW_PORTRAIT_NICKNAME) - 9);
+    if (IsMonShiny(mon)) // [QoL] a gold star after the name
+    {
+        u32 width = WindowWidthPx(PSS_LABEL_WINDOW_PORTRAIT_NICKNAME) - 9 - QOL_STAR_SIZE;
+        u32 fontId = GetFontIdToFit(gStringVar1, FONT_NORMAL, 0, width);
+        static const u16 sGold = RGB(31, 25, 4);
+
+        LoadPalette(&sGold, BG_PLTT_ID(6) + 15, PLTT_SIZEOF(1)); // free color of the window's palette
+        PrintTextOnWindowToFitPx(PSS_LABEL_WINDOW_PORTRAIT_NICKNAME, gStringVar1, 0, 1, 0, 1, width);
+        QoL_DrawStarOnWindow(PSS_LABEL_WINDOW_PORTRAIT_NICKNAME, min(GetStringWidth(fontId, gStringVar1, 0), width) + 2, 3, 4, 15);
+    }
+    else
+    {
+        PrintTextOnWindowToFitPx(PSS_LABEL_WINDOW_PORTRAIT_NICKNAME, gStringVar1, 0, 1, 0, 1, WindowWidthPx(PSS_LABEL_WINDOW_PORTRAIT_NICKNAME) - 9);
+    }
     PrintTextOnWindow(PSS_LABEL_WINDOW_PORTRAIT_SPECIES, gText_Slash, 0, 1, 0, 1);
     PrintTextOnWindowToFitPx(PSS_LABEL_WINDOW_PORTRAIT_SPECIES, GetSpeciesName(summary->species2), 6, 1, 0, 1, WindowWidthPx(PSS_LABEL_WINDOW_PORTRAIT_SPECIES) - 9);
     PrintGenderSymbol(mon, summary->species2);

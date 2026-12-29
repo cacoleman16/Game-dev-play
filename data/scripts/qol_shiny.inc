@@ -198,3 +198,136 @@ QoL_Text_PainterBye::
 	.string "Come back when you want some\n"
 	.string "sparkle!$"
 	.string "{JPN}{JPN}かがやきが　ほしく　なったら　また　きてね！$"
+
+@ [QoL] The Star Collector, by the museum in Pewter City: counts the kinds of
+@ shiny POKéMON you have (party and Boxes) and gives a prize at 1, 3, 6, 10
+@ and 15 kinds (QoL_CountShinyKinds in src/qol_shiny.c).
+QoL_EventScript_StarCollector::
+	lock
+	faceplayer
+	goto_if_set FLAG_QOL_STAR_PRIZE_1, QoL_EventScript_StarCollectorCount
+	msgbox QoL_Text_StarHello, MSGBOX_DEFAULT
+QoL_EventScript_StarCollectorCount::
+	special QoL_CountShinyKinds
+	copyvar VAR_TEMP_1, VAR_RESULT
+	goto_if_eq VAR_TEMP_1, 0, QoL_EventScript_StarNone
+	msgbox QoL_Text_StarCount, MSGBOX_DEFAULT
+	call_if_unset FLAG_QOL_STAR_PRIZE_1, QoL_EventScript_StarPrize1
+	call_if_unset FLAG_QOL_STAR_PRIZE_3, QoL_EventScript_StarPrize3
+	call_if_unset FLAG_QOL_STAR_PRIZE_6, QoL_EventScript_StarPrize6
+	call_if_unset FLAG_QOL_STAR_PRIZE_10, QoL_EventScript_StarPrize10
+	call_if_unset FLAG_QOL_STAR_PRIZE_15, QoL_EventScript_StarPrize15
+	goto_if_set FLAG_QOL_STAR_PRIZE_15, QoL_EventScript_StarAll
+	setvar VAR_0x8004, 1
+	call_if_set FLAG_QOL_STAR_PRIZE_1, QoL_EventScript_StarNext3
+	call_if_set FLAG_QOL_STAR_PRIZE_3, QoL_EventScript_StarNext6
+	call_if_set FLAG_QOL_STAR_PRIZE_6, QoL_EventScript_StarNext10
+	call_if_set FLAG_QOL_STAR_PRIZE_10, QoL_EventScript_StarNext15
+	buffernumberstring STR_VAR_2, VAR_0x8004
+	msgbox QoL_Text_StarNext, MSGBOX_DEFAULT
+	release
+	end
+
+QoL_EventScript_StarNone::
+	msgbox QoL_Text_StarNone, MSGBOX_DEFAULT
+	release
+	end
+
+QoL_EventScript_StarAll::
+	msgbox QoL_Text_StarAll, MSGBOX_DEFAULT
+	release
+	end
+
+QoL_EventScript_StarNoRoom::
+	msgbox QoL_Text_StarNoRoom, MSGBOX_DEFAULT
+	release
+	end
+
+QoL_EventScript_StarNext3::
+	setvar VAR_0x8004, 3
+	return
+
+QoL_EventScript_StarNext6::
+	setvar VAR_0x8004, 6
+	return
+
+QoL_EventScript_StarNext10::
+	setvar VAR_0x8004, 10
+	return
+
+QoL_EventScript_StarNext15::
+	setvar VAR_0x8004, 15
+	return
+
+QoL_EventScript_StarPrize1::
+	goto_if_lt VAR_TEMP_1, 1, Common_EventScript_NopReturn
+	msgbox QoL_Text_StarPrize, MSGBOX_DEFAULT
+	giveitem ITEM_RARE_CANDY, 5
+	goto_if_eq VAR_RESULT, FALSE, QoL_EventScript_StarNoRoom
+	setflag FLAG_QOL_STAR_PRIZE_1
+	return
+
+QoL_EventScript_StarPrize3::
+	goto_if_lt VAR_TEMP_1, 3, Common_EventScript_NopReturn
+	msgbox QoL_Text_StarPrize, MSGBOX_DEFAULT
+	giveitem ITEM_BOTTLE_CAP, 3
+	goto_if_eq VAR_RESULT, FALSE, QoL_EventScript_StarNoRoom
+	setflag FLAG_QOL_STAR_PRIZE_3
+	return
+
+QoL_EventScript_StarPrize6::
+	goto_if_lt VAR_TEMP_1, 6, Common_EventScript_NopReturn
+	msgbox QoL_Text_StarPrize, MSGBOX_DEFAULT
+	giveitem ITEM_ABILITY_PATCH, 1
+	goto_if_eq VAR_RESULT, FALSE, QoL_EventScript_StarNoRoom
+	setflag FLAG_QOL_STAR_PRIZE_6
+	return
+
+QoL_EventScript_StarPrize10::
+	goto_if_lt VAR_TEMP_1, 10, Common_EventScript_NopReturn
+	msgbox QoL_Text_StarPrize, MSGBOX_DEFAULT
+	giveitem ITEM_GOLD_BOTTLE_CAP, 2
+	goto_if_eq VAR_RESULT, FALSE, QoL_EventScript_StarNoRoom
+	setflag FLAG_QOL_STAR_PRIZE_10
+	return
+
+QoL_EventScript_StarPrize15::
+	goto_if_lt VAR_TEMP_1, 15, Common_EventScript_NopReturn
+	msgbox QoL_Text_StarPrize, MSGBOX_DEFAULT
+	giveitem ITEM_MASTER_BALL, 1
+	goto_if_eq VAR_RESULT, FALSE, QoL_EventScript_StarNoRoom
+	setflag FLAG_QOL_STAR_PRIZE_15
+	return
+
+QoL_Text_StarHello::
+	.string "I collect falling stars. And shiny\n"
+	.string "POKéMON are stars that fell into the\l"
+	.string "tall grass!\p"
+	.string "Do you know how to spot one? It has\n"
+	.string "a gold star over its head, and it\l"
+	.string "waits for you until you battle it.\p"
+	.string "Show me yours! Every kind counts,\n"
+	.string "in your party or your BOXES.$"
+
+QoL_Text_StarNone::
+	.string "No shiny POKéMON yet? Keep an ear\n"
+	.string "out. They chime!$"
+
+QoL_Text_StarCount::
+	.string "Let me see... You have {STR_VAR_1}\n"
+	.string "kind(s) of shiny POKéMON!$"
+
+QoL_Text_StarPrize::
+	.string "That deserves a prize!$"
+
+QoL_Text_StarNext::
+	.string "My next prize is for {STR_VAR_2} kinds.\n"
+	.string "Happy hunting!$"
+
+QoL_Text_StarAll::
+	.string "You've got a whole night sky there!\n"
+	.string "I have no prizes left to give you.$"
+
+QoL_Text_StarNoRoom::
+	.string "Your BAG is full! Make some room and\n"
+	.string "come back.$"

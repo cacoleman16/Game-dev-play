@@ -6338,6 +6338,11 @@ BattleScript_SleepClausePrevents::
 	waitmessage B_WAIT_TIME_LONG
 	return
 
+BattleScript_QolShinyRun:: @ [QoL] running from a shiny wild POKéMON
+	printselectionstring STRINGID_QOL_SHINYRUN
+	forfeityesnobox
+	endselectionscript
+
 BattleScript_QuestionForfeitBattle::
 	printselectionstring STRINGID_QUESTIONFORFEITBATTLE
 	forfeityesnobox

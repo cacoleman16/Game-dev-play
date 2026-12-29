@@ -95,7 +95,7 @@ Veiled_SafariReserve_MonMenu::
 	dynmultipush Veiled_SafariReserve_Text_Bait, 0
 	dynmultipush Veiled_SafariReserve_Text_Sneak, 1
 	dynmultipush Veiled_SafariReserve_Text_BackOff, 9
-	dynmultistack 0, 0, FALSE, 4, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	dynmultistack 0, 0, FALSE, 4, FALSE, 2, DYN_MULTICHOICE_CB_NONE
 	goto_if_gt VAR_RESULT, 2, Veiled_SafariReserve_MonLeave
 	copyvar VAR_TEMP_2, VAR_RESULT
 	copyvar VAR_0x8004, VAR_TEMP_1

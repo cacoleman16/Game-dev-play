@@ -70,12 +70,14 @@ QoL_Tidal_EventScript_Sailor::
 	dynmultipush QoL_Skyrift_Ferry_Text_Vermilion, 0
 	call_if_set FLAG_QOL_STARFALL_DONE, QoL_Tidal_PushLanternport
 	call QoL_Tidal_PushSkyrift
+	call QoL_EventScript_PushVeiled
 	dynmultipush QoL_Text_DestCancel, 9
-	dynmultistack 0, 0, FALSE, 4, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	dynmultistack 0, 0, FALSE, 5, FALSE, 0, DYN_MULTICHOICE_CB_NONE
 	switch VAR_RESULT
 	case 0, QoL_EventScript_SailToKanto
 	case 1, QoL_EventScript_SailToSeika
 	case 2, QoL_EventScript_SailToSkyrift
+	case 10, QoL_EventScript_SailToVeiled
 	msgbox QoL_Text_TidalComeBack, MSGBOX_DEFAULT
 	release
 	end

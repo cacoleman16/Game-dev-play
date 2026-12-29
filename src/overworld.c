@@ -51,6 +51,7 @@
 #include "oras_dowse.h"
 #include "palette.h"
 #include "play_time.h"
+#include "qol_shiny.h"
 #include "random.h"
 #include "roamer.h"
 #include "rotating_gate.h"
@@ -1878,6 +1879,7 @@ static void OverworldBasic(void)
         }
     }
     UpdateOverworldWildEncounter();
+    QoL_ShinyUpdate(); // [QoL] src/qol_shiny.c
 }
 
 // This CB2 is used when starting

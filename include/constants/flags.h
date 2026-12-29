@@ -2640,7 +2640,12 @@
 #define FLAG_QOL_VEILED_ITEM_CAVE                QOL_EXTRA_FLAG(0xF1)  // item ball
 #define FLAG_QOL_VEILED_ITEM_SUMMIT              QOL_EXTRA_FLAG(0xF2)  // item ball
 #define FLAG_QOL_VEILED_ITEM_BASE                QOL_EXTRA_FLAG(0xF3)  // item ball
-#define QOL_SEIKA_FLAGS_END QOL_EXTRA_FLAG(0xF4)
+#define FLAG_QOL_STAR_PRIZE_1                    QOL_EXTRA_FLAG(0xF4)  // Star Collector: prize for 1 kinds of shiny Pokémon
+#define FLAG_QOL_STAR_PRIZE_3                    QOL_EXTRA_FLAG(0xF5)  // Star Collector: prize for 3 kinds of shiny Pokémon
+#define FLAG_QOL_STAR_PRIZE_6                    QOL_EXTRA_FLAG(0xF6)  // Star Collector: prize for 6 kinds of shiny Pokémon
+#define FLAG_QOL_STAR_PRIZE_10                   QOL_EXTRA_FLAG(0xF7)  // Star Collector: prize for 10 kinds of shiny Pokémon
+#define FLAG_QOL_STAR_PRIZE_15                   QOL_EXTRA_FLAG(0xF8)  // Star Collector: prize for 15 kinds of shiny Pokémon
+#define QOL_SEIKA_FLAGS_END QOL_EXTRA_FLAG(0xF9)
 // [QoL] end of Seika flags
 #else
 #define FLAG_QOL_EXP_SHARE          0

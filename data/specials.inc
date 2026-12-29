@@ -649,6 +649,7 @@ gSpecials::
 @ [QoL] The Shiny Painter (data/scripts/qol_shiny.inc)
 	def_special QoL_PainterCheck
 	def_special QoL_PainterSet
+	def_special QoL_CountShinyKinds @ src/qol_shiny.c
 @ [QoL] The Evolution Expert (data/scripts/qol_evolution.inc)
 	def_special QoL_EvolutionInfo
 @ [QoL] The Tidal Isles and helpers (src/qol_extras.c)

@@ -370,6 +370,7 @@
 #define VAR_QOL_UMBRA               0x40FB // Veiled Isles story (docs/VEILED_ISLES.md)
 #define VAR_QOL_RIFT_DENS           0x40FC // Rift Dens: emptied dens (low byte), cycle (high byte)
 #define VAR_QOL_MIRAGE_RUN          0x40FD // Mirage Dungeon: floor (low byte), shards carried (high byte)
+#define VAR_QOL_SHINY_SPOTS         0x40D2 // 0x40D2-0x40DD: shiny visible wild Pokémon not battled yet, 3 records of 4 vars (src/wild_encounter_ow.c)
 #define VAR_QOL_CUP_WINS            0x40FE // Champions' Cup wins
 #define VAR_QOL_MIRAGE_BANK         0x40FF // Mirage Dungeon: shards kept (10 bits), deepest floor (6 bits)
 #else
@@ -380,6 +381,7 @@
 #define VAR_QOL_UMBRA               0
 #define VAR_QOL_RIFT_DENS           0
 #define VAR_QOL_MIRAGE_RUN          0
+#define VAR_QOL_SHINY_SPOTS         0
 #define VAR_QOL_CUP_WINS            0
 #define VAR_QOL_MIRAGE_BANK         0
 #define VAR_QOL_FIELD_RESEARCH      0

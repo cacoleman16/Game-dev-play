@@ -210,12 +210,24 @@ you make room.
 - **DexNav with VISIBLE WILD:** pressing R clears the roaming Pokémon until
   the search ends, so they can't bump into you or hide the rustling patch.
   Shiny ones stay (`QoL_ClearVisibleWildForDexNav`).
-- **Seeing them in the wild:**
+- **Seeing them in the wild** (`src/qol_shiny.c`, `src/wild_encounter_ow.c`):
   - With VISIBLE WILD on (and always on Starfall Isle), a shiny wild
-    Pokémon walks around in its shiny colours. It sparkles and plays the
-    shiny sound when it appears, and it doesn't despawn while you're on
-    its map.
-  - In normal grass battles a shiny sparkles as it comes out, as usual.
+    Pokémon walks around in its shiny colours with a **gold star floating
+    over it**. It keeps sparkling and chimes now and then. A shiny following
+    you sparkles too.
+  - **They wait for you.** A shiny you have seen walking around stays until
+    you bump into it. Leaving the map, going indoors, saving and switching
+    off don't lose it. Up to 3 are remembered at once; a fourth replaces the
+    oldest. Saved in `VAR_QOL_SHINY_SPOTS` (12 vars that were unused).
+  - Once you battle it, it is gone, even if you run.
+- **In battle:** "Wow! You encountered a SHINY wild ...!", a gold star after
+  the name, and RUN asks "Do you really want to run away?" first.
+- **In menus:** a gold star in the party list, on the summary screen and in
+  the Boxes, where shiny icons also bounce.
+- **The Star Collector** (Pewter City, by the museum) counts the kinds of
+  shiny Pokémon in your party and Boxes. Prizes at 1, 3, 6, 10 and 15 kinds:
+  5 Rare Candies, 3 Bottle Caps, an Ability Patch, 2 Gold Bottle Caps and a
+  Master Ball.
 - **Tested in the web player:**
   - painting Mewtwo with the free first job (the summary and the following
     Pokémon both show it shiny);

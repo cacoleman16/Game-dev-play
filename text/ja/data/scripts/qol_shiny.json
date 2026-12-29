@@ -14,5 +14,12 @@
  "QoL_Text_PainterNoMoney": "あら　おかねが　たりないみたい。",
  "QoL_Text_PainterCharmPrice": "ひかるおまもりが　あると　やせいの　いろちがいに　であいやすく　なるの。\\p30000えんよ。　かう？",
  "QoL_Text_PainterCharmInfo": "バッグに　いれて　おけば　いろちがいの　ポケモンが　よく　でてくるわ。",
- "QoL_Text_PainterBye": "かがやきが　ほしく　なったら　また　きてね！"
+ "QoL_Text_PainterBye": "かがやきが　ほしく　なったら　また　きてね！",
+ "QoL_Text_StarHello": "わたし　ながれぼしを　あつめてるの。　いろちがいの　ポケモンは　くさむらに　おちた　ほしなのよ！\\pみつけかた　しってる？　あたまの　うえに　きんの　ほしが　うかんでて　たたかうまで　まっててくれるの。\\pあなたのも　みせて！　てもちでも　ボックスでも　しゅるいごとに　かぞえるわ。",
+ "QoL_Text_StarNone": "まだ　いろちがいは　いないのね。　みみを　すませて。　キラッて　おとが　するから！",
+ "QoL_Text_StarCount": "どれどれ‥　いろちがいは　{STR_VAR_1}しゅるいね！",
+ "QoL_Text_StarPrize": "ごほうびを　あげる！",
+ "QoL_Text_StarNext": "つぎの　ごほうびは　{STR_VAR_2}しゅるいよ。　がんばって！",
+ "QoL_Text_StarAll": "まるで　よぞらみたい！　もう　あげられる　ごほうびが　ないわ。",
+ "QoL_Text_StarNoRoom": "バッグが　いっぱいよ！　あけてから　また　きてね。"
 }
