@@ -801,6 +801,12 @@ void HandleAction_Run(void)
 #define safariBaitThrowCounter safariPkblThrowCounter
 #define safariRockThrowCounter safariGoNearCounter
 
+// [QoL] Easier Safari Zone (HACK_NOTES.md): the rarest still count as 2.
+static u32 SafariBaseCatchFactor(void)
+{
+    return max(2, gSpeciesInfo[GetMonData(gParties[B_TRAINER_OPPONENT_A], MON_DATA_SPECIES)].catchRate * 100 / 1275);
+}
+
 void HandleAction_WatchesCarefully(void)
 {
     gBattlerAttacker = gBattlerByTurnOrder[gCurrentTurnActionNumber];
@@ -813,7 +819,7 @@ void HandleAction_WatchesCarefully(void)
             gBattleStruct->safariRockThrowCounter--;
             if (gBattleStruct->safariRockThrowCounter == 0)
             {
-                gBattleStruct->safariCatchFactor = gSpeciesInfo[GetMonData(gParties[B_TRAINER_OPPONENT_A], MON_DATA_SPECIES)].catchRate * 100 / 1275;
+                gBattleStruct->safariCatchFactor = SafariBaseCatchFactor();
                 gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_MON_WATCHING;
             }
             else
@@ -882,11 +888,10 @@ void HandleAction_ThrowPokeblock(void)
         if (gBattleStruct->safariBaitThrowCounter > 6)
             gBattleStruct->safariBaitThrowCounter = 6;
 
+        // [QoL] it calms down after a rock, but bait no longer makes it harder to catch
+        if (gBattleStruct->safariRockThrowCounter != 0)
+            gBattleStruct->safariCatchFactor = SafariBaseCatchFactor();
         gBattleStruct->safariRockThrowCounter = 0;
-        gBattleStruct->safariCatchFactor >>= 1;
-
-        if (gBattleStruct->safariCatchFactor <= 2)
-            gBattleStruct->safariCatchFactor = 3;
 
         gBattlescriptCurrInstr = gBattlescriptsForSafariActions[5];
     }

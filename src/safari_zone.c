@@ -83,6 +83,8 @@ bool8 SafariZoneTakeStep(void)
     }
 
     DecrementFeederStepCounters();
+    if (IS_FRLG) // [QoL] no step limit: a visit ends when you leave or run out of balls
+        return FALSE;
     gSafariZoneStepCounter--;
     if (gSafariZoneStepCounter == 0)
     {

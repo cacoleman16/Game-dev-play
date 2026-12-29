@@ -525,18 +525,19 @@ void QoL_SafariAct(void)
             return;
         }
         sSafari.balls--;
-        chance = 15 + gSpeciesInfo[species].catchRate / 8 + sSafari.close[i] * 15 + sSafari.calm[i] * 5;
+        chance = 35 + gSpeciesInfo[species].catchRate / 8 + sSafari.close[i] * 15 + sSafari.calm[i] * 5;
         if (Random() % 100 < chance)
         {
             gSpecialVar_Result = GiveMon(species, 30 + Random() % 11, ITEM_SAFARI_BALL, 0, shiny) == MON_CANT_GIVE ? 5 : 4;
         }
-        else if (sSafari.calm[i] == 0 || Random() % 4 == 0)
+        else if ((sSafari.calm[i] == 0 && Random() % 2) || Random() % 8 == 0)
         {
             gSpecialVar_Result = 2;
         }
         else
         {
-            sSafari.calm[i]--;
+            if (sSafari.calm[i] != 0)
+                sSafari.calm[i]--;
             gSpecialVar_Result = 6;
         }
         return;

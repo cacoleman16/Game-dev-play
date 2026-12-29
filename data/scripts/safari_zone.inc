@@ -1,5 +1,7 @@
 SafariZone_EventScript_OutOfBallsMidBattle::
 #if IS_FRLG
+	specialvar VAR_RESULT, QoL_IsHoennMap @ [QoL] Hoenn's own Safari Zone
+	goto_if_eq VAR_RESULT, TRUE, SafariZone_EventScript_OutOfBallsMidBattleHoenn
 	setvar VAR_MAP_SCENE_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE, 3
 #else
 	setvar VAR_SAFARI_ZONE_STATE, 1
@@ -12,8 +14,25 @@ SafariZone_EventScript_OutOfBallsMidBattle::
 #endif
 	end
 
+#if IS_FRLG
+SafariZone_EventScript_OutOfBallsMidBattleHoenn::
+	setvar VAR_SAFARI_ZONE_STATE, 1
+	special ExitSafariMode
+	setwarp MAP_ROUTE121_SAFARI_ZONE_ENTRANCE, 2, 5
+	end
+
+SafariZone_EventScript_ExitHoenn::
+	setvar VAR_SAFARI_ZONE_STATE, 1
+	special ExitSafariMode
+	warp MAP_ROUTE121_SAFARI_ZONE_ENTRANCE, 2, 5
+	waitstate
+	end
+#endif
+
 SafariZone_EventScript_Exit::
 #if IS_FRLG
+	specialvar VAR_RESULT, QoL_IsHoennMap
+	goto_if_eq VAR_RESULT, TRUE, SafariZone_EventScript_ExitHoenn
 	setvar VAR_MAP_SCENE_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE, 1
 #else
 	setvar VAR_SAFARI_ZONE_STATE, 1
@@ -156,15 +175,21 @@ Route121_SafariZoneEntrance_Text_FirstTimeInfo:
 	.string "When you enter the SAFARI ZONE, you\n"
 	.string "start with 30 SAFARI BALLS for\l"
 	.string "catching POKéMON.\p"
-	.string "The SAFARI Game is over when you run\n"
-	.string "out of SAFARI BALLS, or when you've\l"
-	.string "walked 500 steps.\p"
+	.string "Stay as long as you like: the SAFARI\n"
+	.string "Game only ends when you leave or run\l"
+	.string "out of SAFARI BALLS.\p"
+	.string "BAIT keeps a POKéMON from fleeing.\n"
+	.string "ROCKS make it easier to catch, but it\l"
+	.string "may run.\p"
 	.string "Come in and enjoy the SAFARI ZONE!$"
 	.string "{JPN}{JPN}サファリゾーンに　はいると　ポケモンを\n"
 	.string "つかまえる　ための　サファリボールを　30こ\l"
 	.string "おわたし　します\p"
-	.string "サファリボールが　なくなるか　500ぽ　あるくと\n"
-	.string "サファリゲームは　しゅうりょう　です\p"
+	.string "サファリボールが　なくなるまで　いつまでも\n"
+	.string "あそべます\p"
+	.string "エサを　なげると　ポケモンは　にげません　いしを\n"
+	.string "なげると　つかまえやすく　なりますが　にげる\l"
+	.string "ことも　あります\p"
 	.string "どうぞ　サファリゾーンを　おたのしみ　ください！$"
 
 Route121_SafariZoneEntrance_Text_WouldYouLikeToPlay:

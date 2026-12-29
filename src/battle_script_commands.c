@@ -8096,6 +8096,10 @@ static u32 ComputeCaptureOdds(u32 wildMonBattler, u32 playerBattler)
     odds = odds * catchRate / (battleMon->maxHP * 3);
     odds = odds * ball.multiplier / ball.divider;
 
+    // [QoL] Easier Safari Zone: you can't weaken anything there, so make up for it
+    if (IS_FRLG && (gBattleTypeFlags & BATTLE_TYPE_SAFARI))
+        return odds * 9;
+
     u8 badgeCount = 0;
     for (u32 i = FLAG_BADGE01_GET; i < FLAG_BADGE01_GET + NUM_BADGES; i++)
     {
