@@ -1740,6 +1740,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/qol_regions.inc"
 	.include "data/scripts/qol_starfall.inc"
 	.include "data/scripts/qol_shiny.inc"
+	.include "data/scripts/qol_leveling.inc"
 	.include "data/scripts/qol_evolution.inc"
 	.include "data/scripts/qol_extras.inc"
 	.include "data/scripts/qol_veiled.inc"

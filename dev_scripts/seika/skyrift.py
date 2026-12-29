@@ -129,6 +129,7 @@ def pokecenter(outside, out_warp, npcs=()):
                   '\tcall EventScript_PkmnCenterNurse_Frlg\n\trelease\n\tend\n\n' % (name1, heal, name1))
     # the Shiny Painter and the Evolution Expert, as in common.pokecenter
     f1.objects.append(g.obj('OBJ_EVENT_GFX_ARTIST', 14, 3, 'QoL_EventScript_ShinyPainter'))
+    f1.objects.append(g.obj('OBJ_EVENT_GFX_CRUSH_GIRL', 13, 3, 'QoL_EventScript_LevelCoach'))
     f1.objects.append(g.obj('OBJ_EVENT_GFX_SCIENTIST', 0, 4, 'QoL_EventScript_EvolutionExpert',
                             move='MOVEMENT_TYPE_FACE_RIGHT'))
     f1.objects.append(g.obj('OBJ_EVENT_GFX_DAISY', 0, 2, 'QoL_EventScript_EggHelper'))

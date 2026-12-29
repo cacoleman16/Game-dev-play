@@ -285,11 +285,11 @@ PalletTown_PlayersHouse_2F_Text_FollowersOff::
 
 PalletTown_PlayersHouse_2F_Text_VisibleWildOn::
 	.string "VISIBLE WILD: ON$"
-	.string "{JPN}{JPN}やせいシンボル:オン$"
+	.string "{JPN}{JPN}シンボル:オン$"
 
 PalletTown_PlayersHouse_2F_Text_VisibleWildOff::
 	.string "VISIBLE WILD: OFF$"
-	.string "{JPN}{JPN}やせいシンボル:オフ$"
+	.string "{JPN}{JPN}シンボル:オフ$"
 
 PalletTown_PlayersHouse_2F_Text_VisibleWildExplain::
 	.string "With VISIBLE WILD ON, wild POKéMON\n"

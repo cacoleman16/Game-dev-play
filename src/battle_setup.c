@@ -1,5 +1,6 @@
 #include "global.h"
 #include "qol_extras.h"
+#include "qol_leveling.h"
 #include "qol_veiled.h"
 #include "wild_encounter.h"
 #include "data.h"
@@ -2237,6 +2238,7 @@ static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
         CreateNPCTrainerPartyFromTrainer(party, GetTrainerStructFromId(trainerNum));
         QoL_BossTowerScaleParty(party); // [QoL]
         QoL_CupChangeParty(party);
+        QoL_MatchTrainerLevels(party, trainerNum);
         return;
     }
 

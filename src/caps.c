@@ -3,6 +3,7 @@
 #include "event_data.h"
 #include "caps.h"
 #include "pokemon.h"
+#include "qol_leveling.h"
 
 
 u32 GetCurrentLevelCap(void)
@@ -57,6 +58,9 @@ u32 GetCurrentLevelCap(void)
             break;
         }
     }
+    // [QoL] a Champion title in either region: on to the later chapters' caps
+    if (max(kanto, hoenn) == MAX_LEVEL)
+        return QoL_PostgameLevelCap();
     return max(kanto, hoenn);
 #endif
 

@@ -650,6 +650,10 @@ gSpecials::
 	def_special QoL_PainterCheck
 	def_special QoL_PainterSet
 	def_special QoL_CountShinyKinds @ src/qol_shiny.c
+	def_special QoL_LevelingGet @ src/qol_leveling.c
+	def_special QoL_LevelingNext @ src/qol_leveling.c
+	def_special QoL_CoachCheck @ src/qol_leveling.c
+	def_special QoL_CoachTrain @ src/qol_leveling.c
 	def_special QoL_NightSet @ src/qol_night.c
 	def_special QoL_NightTest @ src/qol_night.c
 	def_special QoL_NightHide @ src/qol_night.c

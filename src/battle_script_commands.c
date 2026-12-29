@@ -55,6 +55,7 @@
 #include "data.h"
 #include "config_changes.h"
 #include "move.h"
+#include "qol_leveling.h"
 #include "constants/abilities.h"
 #include "constants/battle_anim.h"
 #include "constants/battle_move_effects.h"
@@ -9297,6 +9298,7 @@ void ApplyExperienceMultipliers(s32 *expAmount, u8 expGetterMonId, u8 faintedBat
 
         *expAmount = value + 1;
     }
+    *expAmount *= QoL_ExpMultiplier(); // [QoL] EXP SPEED
 }
 
 void BS_ItemRestoreHP(void)

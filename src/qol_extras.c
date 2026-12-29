@@ -131,6 +131,11 @@ void QoL_CupSetLevel(u32 level)
     sRushLevel = level;
 }
 
+bool32 QoL_BossTowerActive(void)
+{
+    return sRushLevel != 0;
+}
+
 void QoL_BossTowerScaleParty(struct Pokemon *party)
 {
     u32 i;

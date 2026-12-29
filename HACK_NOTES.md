@@ -65,7 +65,7 @@ every CI run attaches the ROM: Actions → "Build ROM" → the run → Artifacts
 | Mega / Z-Moves / Dynamax / Tera | ✅ | Mega Ring, Z-Power Ring, Dynamax Band and Tera Orb are given at new game; Dynamax is enabled. **Celadon 4F** sells all 92 Mega Stones (¥10,000) and 35 Z-Crystals (¥8,000), plus every evolution item. |
 | Smart trainer AI | ✅ | All 80 bosses (gym leaders, Elite Four, champion and rival battles, Cooltrainers, Rangers) use **Smart Trainer** AI; the other 543 trainers use Basic Trainer AI. Teams and held items are still vanilla. |
 | Gen 1–9 roster | ✅ | Every Kanto/Sevii table gained up to 5 Gen 4–9 Pokémon in rare duplicate slots (forest bugs, Tower ghosts, Power Plant electrics, Seafoam ice, baby pseudo-legendaries in Cerulean Cave...). Every vanilla species is still there. Regenerate with `dev_scripts/qol_add_modern_encounters.py`. |
-| Level caps | ✅ optional | Kanto caps (14/21/24/29/43/43/47/50, then 63 before the Champion). Off by default. Rare Candies and the Day Care respect them. |
+| Level caps | ✅ optional | Kanto caps (14/21/24/29/43/43/47/50, then 63 before the Champion; after a Champion title 65/68/78 in Seika, 80 in Skyrift, 82 in the Long Night). Off by default. Rare Candies and the Day Care respect them. |
 | Nuzlocke | ✅ optional | Starts when Oak gives you Poké Balls. Only the first random wild Pokémon in each area can be caught (species already caught don't count; shinies always can be). DexNav finds count; scripted encounters and the Safari Zone are exempt. Fainted = dead: no Pokémon Center healing, revives or Revival Blessing. With the whole party dead, wild Pokémon and trainers leave you alone so you can reach a PC. |
 | Randomizer | ✅ optional | Each species becomes another with a similar base stat total (legendaries swap among themselves). Fixed per save file (seeded by your Trainer ID). Changes wild Pokémon, DexNav, trainers' teams, scripted encounters, Blue's starter and Prof. Birch's starters (Beldum, your partner, stays a Beldum). Gift Pokémon and trades stay vanilla. Turn it on before picking a starter. |
 | Difficulty tiers | ✅ optional | **HARD MODE**: competitive 4–6 Pokémon teams with items, natures, EVs and Megas for the 8 gym leaders, the Elite Four and the Champion. Aces keep their vanilla levels. Other trainers are unchanged. |
@@ -77,8 +77,26 @@ every CI run attaches the ROM: Actions → "Build ROM" → the run → Artifacts
 | Visible wild Pokémon | ✅ new | **STARFALL ISLE** (S.S. TIDAL from Vermilion): wild Pokémon roam in the open and you battle the ones you walk into, no random battles. **VISIBLE WILD: ON** on the NES does the same everywhere. See *Visible wild Pokémon* below |
 | A third region: SEIKA | ✅ new | An original, post-game region with an old-capital feel (shrines, lanterns, kilns, silk), mostly Gen 2 wild Pokémon, 8 Gyms, its own League and the end of the Starfall story with Jirachi. The S.S. TIDAL sails there after the Birth Island finale. Fly works there too. See *SEIKA* below and [docs/SEIKA.md](docs/SEIKA.md) |
 | The Long Night | ✅ new | A chapter after Team Umbra: the sleeping town of Lullwater, a pitch-dark fen you light lamp by lamp, two roads to pick from, a moon puzzle and two endings. Cresselia, Darkrai and repeatable boss rematches. Starts with SLATE and JET on Veilhaven's beach. See [docs/LONG_NIGHT.md](docs/LONG_NIGHT.md) |
+| Leveling help | ✅ new | A **Level Coach** in every Pokémon Center, **EXP SPEED** x1/x2/x3 and **MATCH LEVEL** (bosses or all trainers rise to your level). See *Leveling* below |
 | Trainer card badge pages | ✅ new | LEFT/RIGHT (or L/R) on the front of your trainer card switches between Kanto, Hoenn and Seika badges. The arrows appear once you own a badge from outside Kanto. Seika's badge art comes from `dev_scripts/qol_seika_badges.py`, the code is in `src/trainer_card.c` |
 | Japanese + English | ✅ | **OPTION → LANGUAGE** (top row): ENGLISH / にほんご, switchable any time. Kana-only Gen 3 style. Story, NPC, trainer, menu and battle text translated; Pokémon, move, item and ability names and Pokédex entries are the official Japanese ones. See *Japanese mode* below |
+
+## Leveling
+
+- **Level Coach** (next to the Shiny Painter): trains one Pokémon, or the whole
+  team, to five levels below the strongest one in your party, for ¥150 a level.
+  New moves only fill empty slots (the rest can be relearned from the SUMMARY),
+  and evolutions happen at the next level-up. She also sells Exp. Candy and
+  Lucky Eggs.
+- **EXP SPEED**: x1, x2 or x3. **MATCH LEVEL**: OFF, BOSSES (Gym Leaders, Elite
+  Four, Champions, rivals and team bosses rise to your strongest level) or ALL
+  (every trainer, three levels below that). Levels only go up, never down. A
+  team raised by 10 levels or more also evolves and gets stronger moves.
+  Change both at the coach or the bedroom NES; both start at x1 / OFF.
+- Code: `src/qol_leveling.c`, `data/scripts/qol_leveling.inc`. The settings are in
+  `VAR_QOL_LEVELING` (0x40E0, 0 in older saves). `dev_scripts/qol_level_coach.py`
+  places the coach on the original maps. The Boss Tower and the Champions' Cup
+  keep their own levels.
 
 ## Where the settings live
 

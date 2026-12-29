@@ -373,6 +373,7 @@
 #define VAR_QOL_SHINY_SPOTS         0x40D2 // 0x40D2-0x40DD: shiny visible wild Pokémon not battled yet, 3 records of 4 vars (src/wild_encounter_ow.c)
 #define VAR_QOL_NIGHT               0x40DE // The Long Night: story stage (docs/LONG_NIGHT.md)
 #define VAR_QOL_NIGHT_BITS          0x40DF // The Long Night: 16 yes/no facts (dev_scripts/seika/night.py)
+#define VAR_QOL_LEVELING            0x40E0 // EXP speed (bits 0-1) and matching trainers (bits 2-3), src/qol_leveling.c
 #define VAR_QOL_CUP_WINS            0x40FE // Champions' Cup wins
 #define VAR_QOL_MIRAGE_BANK         0x40FF // Mirage Dungeon: shards kept (10 bits), deepest floor (6 bits)
 #else
@@ -386,6 +387,7 @@
 #define VAR_QOL_SHINY_SPOTS         0
 #define VAR_QOL_NIGHT               0
 #define VAR_QOL_NIGHT_BITS          0
+#define VAR_QOL_LEVELING            0
 #define VAR_QOL_CUP_WINS            0
 #define VAR_QOL_MIRAGE_BANK         0
 #define VAR_QOL_FIELD_RESEARCH      0

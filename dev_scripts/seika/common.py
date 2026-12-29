@@ -180,6 +180,7 @@ def pokecenter(town, mapsec, outside, out_warp, heal, music='MUS_RG_POKE_CENTER'
                   '\tcall EventScript_PkmnCenterNurse_Frlg\n\trelease\n\tend\n\n' % (name1, heal, name1))
     # the Shiny Painter (data/scripts/qol_shiny.inc) is in every Center
     f1.objects.append(g.obj('OBJ_EVENT_GFX_ARTIST', 14, 3, 'QoL_EventScript_ShinyPainter'))
+    f1.objects.append(g.obj('OBJ_EVENT_GFX_CRUSH_GIRL', 13, 3, 'QoL_EventScript_LevelCoach'))  # qol_leveling.inc
     for i, (gfx, x, y, text) in enumerate(npcs):
         npc(f1, gfx, x, y, '%s_EventScript_Npc%d' % (name1, i), text, 'MOVEMENT_TYPE_FACE_DOWN')
     f2 = add(g.MapDef(name2, id2, mapsec, 'LAYOUT_POKEMON_CENTER_2F_FRLG', music, 'MAP_TYPE_INDOOR',
