@@ -8080,6 +8080,11 @@ static u32 ComputeCaptureOdds(u32 wildMonBattler, u32 playerBattler)
 
     if (ball.guaranteedCapture)
         return CAPTURE_GUARANTEED;
+
+    // [QoL] A shiny in a Safari Zone is always caught (and never flees: AI_Safari)
+    if (IS_FRLG && (gBattleTypeFlags & BATTLE_TYPE_SAFARI) && IsMonShiny(GetBattlerMon(wildMonBattler)))
+        return CAPTURE_GUARANTEED;
+
     struct BattlePokemon *battleMon = &gBattleMons[wildMonBattler];
     u32 odds = (battleMon->maxHP * 3 -  battleMon->hp * 2);
     s32 catchRate;

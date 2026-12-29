@@ -23,11 +23,13 @@
 
 // ------------------------------------------------------------- the Box Link
 
-// Saves from before the Box Link existed get it when they are loaded.
+// Saves from before the Box Link or Game Settings existed get them when they are loaded.
 void QoL_GiveBoxLink(void)
 {
     if (!CheckBagHasItem(ITEM_POKEMON_BOX_LINK, 1))
         AddBagItem(ITEM_POKEMON_BOX_LINK, 1);
+    if (!CheckBagHasItem(ITEM_GAME_SETTINGS, 1))
+        AddBagItem(ITEM_GAME_SETTINGS, 1);
 }
 
 // Special. VAR_RESULT: 0 fine, 1 Nuzlocke (no healing), 2 not here.

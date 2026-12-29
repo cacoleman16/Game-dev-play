@@ -116,6 +116,13 @@ enum Language
 #define BAG_TMHM_COUNT 64
 #define BAG_BERRIES_COUNT 46
 
+// [QoL] Bigger bag: slots after the ones above. They live at the end of SaveBlock3
+// (struct QoLBagExtra), so saves from before they existed still load. Only ever append there.
+#define QOL_BAG_ITEMS_EXTRA     100
+#define QOL_BAG_KEYITEMS_EXTRA  20
+#define QOL_BAG_POKEBALLS_EXTRA 12 // room for every kind of ball
+#define QOL_BAG_BERRIES_EXTRA   22 // room for every kind of berry
+
 // Number of facilities for Ranking Hall.
 // 7 facilities for single mode + tower double mode + tower multi mode.
 // Excludes link modes. See RANKING_HALL_* in include/constants/battle_frontier.h

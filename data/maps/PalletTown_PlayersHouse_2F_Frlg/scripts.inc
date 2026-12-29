@@ -22,11 +22,12 @@ PalletTown_PlayersHouse_2F_FirstWarpIn::
 
 @ [QoL] Challenge settings: the NES in your bedroom opens a menu that switches
 @ the optional rules on and off. Each entry shows its current state; pick one
-@ to flip it, or DONE / B to leave. Come back any time (Fly to Pallet).
+@ to flip it, or DONE / B to leave. The
+@ GAME SETTINGS key item opens the same menu anywhere (so no VAR_TEMPs here).
 PalletTown_PlayersHouse_2F_EventScript_NES::
 	lockall
 	msgbox PalletTown_PlayersHouse_2F_Text_PlayedWithNES, MSGBOX_DEFAULT
-	setvar VAR_TEMP_1, 0 @ the menu reopens on the last setting picked
+	setvar VAR_0x8009, 0 @ the menu reopens on the last setting picked
 PalletTown_PlayersHouse_2F_EventScript_NESMenu::
 	message PalletTown_PlayersHouse_2F_Text_PickSetting
 	waitmessage
@@ -43,9 +44,11 @@ PalletTown_PlayersHouse_2F_EventScript_NESMenu::
 	call_if_set FLAG_QOL_VISIBLE_WILD, PalletTown_PlayersHouse_2F_EventScript_PushVisibleWildOn
 	call_if_unset FLAG_QOL_VISIBLE_WILD, PalletTown_PlayersHouse_2F_EventScript_PushVisibleWildOff
 	call PalletTown_PlayersHouse_2F_EventScript_PushShiny
+	call QoL_EventScript_PushExpSpeed
+	call QoL_EventScript_PushMatch
 	dynmultipush PalletTown_PlayersHouse_2F_Text_Done, 9
-	dynmultistack 0, 0, FALSE, 6, FALSE, VAR_TEMP_1, DYN_MULTICHOICE_CB_NONE
-	copyvar VAR_TEMP_1, VAR_RESULT
+	dynmultistack 0, 0, FALSE, 6, FALSE, VAR_0x8009, DYN_MULTICHOICE_CB_NONE
+	copyvar VAR_0x8009, VAR_RESULT
 	switch VAR_RESULT
 	case 0, PalletTown_PlayersHouse_2F_EventScript_ToggleNuzlocke
 	case 1, PalletTown_PlayersHouse_2F_EventScript_ToggleCaps
@@ -54,9 +57,19 @@ PalletTown_PlayersHouse_2F_EventScript_NESMenu::
 	case 4, PalletTown_PlayersHouse_2F_EventScript_ToggleHard
 	case 5, PalletTown_PlayersHouse_2F_EventScript_ToggleVisibleWild
 	case 6, PalletTown_PlayersHouse_2F_EventScript_ToggleShiny
+	case 7, PalletTown_PlayersHouse_2F_EventScript_ExpSpeed
+	case 8, PalletTown_PlayersHouse_2F_EventScript_Match
 	msgbox PalletTown_PlayersHouse_2F_Text_SettingsSaved, MSGBOX_DEFAULT
 	releaseall
 	end
+
+PalletTown_PlayersHouse_2F_EventScript_ExpSpeed::
+	call QoL_EventScript_NextExpSpeed
+	goto PalletTown_PlayersHouse_2F_EventScript_NESMenu
+
+PalletTown_PlayersHouse_2F_EventScript_Match::
+	call QoL_EventScript_NextMatch
+	goto PalletTown_PlayersHouse_2F_EventScript_NESMenu
 
 PalletTown_PlayersHouse_2F_EventScript_PushNuzlockeOn::
 	dynmultipush PalletTown_PlayersHouse_2F_Text_NuzlockeOn, 0
@@ -155,10 +168,12 @@ PalletTown_PlayersHouse_2F_EventScript_CapsOff::
 PalletTown_PlayersHouse_2F_EventScript_ToggleFollowers::
 	goto_if_set FLAG_QOL_FOLLOWERS_OFF, PalletTown_PlayersHouse_2F_EventScript_FollowersOn
 	setflag FLAG_QOL_FOLLOWERS_OFF
+	updatefollowingmon
 	goto PalletTown_PlayersHouse_2F_EventScript_NESMenu
 
 PalletTown_PlayersHouse_2F_EventScript_FollowersOn::
 	clearflag FLAG_QOL_FOLLOWERS_OFF
+	updatefollowingmon
 	goto PalletTown_PlayersHouse_2F_EventScript_NESMenu
 
 PalletTown_PlayersHouse_2F_EventScript_PushVisibleWildOn::

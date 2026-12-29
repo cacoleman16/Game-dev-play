@@ -28,6 +28,7 @@ struct LoadedSaveData
 {
  /*0x0000*/ struct Bag bag;
  /*0x02E8*/ struct Mail mail[MAIL_COUNT];
+            struct QoLBagExtra bagExtra;
 };
 
 // EWRAM DATA
@@ -259,6 +260,7 @@ void LoadPlayerBag(void)
 
     // load player bag.
     memcpy(&gLoadedSaveData.bag, &gSaveBlock1Ptr->bag, sizeof(struct Bag));
+    gLoadedSaveData.bagExtra = gSaveBlock3Ptr->qolBag;
 
     // load mail.
     for (i = 0; i < MAIL_COUNT; i++)
@@ -274,6 +276,7 @@ void SavePlayerBag(void)
 
     // save player bag.
     memcpy(&gSaveBlock1Ptr->bag, &gLoadedSaveData.bag, sizeof(struct Bag));
+    gSaveBlock3Ptr->qolBag = gLoadedSaveData.bagExtra;
 
     // save mail.
     for (i = 0; i < MAIL_COUNT; i++)

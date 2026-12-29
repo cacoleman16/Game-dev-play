@@ -264,6 +264,21 @@ struct QoLHoennState
     u8 extraFlags[QOL_EXTRA_FLAGS_COUNT / 8]; // QOL_EXTRA_FLAG(n): Kanto Nuzlocke areas, Starfall story
 };
 
+struct ItemSlot
+{
+    enum Item itemId;
+    u16 quantity;
+};
+
+// [QoL] Bigger bag (src/item.c)
+struct QoLBagExtra
+{
+    struct ItemSlot items[QOL_BAG_ITEMS_EXTRA];
+    struct ItemSlot keyItems[QOL_BAG_KEYITEMS_EXTRA];
+    struct ItemSlot pokeBalls[QOL_BAG_POKEBALLS_EXTRA];
+    struct ItemSlot berries[QOL_BAG_BERRIES_EXTRA];
+};
+
 struct SaveBlock3
 {
 #if OW_USE_FAKE_RTC
@@ -285,6 +300,7 @@ struct SaveBlock3
 #if IS_FRLG
     struct QoLHoennState qolHoenn; // [QoL] Merged regions: Hoenn flags and vars (src/qol_hoenn.c)
 #endif
+    struct QoLBagExtra qolBag;
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;
@@ -685,12 +701,6 @@ struct WarpData
     s8 warpId;
     //u8 padding;
     s16 x, y;
-};
-
-struct ItemSlot
-{
-    enum Item itemId;
-    u16 quantity;
 };
 
 struct Pokeblock

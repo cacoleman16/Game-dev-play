@@ -16099,6 +16099,22 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_PokeshiDoll,
         .iconPalette = gItemIconPalette_PokeshiDoll,
     },
+
+    [ITEM_GAME_SETTINGS] = // [QoL] data/scripts/qol_leveling.inc
+    {
+        .name = ITEM_NAME("Game Settings"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Change EXP speed,\n"
+            "shiny odds and more\n"
+            "wherever you are."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_GameSettings,
+        .iconPic = gItemIcon_TeachyTV,
+        .iconPalette = gItemIconPalette_TeachyTV,
+    },
 };
 
 #undef ITEM_NAME

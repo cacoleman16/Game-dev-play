@@ -1584,4 +1584,27 @@ void ItemUseOutOfBattle_TownMap(u8 taskId)
     }
 }
 
+// [QoL] The same menu as the NES in your bedroom.
+static void ItemUseOnFieldCB_GameSettings(u8 taskId)
+{
+    LockPlayerFieldControls();
+    ScriptContext_SetupScript(QoL_EventScript_GameSettings);
+    DestroyTask(taskId);
+}
+
+void ItemUseOutOfBattle_GameSettings(u8 taskId)
+{
+    if (!gTasks[taskId].tUsingRegisteredKeyItem)
+    {
+        sItemUseOnFieldCB = ItemUseOnFieldCB_GameSettings;
+        gFieldCallback = FieldCB_UseItemOnField;
+        gBagMenu->newScreenCallback = CB2_ReturnToField;
+        Task_FadeAndCloseBagMenu(taskId);
+    }
+    else
+    {
+        gTasks[taskId].func = ItemUseOnFieldCB_GameSettings;
+    }
+}
+
 #undef tUsingRegisteredKeyItem

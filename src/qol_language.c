@@ -107,6 +107,8 @@ const u8 *QoL_LangMoveName(enum Move move, const u8 *english)
 
 const u8 *QoL_LangItemName(enum Item item, const u8 *english)
 {
+    if (QoL_IsJapanese() && item == ITEM_GAME_SETTINGS) // not in the generated tables
+        return COMPOUND_STRING("ゲームせってい");
     if (gSaveBlock2Ptr->optionsLanguage == QOL_LANGUAGE_JAPANESE
      && item < ITEMS_COUNT && sJaItemNames[item] != NULL)
         return sJaItemNames[item];
@@ -124,6 +126,8 @@ const u8 *QoL_LangMoveDescription(enum Move move, const u8 *english)
 
 const u8 *QoL_LangItemDescription(enum Item item, const u8 *english)
 {
+    if (QoL_IsJapanese() && item == ITEM_GAME_SETTINGS)
+        return COMPOUND_STRING("けいけんちや　いろちがいの\nでやすさなどを　どこでも\nかえられる。");
     if (QoL_IsJapanese() && item < ITEMS_COUNT && sJaItemDescriptions[item] != NULL)
         return sJaItemDescriptions[item];
     return english;

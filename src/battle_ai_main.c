@@ -6716,6 +6716,8 @@ static s32 AI_Safari(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum 
     // [QoL] Easier Safari Zone: never while eating bait, 10% while angry, otherwise 5%
     if (IS_FRLG)
         safariFleeRate = gBattleStruct->safariPkblThrowCounter != 0 ? 0 : (gBattleStruct->safariGoNearCounter != 0 ? 10 : 5);
+    if (IS_FRLG && IsMonShiny(GetBattlerMon(battlerAtk)))
+        safariFleeRate = 0;
 
     if ((Random() % 100) < safariFleeRate)
         AI_Flee();

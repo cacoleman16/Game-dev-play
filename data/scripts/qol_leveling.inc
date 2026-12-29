@@ -2,11 +2,17 @@
 @ levels below your strongest, sells Exp. Candy, and changes the EXP speed and
 @ matching trainers (also on the NES in your bedroom). Code: src/qol_leveling.c.
 
+@ The GAME SETTINGS key item: the NES menu from your bedroom, anywhere.
+QoL_EventScript_GameSettings::
+	lockall
+	setvar VAR_0x8009, 0
+	goto PalletTown_PlayersHouse_2F_EventScript_NESMenu
+
 QoL_EventScript_LevelCoach::
 	lock
 	faceplayer
 	msgbox QoL_Text_CoachHello, MSGBOX_DEFAULT
-	setvar VAR_TEMP_1, 0
+	setvar VAR_0x8009, 0
 QoL_EventScript_CoachMenu::
 	message QoL_Text_CoachWhat
 	waitmessage
@@ -16,8 +22,8 @@ QoL_EventScript_CoachMenu::
 	call QoL_EventScript_PushExpSpeed
 	call QoL_EventScript_PushMatch
 	dynmultipush QoL_Text_CoachOptBye, 9
-	dynmultistack 0, 0, FALSE, 6, FALSE, VAR_TEMP_1, DYN_MULTICHOICE_CB_NONE
-	copyvar VAR_TEMP_1, VAR_RESULT
+	dynmultistack 0, 0, FALSE, 6, FALSE, VAR_0x8009, DYN_MULTICHOICE_CB_NONE
+	copyvar VAR_0x8009, VAR_RESULT
 	switch VAR_RESULT
 	case 0, QoL_EventScript_CoachOne
 	case 1, QoL_EventScript_CoachTeam
